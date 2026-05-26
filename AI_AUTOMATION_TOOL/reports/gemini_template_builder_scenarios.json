@@ -1,0 +1,80 @@
+{
+  "scenario_groups": [
+    {
+      "area": "Template Lifecycle Management",
+      "priority": "high",
+      "scenarios": [
+        "Create, save, open, edit, publish, archive, and revert templates.",
+        "List templates with various filters (status, industry, tag, search) and verify 'output_target' filter gap.",
+        "Handle valid and non-existent template IDs for open/edit operations.",
+        "Verify template status transitions and associated audit events."
+      ]
+    },
+    {
+      "area": "Template Content Authoring",
+      "priority": "high",
+      "scenarios": [
+        "Add, edit, reorder, and delete various block types (text, table, image, section) within a template.",
+        "Insert and manage placeholders from the palette or by manual typing within template content.",
+        "Save templates with complex content structures including multiple blocks and placeholders."
+      ]
+    },
+    {
+      "area": "Placeholder Registry Operations",
+      "priority": "high",
+      "scenarios": [
+        "Create, edit, and delete placeholders in both SQL and AI prompt modes.",
+        "Run SQL samples and generate SQL from AI prompts for placeholders.",
+        "Verify placeholder uniqueness and audit events for placeholder actions."
+      ]
+    },
+    {
+      "area": "Document Generation & Output",
+      "priority": "high",
+      "scenarios": [
+        "Generate documents from templates with and without runtime parameters.",
+        "Generate documents in all supported output formats (HTML, DOCX, PDF, XLSX, MD).",
+        "Monitor document generation job status, download generated files, and verify error handling.",
+        "Verify correct placeholder resolution from configured datasources during generation and audit events for generation."
+      ]
+    },
+    {
+      "area": "Marketplace & Asset Reuse",
+      "priority": "medium",
+      "scenarios": [
+        "Publish templates, blocks, and placeholders to the marketplace.",
+        "Import templates and blocks from the marketplace.",
+        "Rate marketplace items and verify search/filter functionality.",
+        "Verify audit events for marketplace interactions."
+      ]
+    },
+    {
+      "area": "Audit Trail & Job History",
+      "priority": "medium",
+      "scenarios": [
+        "View and filter audit events for all system actions (template, placeholder, generation, marketplace).",
+        "View and filter generated document job history.",
+        "Verify data integrity and completeness of audit logs and job history."
+      ]
+    },
+    {
+      "area": "Backend API Integration & Error Handling",
+      "priority": "high",
+      "scenarios": [
+        "Discover template runtime inputs via API (`/v1/templates/{id}/inputs`).",
+        "Initiate document generation directly via API (`/v1/documents/generate`).",
+        "Test all CRUD and specialized backend endpoints (datasource, AI, marketplace) for valid requests and error conditions (400, 404, 500).",
+        "Verify data consistency between UI actions and API state."
+      ]
+    },
+    {
+      "area": "Authentication & Authorization (Observed Gap)",
+      "priority": "high",
+      "scenarios": [
+        "Verify system behavior with and without the 'x-user-id' header.",
+        "Verify operations that hardcode user IDs ('system', 'dev_user').",
+        "Assess the impact and risks associated with the missing authentication and authorization controls."
+      ]
+    }
+  ]
+}

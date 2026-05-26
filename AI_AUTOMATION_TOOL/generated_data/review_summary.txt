@@ -1,0 +1,93 @@
+Generated Test Review
+Total testcases: 30
+
+1. TB-001 Create PDF banking template and open editor
+   Expected: Created PDF banking template opens in editor.
+   OK
+2. TB-002 Create DOCX insurance template and open editor
+   Expected: Created DOCX insurance template opens in editor.
+   OK
+3. TB-003 Create HTML healthcare template and open editor
+   Expected: Created HTML healthcare template opens in editor.
+   OK
+4. TB-004 Create XLSX sales template and open editor
+   Expected: Created XLSX sales template opens in editor.
+   OK
+5. TB-005 Create Markdown legal template and open editor
+   Expected: Created Markdown legal template opens in editor.
+   OK
+6. TB-006 Create template and add text block
+   Expected: Text block workflow reaches editor canvas and preview.
+   OK
+7. TB-007 Create template and add table block
+   Expected: Table block workflow reaches editor canvas and preview.
+   OK
+8. TB-008 Create template and add image block
+   Expected: Image block workflow reaches editor canvas and preview.
+   OK
+9. TB-009 Create template and add section block
+   Expected: Section block workflow reaches editor canvas and preview.
+   OK
+10. TB-010 Create template and save draft with change summary
+   Expected: Draft save workflow completes from the editor.
+   OK
+11. TB-011 Create template and open generate panel
+   Expected: Generate panel opens for the created template.
+   OK
+12. TB-012 Create template and publish it
+   Expected: Publish workflow updates the template status.
+   OK
+13. TB-013 Create template and switch preview to PDF
+   Expected: Preview can switch to PDF output.
+   OK
+14. TB-014 Create template and switch preview to DOCX
+   Expected: Preview can switch to DOCX output.
+   OK
+15. TB-015 Create template and switch preview to tablet
+   Expected: Preview can switch to tablet viewport.
+   OK
+16. TB-016 Create template and switch preview to mobile
+   Expected: Preview can switch to mobile viewport.
+   OK
+17. TB-017 Create template and refresh preview
+   Expected: Refresh preview remains available after template creation.
+   OK
+18. TB-018 Create template and return to templates list
+   Expected: User can return from editor to templates list.
+   OK
+19. TB-019 Create template then search for it in the list
+   Expected: Created template can be searched from the templates list.
+   OK
+20. TB-020 Create template then filter draft PDF banking
+   Expected: Created draft template list remains stable after combined filtering.
+   OK
+21. TB-021 Import template URL workflow accepts URL
+   Expected: Import from URL workflow accepts a URL value.
+   OK
+22. TB-022 Import template modal can cancel back to list
+   Expected: Import modal cancellation returns to Templates list.
+   OK
+23. TB-023 Create placeholder with SQL metadata
+   Expected: Placeholder modal accepts name, SQL and sample values.
+   OK
+24. TB-024 Placeholder search after entering SQL placeholder data
+   Expected: Placeholder registry search accepts created placeholder keyword.
+   OK
+25. TB-025 Navigate Templates to Documents after creating template
+   Expected: Documents page opens after creating a template.
+   OK
+26. TB-026 Navigate Templates to Marketplace after creating template
+   Expected: Marketplace page opens after creating a template.
+   OK
+27. TB-027 Navigate Templates to Audit after creating template
+   Expected: Audit Log page opens after creating a template.
+   OK
+28. TB-028 Documents page direct workflow loads
+   Expected: Documents route can navigate back to Templates.
+   OK
+29. TB-029 Marketplace direct workflow loads
+   Expected: Marketplace route can navigate back to Templates.
+   OK
+30. TB-030 Audit direct workflow loads
+   Expected: Audit route can navigate back to Templates.
+   OK

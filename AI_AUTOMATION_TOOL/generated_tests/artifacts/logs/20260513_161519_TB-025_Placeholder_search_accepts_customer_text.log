@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-025 Placeholder search accepts customer text
+status=p
+target_url=http://localhost:5173/registry/placeholders
+notes=Template_Builder Playwright test passed.

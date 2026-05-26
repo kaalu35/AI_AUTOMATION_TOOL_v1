@@ -1,0 +1,1010 @@
+{
+  "requirement": "# Template Builder Application - QA-Focused BRD/FRD, HLD, LLD, and QA Analysis\n\nSource basis: `Template-Builder-ui/template-builder-ui` React application and `template-builder-engine/template-builder-engine` FastAPI backend, OpenAPI file, database migration, renderers, and route handlers.\n\nImportant evidence rule: Requirements below are inferred from implemented source code and checked contracts only. Items marked \"Observed gap/risk\" are not assumed behavior; they are source-level inconsistencies or missing safeguards that QA should verify.\n\n---\n\n## 1. Requirement Document (BRD + FRD)\n\n### 1.1 Project Overview\n\nTemplate Builder Application is a web-based document template builder that allows users to create reusable block-based templates, insert dynamic placeholders, preview/generate documents, manage reusable blocks and placeholders, publish assets to a marketplace, and review audit/document history.\n\nThe backend provides REST APIs under `/v1`, stores metadata in PostgreSQL schemas `template_builder` and `eivs`, resolves placeholders from configured datasources, and renders output files in `html`, `docx`, `pdf`, `xlsx`, or `md`.\n\n### 1.2 Objective\n\n| ID | Objective | Expected behavior |\n|---|---|---|\n| OBJ-01 | Enable template creation and management | User can create, open, edit, publish, archive, and revert templates. |\n| OBJ-02 | Enable reusable data placeholders | User can create placeholders backed by SQL or AI prompt mode and use them as `{{token}}` values inside templates. |\n| OBJ-03 | Enable document generation | User can generate documents from templates with runtime parameters and download generated files. |\n| OBJ-04 | Enable governance/reuse | System records audit events and supports reusable blocks plus marketplace publish/import/rating. |\n| OBJ-05 | Support QA/API testing | Backend exposes testable CRUD, generation, preview, audit, datasource, test, AI, import, and marketplace endpoints. |\n\n### 1.3 User Roles\n\nThe source code does not implement authentication or authorization. The frontend sends `x-user-id` from `localStorage.tb_user_id`, defaulting to `dev_user`; several backend operations hardcode `system` or `dev_user`.\n\n| Role | Evidence | Allowed behavior |\n|---|---|---|\n| Template Designer | React editor pages and template APIs | Create/edit templates, add blocks, insert placeholders, save, publish, generate, use AI tools. |\n| Placeholder Manager | Placeholder registry page and APIs | Create/edit/delete placeholders, run SQL samples, generate SQL from prompt. |\n| Marketplace Contributor | Marketplace page and APIs | Publish/import/rate templates, blocks, and placeholders. |\n| QA/Admin Viewer | Audit/documents pages and APIs | View audit events and generated document jobs. |\n| External Integrator | `/v1/templates/{id}/inputs`, `/v1/documents/generate` | Discover runtime inputs and call document generation API. |\n\n### 1.4 End-to-End User Flow\n\n1. User opens `/templates`; system loads templates using `GET /v1/templates`.\n2. User creates a template; frontend sends `POST /v1/templates` with empty layout `{ \"blocks\": [] }`.\n3. User opens `/templates/{id}`; editor loads template and placeholders.\n4. User adds text/table/image/section blocks to canvas.\n5. User inserts placeholder tokens from the palette or types `{{...}}` manually.\n6. User saves; frontend sends `PUT /v1/templates/{id}` with `layout_json: { blocks: [...] }`.\n7. User optionally publishes; backend creates a version and updates status to `published`.\n8. User opens Generate panel, selects output format, provides runtime parameters, and calls `POST /v1/documents/generate`.\n9. Backend creates a render job, resolves SQL/AI/sample values, renders file, stores result path, updates job status.\n10. User downloads or views result through `/v1/documents/jobs/{job_id}/download`.\n11. System records audit events for create/update/publish/render/generate/success/error and marketplace actions where implemented.\n\n### 1.5 Functional Requirements\n\n#### Template Management\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-TPL-001 | System shall list templates. | `GET /v1/templates` returns templates ordered by newest first; UI hides archived templates unless archived filter is selected. | Verify filters, empty state, status counts. |\n| FR-TPL-002 | System shall filter templates by status, industry, tag/search where backend supports it. | Backend supports `status_filter`, `industry`, `tag`, `search`; UI also sends `output_target`, but backend does not filter output target. | Confirm `output_target` filter gap. |\n| FR-TPL-003 | System shall create a draft template. | `POST /v1/templates` creates `status='draft'`, stores layout JSON, output target, locale, tags, industry, creator, and audit event. | Validate required fields and response body. |\n| FR-TPL-004 | System shall open a template by ID. | Existing ID returns template; missing ID returns 404 `Template not found`. | Verify UUID and non-existent ID behavior. |\n| FR-TPL-005 | System shall update editable templates. | Draft templates can update name, description, output target, layout, locales, industry, tags; published templates return 400. | Verify no-field update returns 400. |\n| FR-TPL-006 | System shall archive a template from the list. | `DELETE /v1/templates/{id}` updates template status to `archived` and returns 204. | Verify data remains in DB with archived status. |\n| FR-TPL-007 | System shall publish draft templates. | `POST /v1/templates/{id}/publish` creates a version using next version number, sets template status to `published`, writes audit. | Verify only draft can publish. |\n| FR-TPL-008 | System shall revert published templates to draft. | `POST /v1/templates/{id}/revert-to-draft` changes status to draft without deleting version history. | Verify version history remains. |\n| FR-TPL-009 | System shall list template versions. | `GET /v1/templates/{id}/versions` returns versions newest first. | Verify version numbers increment. |\n| FR-TPL-010 | System shall identify placeholders used by a template. | `GET /v1/templates/{id}/placeholders` scans text content, table bindings, image source, and section children for `{{token}}`, then returns active registry matches. | Verify unresolved tokens are omitted here. |\n| FR-TPL-011 | System shall expose runtime input requirements. | `GET /v1/templates/{id}/inputs` returns SQL params, AI prompt placeholders, unresolved tokens, and example `/documents/generate` payload. | Verify manual SQL token extraction and AI prompt mode. |\n\n#### Editor and Block Management\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-EDT-001 | System shall provide a block canvas. | User can add `text`, `table`, `image`, and `section` blocks. | Verify block IDs are UUIDs on frontend. |\n| FR-EDT-002 | System shall reorder blocks. | Blocks can be reordered by drag handle using `@dnd-kit`; up/down controls also exist. | Verify saved order persists after reload. |\n| FR-EDT-003 | System shall delete blocks. | Deleted blocks are removed from state; selected ID clears if deleted. | Verify save persists deletion. |\n| FR-EDT-004 | System shall edit text block content. | Text content updates local state and marks template dirty. | Verify save button state. |\n| FR-EDT-005 | System shall edit text alignment and font size. | Alignment values: `left`, `center`, `right`; font size constrained by controls from 10 to 32 px. | Verify renderer applies these to HTML output. |\n| FR-EDT-006 | System shall edit table columns/cells. | Table has columns with `header` and `binding`, rows, and optional `repeat` SQL. | Verify table rendering with bindings and repeat datasets. |\n| FR-EDT-007 | System shall edit image source. | Image block stores `src`; empty src renders image placeholder in HTML. | Verify URL and `{{logo_url}}` behavior. |\n| FR-EDT-008 | System shall support reusable block library. | User can save a selected block to `/v1/blocks/`, browse library, and add saved block with a new block ID. | Verify tags/search/type filtering. |\n| FR-EDT-009 | System shall detect unknown text tokens. | Inspector compares text block `{{token}}` values against placeholder registry and displays unknown tokens. | Verify table/image token validation gap: validation applies only to text blocks. |\n\n#### Placeholder Registry\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-PH-001 | System shall list placeholders. | `GET /v1/registry/placeholders` returns registry rows ordered newest first; optional name search uses `ILIKE`. | Verify datasource/classification filters are not implemented despite OpenAPI. |\n| FR-PH-002 | System shall create manual SQL placeholders. | Requires `name`, `generation_mode=manual_sql`, `sql_text`, `datasource_id`, `sample_value`, `created_by`; backend validates `sql_text`. | Verify 422 validation on missing SQL. |\n| FR-PH-003 | System shall create AI prompt placeholders. | Requires `generation_mode=llm_prompt` and `prompt`; backend validates prompt. | Verify sample value requirement is frontend-only. |\n| FR-PH-004 | System shall normalize placeholder names in UI. | UI lowercases, replaces spaces with `_`, and strips non `[a-z0-9_]`. | Verify backend accepts raw names if called directly. |\n| FR-PH-005 | System shall test SQL against datasource. | `POST /v1/datasources/test-sql` executes SQL and returns scalar/list/table formatted result or error string. | Verify query failure returns 200 with `error`, not HTTP error. |\n| FR-PH-006 | System shall generate SQL from AI prompt. | `POST /v1/ai/generate-sql` calls `LLM_WEBHOOK_URL`, executes returned SQL, and returns SQL/value/error. | Verify webhook failure and SQL failure responses. |\n| FR-PH-007 | System shall update placeholders. | `PUT /v1/registry/placeholders/{id}` updates name/mode/prompt/sql/sample/type/cardinality. | UI disables name editing, but backend allows name change. |\n| FR-PH-008 | System shall delete placeholders. | `DELETE /v1/registry/placeholders/{id}` deletes registry row; 404 if missing. | Verify FK constraint behavior when bound/in-use. |\n\n#### Document Generation and Preview\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-DOC-001 | System shall preview templates with sample values. | `POST /v1/documents/preview` loads template, builds sample context, returns rendered HTML and placeholder count. | Verify missing template 404. |\n| FR-DOC-002 | System shall generate documents. | `POST /v1/documents/generate` creates running job, renders requested format, updates status to success or error, and returns `{status:\"success\", job_id}` even when internal render later fails. | Verify job status after error. |\n| FR-DOC-003 | System shall support output formats. | API validates `html|docx|pdf|xlsx|md`; renderers exist for all five. | Verify file extension and media type. |\n| FR-DOC-004 | System shall poll job status. | `GET /v1/documents/jobs/{id}` returns status, target, result path, logs, created/updated timestamps. | Verify 404 for unknown job. |\n| FR-DOC-005 | System shall list jobs. | `GET /v1/documents/jobs?limit=50` returns newest jobs, optionally by template. | Verify limit behavior and template filter. |\n| FR-DOC-006 | System shall download successful jobs. | `GET /v1/documents/jobs/{id}/download` returns file response only when job status is success and file exists. | Verify 400 for non-success job. |\n| FR-DOC-007 | System shall render placeholder values. | Renderer replaces exact `{{key}}` tokens with context values; unmatched tokens remain in output. | Verify spacing/case sensitivity. |\n\n#### AI Tools\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-AI-001 | System shall generate text content from description. | `/v1/ai/tools` with `tool=generate` calls LLM and returns generated text or error field. | Verify missing description returns `error`. |\n| FR-AI-002 | System shall polish selected text. | `tool=polish` requires content and tone, preserves placeholders via prompt instruction. | Verify selected text block required in UI. |\n| FR-AI-003 | System shall translate selected text. | `tool=translate` uses Google Translate API, protects `{{token}}` placeholders using sentinels and restores them. | Verify missing `GOOGLE_TRANSLATE_KEY`. |\n| FR-AI-004 | System shall check template anomalies. | `tool=check` sends all text block content to LLM and returns issues/no issues text. | Verify no text blocks case. |\n\n#### Marketplace, Audit, Blocks, Tests, Import\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-MP-001 | System shall list marketplace items. | `GET /v1/marketplace/` supports item type, tag, search, public-only. | UI passes `item_type`. |\n| FR-MP-002 | System shall publish marketplace items. | Template/block/placeholder source must exist; duplicate source/type returns 409. | Verify only published templates are selectable in UI. |\n| FR-MP-003 | System shall import marketplace items. | Import copies source or stored payload into local template/block/placeholder and increments downloads. | Verify import of deleted source with/without payload. |\n| FR-MP-004 | System shall rate marketplace items. | Rating must be 1.0 to 5.0; backend recalculates average using downloads as vote count proxy. | Verify boundary 1 and 5. |\n| FR-AUD-001 | System shall list audit events. | `GET /v1/audit/events` supports filters `entity_type`, `action`, `actor`, `limit`. | Verify newest first and expanded details JSON. |\n| FR-BLK-001 | System shall manage block library. | `/v1/blocks/` supports list/create/get/delete. | Verify invalid UUID returns 400. |\n| FR-TST-001 | System shall support template tests. | Routes exist for list/create/update/delete/run one/run all. | Verify actual logic in `backend/src/api/tests.py`. |\n| FR-IMP-001 | System shall import templates from file or URL. | Routes exist at `/v1/templates/import/file` and `/v1/templates/import/url`. | Verify accepted file types and extraction behavior from `import_routes.py`. |\n\n### 1.6 Non-Functional Requirements\n\n| NFR ID | Requirement | Expected behavior / measurable check |\n|---|---|---|\n| NFR-001 | API availability | FastAPI starts only after DB connection succeeds; `/healthz` and `/v1/healthz` return status OK. |\n| NFR-002 | CORS | Backend allows all origins, methods, and headers. |\n| NFR-003 | Auditability | Business operations should write audit events; QA must verify duplicate audit writes in marketplace publish/rate. |\n| NFR-004 | Data persistence | Templates, versions, placeholders, jobs, blocks, marketplace, and audit events persist in PostgreSQL. |\n| NFR-005 | File persistence | Generated result files are written to `RESULTS_DIR`, default `/app/results`. |\n| NFR-006 | Render format support | Document generation shall support HTML, DOCX, PDF, XLSX, Markdown. |\n| NFR-007 | Client error usability | Axios interceptor converts backend `detail` into readable Error messages. |\n| NFR-008 | Responsiveness | UI has loading, empty, and error states for main list pages. |\n| NFR-009 | Security baseline | SQL values are single-quote escaped during string replacement, but SQL text is still executed directly; this is a high-risk area. |\n| NFR-010 | Observability | Backend logs connection, resolver, render, AI, and datasource test failures. |\n\n### 1.7 Assumptions\n\nThese are operational assumptions required by the source code, not business guesses.\n\n| ID | Assumption |\n|---|---|\n| ASM-001 | `VITE_API_BASE` points to backend `/v1`; some download calls assume it is defined, while Documents page has fallback `http://localhost:10001/v1`. |\n| ASM-002 | PostgreSQL has schemas/tables from `db/migrations/V1__init.sql`. |\n| ASM-003 | `uuid-ossp` extension is available for DB-side UUID generation. |\n| ASM-004 | Datasource rows exist in `eivs.datasources` and connection strings are valid. |\n| ASM-005 | AI features require `COHERE_API_KEY`, `GOOGLE_TRANSLATE_KEY`, `LLM_ENDPOINT`, or `LLM_WEBHOOK_URL` depending on feature. |\n| ASM-006 | Current user identity is supplied via `x-user-id` or defaults to `dev_user/system`; no real auth is enforced. |\n\n### 1.8 Constraints\n\n| ID | Constraint |\n|---|---|\n| CON-001 | Published templates cannot be modified via `PUT /templates/{id}`. |\n| CON-002 | Template publish only works when current status is `draft`. |\n| CON-003 | Output target must be one of `html`, `docx`, `pdf`, `xlsx`, `md`. |\n| CON-004 | Locale in document generation must match two lowercase letters, e.g. `en`. |\n| CON-005 | Placeholder registry names are unique at DB level. |\n| CON-006 | Marketplace type must be `template`, `block`, or `placeholder`. |\n| CON-007 | Marketplace rating must be between 1.0 and 5.0. |\n| CON-008 | Template layout is expected as JSON object `{ \"blocks\": [...] }`. |\n| CON-009 | UI token validation covers text blocks only, not table bindings or image source. |\n\n### 1.9 Error Handling Requirements\n\n| Area | Trigger | Expected behavior |\n|---|---|---|\n| Template get/update/delete | Missing template ID | 404 `Template not found`. |\n| Template update | Published template | 400 `Cannot modify a published template; create a new version instead`. |\n| Template update | Empty request body | 400 `No fields to update`. |\n| Template create/update | Invalid output target DB check | 422 invalid output target message. |\n| Publish | Missing or non-draft template | 404 `Template not found or not in draft status`. |\n| Placeholder create | Missing SQL in manual mode | Pydantic validation error. |\n| Placeholder create | Missing prompt in AI mode | Pydantic validation error. |\n| Datasource test | Missing datasource | 404 datasource not found. |\n| Datasource test | SQL exception | 200 response with `{ \"value\": \"\", \"error\": \"...\" }`. |\n| Document generate | Missing template | 404 template not found. |\n| Document render failure | Renderer/resolver exception | Job status becomes `error`; API still returns generation response with job ID. |\n| Download | Unknown job | 404 job not found. |\n| Download | Non-success job | 400 with current job status. |\n| Download | Missing file | 404 file not found/no file generated. |\n| Marketplace publish | Invalid UUID | 400 invalid source ID. |\n| Marketplace publish | Duplicate item | 409 already published. |\n| Marketplace import | Missing public item | 404 public item not found. |\n| AI tools | Missing config/API failure | Response body contains `error` string. |\n\n---\n\n## 2. High Level Design (HLD)\n\n### 2.1 System Architecture Diagram\n\n```text\nBrowser / React UI (Vite)\n  |\n  | Axios REST calls with x-user-id\n  v\nFastAPI Backend (/v1)\n  |-- Templates API\n  |-- Placeholder Registry API\n  |-- Datasources/Test SQL API\n  |-- Documents Preview/Generate/Jobs API\n  |-- Blocks Library API\n  |-- Marketplace API\n  |-- Audit API\n  |-- AI Tools API\n  |\n  | SQLAlchemy async + asyncpg\n  v\nPostgreSQL\n  |-- template_builder.templates\n  |-- template_builder.template_versions\n  |-- template_builder.placeholders_registry\n  |-- template_builder.template_placeholders\n  |-- template_builder.render_jobs\n  |-- template_builder.blocks_library\n  |-- template_builder.marketplace_items\n  |-- template_builder.audit_events\n  |-- eivs.datasources / eivs.intents / eivs.intent_templates\n  |\n  | Datasource connection_key\n  v\nExternal/domain databases (example: kasetti_bank)\n\nAI/Webhook integrations:\n  FastAPI -> Cohere or LLM_ENDPOINT\n  FastAPI -> Google Translate\n  FastAPI -> LLM_WEBHOOK_URL for SQL/value generation\n\nFile output:\n  FastAPI renderers -> RESULTS_DIR -> FileResponse download\n```\n\n### 2.2 Frontend Architecture\n\n| Layer | Files | Responsibility |\n|---|---|---|\n| Routing shell | `src/App.tsx`, `components/layout/*` | Defines routes and shared layout/sidebar. |\n| Pages | `src/pages/*` | Templates, Editor, Placeholder Registry, Marketplace, Audit Log, Documents. |\n| API clients | `src/api/*` | Axios client, endpoint wrappers, response error normalization. |\n| Editor components | `components/editor/*` | Top bar, palette, canvas, inspector, preview, generate, AI tools, tests, versions. |\n| Block components | `components/editor/blocks/*` | Text/table/image/section block rendering and editing. |\n| Shared UI | `components/shared/*` | Status badge, spinner, error alert, empty state. |\n| Types | `src/types/api.ts` | TypeScript API/domain interfaces. |\n| Tests | `src/__tests__/*` | Unit/component/API tests using Jest and Testing Library. |\n\n### 2.3 Backend/API Architecture\n\n| Layer | Files | Responsibility |\n|---|---|---|\n| App bootstrap | `backend/src/main.py` | Creates FastAPI app, DB async engine, CORS, routers. |\n| API routers | `backend/src/api/*.py` | REST endpoint handlers. |\n| Core resolver | `backend/src/core/resolver.py` | Runtime SQL parameter injection, datasource query execution, formatting. |\n| Renderers | `backend/src/core/renderers/*.py` | Convert `layout_json` and context to HTML/DOCX/PDF/XLSX/MD. |\n| DB migration | `db/migrations/V1__init.sql` | PostgreSQL schema for all phases. |\n| Contracts | `openapi.yaml`, `backend/schema.py` | API schema reference; not fully aligned with implemented handlers. |\n\n### 2.4 Module Breakdown\n\n| Module | Frontend | Backend | Database |\n|---|---|---|---|\n| Templates | `TemplatesPage`, `EditorPage`, `api/templates.ts` | `templates.py` | `templates`, `template_versions`, `template_placeholders` |\n| Editor blocks | `BlockCanvas`, block components | `blocks.py` | `blocks_library` |\n| Placeholders | `PlaceholderRegistryPage`, `PlaceholderPalette` | `placeholders.py`, `datasources.py`, `resolver.py` | `placeholders_registry`, `eivs.datasources` |\n| Documents | `GeneratePanel`, `DocumentsPage`, `PreviewPane` | `documents.py`, renderers | `render_jobs` plus output files |\n| Marketplace | `MarketplacePage`, `api/marketplace.ts` | `marketplace.py` | `marketplace_items` |\n| Audit | `AuditLogPage`, `api/audit.ts` | `audit.py`, inline audit helpers | `audit_events` |\n| AI tools | `AIToolsPanel`, registry AI SQL controls | `ai.py` | AI suggestions table exists, not central to implemented tools |\n| Tests | `TestsPanel` | `tests.py` | `template_tests` |\n| Import | `ImportTemplateModal` | `import_routes.py`, `import_template.py` | `templates`, `uploaded_documents` where applicable |\n\n### 2.5 Data Flow (UI -> API -> DB)\n\n#### Template Save\n\n```text\nEditorPage state blocks[]\n  -> updateTemplate(id, { name, output_target, root_layout_json: blocks })\n  -> PUT /v1/templates/{id}\n  -> template_builder.templates.layout_json = {\"blocks\":[...]}\n  -> audit_events action=update\n  -> UI clears dirty flag\n```\n\n#### Placeholder Resolution and Document Generation\n\n```text\nGeneratePanel runtime_params\n  -> POST /v1/documents/generate\n  -> insert render_jobs(status=running)\n  -> load template layout_json\n  -> load active placeholders\n  -> AI placeholders:\n       runtime_params[placeholder_name] OR runtime_params.prompt OR saved prompt\n       -> LLM_WEBHOOK_URL -> value or sample fallback\n  -> SQL placeholders:\n       group by datasource connection_key\n       replace {{param}} in sql_text\n       execute SQL via asyncpg\n       apply format_json\n  -> table repeat SQL:\n       execute repeat SQL and store dataset rows by block_id\n  -> renderer writes file\n  -> update render_jobs(status=success/error)\n  -> GET /documents/jobs/{job_id}/download returns file\n```\n\n### 2.6 Technology Stack\n\n| Area | Technology |\n|---|---|\n| Frontend | React 19, TypeScript, Vite, React Router 7 |\n| HTTP client | Axios |\n| Drag and drop | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` |\n| Testing | Jest, ts-jest, Testing Library, jest-dom |\n| Backend | Python FastAPI, Pydantic, SQLAlchemy async, asyncpg |\n| Database | PostgreSQL |\n| Render outputs | Custom HTML/Markdown renderers and DOCX/PDF/XLSX renderer modules |\n| AI integrations | Cohere API or `LLM_ENDPOINT`, Google Translate API, `LLM_WEBHOOK_URL` |\n| Deployment artifacts | Dockerfile, docker-compose.yml |\n\n### 2.7 Integration Points\n\n| Integration | Direction | Purpose | Configuration |\n|---|---|---|---|\n| React -> FastAPI | Frontend to backend | CRUD/generation/audit/AI | `VITE_API_BASE` |\n| FastAPI -> PostgreSQL | Backend to DB | Metadata storage | `DATABASE_URL` or `DB_URL` |\n| FastAPI -> datasource DB | Backend to domain DB | Resolve placeholder SQL | `eivs.datasources.connection_key`, `KASETTI_DS_URL` |\n| FastAPI -> LLM webhook | Backend to webhook | AI prompt value/SQL generation | `LLM_WEBHOOK_URL` |\n| FastAPI -> Cohere/LLM service | Backend to AI | Generate/polish/check text | `COHERE_API_KEY` or `LLM_ENDPOINT` |\n| FastAPI -> Google Translate | Backend to API | Translate text preserving tokens | `GOOGLE_TRANSLATE_KEY` |\n| FastAPI -> filesystem | Backend local file write | Store generated documents | `RESULTS_DIR` |\n\n---\n\n## 3. Low Level Design (LLD)\n\n### 3.1 Screen-wise UI Breakdown\n\n#### Templates Page (`/templates`)\n\n| UI area | Behavior |\n|---|---|\n| Header | Shows Templates title, Import button, New Template button. |\n| Stats | Displays total, draft, published counts from currently loaded list. |\n| Filters | Search, status, output format, industry. |\n| Table | Shows name, status, format, industry, created date, Open/Delete actions. |\n| New Template modal | Captures name, output format, optional industry; blank name becomes `Untitled Template`. |\n| Delete | Confirms browser modal, calls archive endpoint, removes row locally. |\n| Empty/error/loading | Dedicated states shown. |\n\nObserved gap/risk: UI sends `output_target` filter but backend list endpoint ignores it.\n\n#### Editor Page (`/templates/{id}`)\n\n| UI area | Behavior |\n|---|---|\n| Top bar | Name/output target editing, save, publish/revert, generate, versions, tests, AI tools. |\n| Placeholder palette | Lists registry placeholders and inserts tokens into selected block. |\n| Canvas | Adds/reorders/edits/deletes blocks; can save blocks to library. |\n| Inspector | Edits selected block properties; validates unknown text tokens. |\n| Preview section | Open/close preview after refresh; receives blocks/placeholders/template ID. |\n| Generate panel | Builds runtime params, submits generation, polls job, downloads/views result. |\n| Version panel | Lists versions and can restore layout to current state. |\n| Tests panel | Manages template tests. |\n| AI tools panel | Generate/polish/translate/check content. |\n\n#### Placeholder Registry Page (`/registry/placeholders`)\n\n| UI area | Behavior |\n|---|---|\n| Header | New Placeholder button. |\n| Datasource banner | Lists active datasources from `/datasources`. |\n| Search/table | Filters by placeholder name and displays token, datasource, SQL, sample, type, actions. |\n| Create/edit modal | Supports manual SQL and AI prompt modes. |\n| SQL Run | Replaces `{{param}}` with guessed default values, calls datasource test endpoint, fills sample value. |\n| AI Generate SQL | Calls `/ai/generate-sql`, fills SQL and sample value. |\n| Submit validation | Requires normalized name, mode-specific SQL/prompt, and sample value. |\n\nObserved gap/risk: UI hint says popup asks for test values, but implementation auto-replaces with defaults and no popup exists.\n\n#### Documents Page (`/documents`)\n\n| UI area | Behavior |\n|---|---|\n| Header/stats | Shows generated job totals, successes, unique templates, last generated. |\n| Filters | Search by template name; format filter only includes `pdf`, `docx`, `html`. |\n| Table | Shows template, format, parameters, status, generated time, View/Download. |\n| View modal | PDF opens new tab; DOCX shows info message; HTML/other text loads into iframe via download endpoint. |\n| Clear history | Clears current UI state only; backend job history remains. |\n\n#### Marketplace Page (`/marketplace`)\n\n| UI area | Behavior |\n|---|---|\n| Filters | Search, type, tag. |\n| Cards | Show type, license, name, description, tags, rating, downloads, owner, date. |\n| Import | Calls marketplace import; template import optionally navigates to templates. |\n| Rating | 1-5 star click calls backend rate endpoint. |\n| Publish modal | Select type/source, name, description, tags, license and publish. |\n\n#### Audit Log Page (`/audit`)\n\n| UI area | Behavior |\n|---|---|\n| Header | Refresh button. |\n| Stats | Total events, today, errors, active users. |\n| Filters | Search, entity type, action. |\n| Table | Time, entity, action, summary, actor; expandable details JSON. |\n\n### 3.2 Component-level Behavior\n\n| Component | Behavior |\n|---|---|\n| `EditorTopBar` | Edits template metadata and triggers save/publish/generate/version/test/AI panels. |\n| `BlockCanvas` | Owns add/reorder/delete/save-to-library actions and renders each block in sortable context. |\n| `TextBlock` | Edits text content; receives known tokens for unknown-token visual handling. |\n| `TableBlock` | Edits headers, bindings, rows, repeat value and reports focused cells for token insertion. |\n| `ImageBlock` | Edits image source. |\n| `SectionBlock` | Edits section label. |\n| `InspectorPanel` | Edits selected block properties and provides `{{` autocomplete for text blocks. |\n| `PlaceholderPalette` | Supplies placeholder token insertion and drag token payload. |\n| `GeneratePanel` | Builds runtime params, calls document generation, polls up to 30 seconds, downloads/views file. |\n| `AIToolsPanel` | Calls `/ai/tools` and can apply generated text to selected text block. |\n| `PreviewPane` | Renders preview from blocks/placeholders/template ID. |\n| `VersionHistoryPanel` | Lists/restores versions. |\n| `TestsPanel` | Template test case workflow. |\n\n### 3.3 State Management Structure\n\nThe frontend uses local React component state only; no Redux/Zustand/context store is implemented for domain data.\n\n| State owner | State |\n|---|---|\n| `TemplatesPage` | templates, loading/error, create modal/form, filters, import modal. |\n| `EditorPage` | template, blocks, selected block ID, dirty/saving/loading/error, placeholders, preview/generate/version/test/AI panel toggles, focused table cell. |\n| `PlaceholderRegistryPage` | placeholders, datasources, form, modal, edit ID, search, loading/submitting/sample states. |\n| `GeneratePanel` | generation job, format, params, error/loading/download state, API preview state. |\n| `MarketplacePage` | items, published templates, filters, import state, publish form/modal/error/success, block/placeholder source lists. |\n| `AuditLogPage` | events, filters, expanded detail row, loading/error. |\n| `DocumentsPage` | jobs, filters, view modal/content/loading. |\n\nLocal storage keys:\n\n| Key | Purpose |\n|---|---|\n| `tb_user_id` | Sent as `x-user-id`; defaults to `dev_user`. |\n| `tb_generated_jobs` | Saved by `GeneratePanel`, but Documents page currently loads backend jobs, not this local list. |\n\n### 3.4 API Request/Response Structure\n\n#### Templates\n\nCreate:\n\n```json\nPOST /v1/templates\n{\n  \"name\": \"Loan Closure Letter\",\n  \"description\": \"\",\n  \"output_target\": \"pdf\",\n  \"layout_json\": { \"blocks\": [] },\n  \"default_locale\": \"en\",\n  \"supported_locales\": [\"en\"],\n  \"industry\": \"banking\",\n  \"tags\": [],\n  \"created_by\": \"dev_user\"\n}\n```\n\nResponse:\n\n```json\n{\n  \"template_id\": \"uuid\",\n  \"name\": \"Loan Closure Letter\",\n  \"description\": \"\",\n  \"status\": \"draft\",\n  \"output_target\": \"pdf\",\n  \"layout_json\": { \"blocks\": [] },\n  \"default_locale\": \"en\",\n  \"supported_locales\": [\"en\"],\n  \"industry\": \"banking\",\n  \"tags\": [],\n  \"created_by\": \"dev_user\",\n  \"created_at\": \"2026-05-06T...\"\n}\n```\n\nUpdate:\n\n```json\nPUT /v1/templates/{template_id}\n{\n  \"name\": \"Updated Name\",\n  \"output_target\": \"html\",\n  \"layout_json\": {\n    \"blocks\": [\n      {\n        \"block_id\": \"uuid\",\n        \"type\": \"text\",\n        \"content\": \"Dear {{customer_name}}\",\n        \"align\": \"left\",\n        \"fontSize\": 14\n      }\n    ]\n  },\n  \"tags\": []\n}\n```\n\nPublish:\n\n```json\nPOST /v1/templates/{template_id}/publish\n{\n  \"change_summary\": \"Initial publish\"\n}\n```\n\nActual handler note: `publish_template` accepts `change_summary` as a query parameter, while frontend sends JSON body. If QA observes summaries always becoming `Initial publish`, this mismatch is the reason.\n\n#### Placeholders\n\nManual SQL create:\n\n```json\nPOST /v1/registry/placeholders\n{\n  \"name\": \"customer_name\",\n  \"generation_mode\": \"manual_sql\",\n  \"sql_text\": \"SELECT full_name FROM crm.customers WHERE customer_id = '{{customer_id}}'\",\n  \"datasource_id\": 1,\n  \"value_type\": \"string\",\n  \"cardinality\": \"scalar\",\n  \"format_json\": {},\n  \"sample_value\": \"John Valid\",\n  \"metadata\": {},\n  \"is_active\": true,\n  \"created_by\": \"dev_user\"\n}\n```\n\nAI prompt create:\n\n```json\nPOST /v1/registry/placeholders\n{\n  \"name\": \"branch_manager\",\n  \"generation_mode\": \"llm_prompt\",\n  \"prompt\": \"Get the branch manager name for this loan\",\n  \"datasource_id\": 1,\n  \"sample_value\": \"Anita Rao\",\n  \"value_type\": \"string\",\n  \"cardinality\": \"scalar\",\n  \"created_by\": \"dev_user\"\n}\n```\n\n#### Datasource SQL Test\n\n```json\nPOST /v1/datasources/test-sql\n{\n  \"datasource_id\": 1,\n  \"sql_text\": \"SELECT full_name FROM crm.customers WHERE customer_id = '1'\",\n  \"cardinality\": \"scalar\"\n}\n```\n\nResponse:\n\n```json\n{ \"value\": \"John Valid\", \"error\": null }\n```\n\n#### Document Generation\n\n```json\nPOST /v1/documents/generate\n{\n  \"template_id\": \"uuid\",\n  \"output_target\": \"pdf\",\n  \"locale\": \"en\",\n  \"runtime_params\": {\n    \"customer_id\": \"1\",\n    \"month\": \"March 2026\"\n  }\n}\n```\n\nImmediate response:\n\n```json\n{ \"status\": \"success\", \"job_id\": \"uuid\" }\n```\n\nJob status:\n\n```json\nGET /v1/documents/jobs/{job_id}\n{\n  \"job_id\": \"uuid\",\n  \"status\": \"success\",\n  \"output_target\": \"pdf\",\n  \"result_location\": \"/app/results/{job_id}.pdf\",\n  \"logs\": null,\n  \"created_at\": \"2026-05-06T...\",\n  \"updated_at\": \"2026-05-06T...\"\n}\n```\n\n#### Blocks\n\n```json\nPOST /v1/blocks/\n{\n  \"name\": \"Loan Header\",\n  \"type\": \"text\",\n  \"block_json\": {\n    \"block_id\": \"uuid\",\n    \"type\": \"text\",\n    \"content\": \"Loan No: {{loan_number}}\"\n  },\n  \"tags\": [\"banking\", \"loan\"],\n  \"industry\": null\n}\n```\n\n#### Marketplace Publish\n\n```json\nPOST /v1/marketplace/\n{\n  \"type\": \"template\",\n  \"source_id\": \"uuid\",\n  \"name\": \"Loan Closure Template\",\n  \"description\": \"Template for loan closure documents\",\n  \"owner\": \"dev_user\",\n  \"license\": \"Community\",\n  \"tags\": [\"banking\", \"loan\"],\n  \"is_public\": true\n}\n```\n\n#### AI Tools\n\n```json\nPOST /v1/ai/tools\n{\n  \"tool\": \"translate\",\n  \"content\": \"Dear {{customer_name}}, your loan is closed.\",\n  \"language\": \"Hindi\"\n}\n```\n\nResponse:\n\n```json\n{ \"result\": \"translated text with {{customer_name}} preserved\", \"error\": \"\" }\n```\n\n### 3.5 Drag-and-Drop Logic\n\n| Feature | Implementation |\n|---|---|\n| Block reorder | `DndContext` with `PointerSensor` and `KeyboardSensor`; on drag end, locate active and over block IDs and call `arrayMove`. |\n| Drag handle | Sortable block exposes drag attributes/listeners on a side handle. |\n| Placeholder token drag | `PlaceholderPalette` and `BlockCanvas` share MIME key `application/x-placeholder-token`; text block drop appends `{{token}}` to content with spacing. |\n| Token click insert | If selected block is text, token is inserted at active cursor if textarea/input is focused; otherwise appended. |\n| Table token insert | Requires selected table block and focused binding/cell target; binding replaces column binding, cell replaces row cell content. |\n| Save persistence | Reorder/token changes are local until user clicks Save. |\n\n### 3.6 Validation Rules\n\n| Area | Rule | Enforced by |\n|---|---|---|\n| Template output target | `html`, `docx`, `pdf`, `xlsx`, `md` | Backend DB/check/Pydantic for generation; UI selector. |\n| Template layout | Must be JSON object, convention `{blocks: []}` | Frontend wrapper; backend stores dict. |\n| Template update | Published cannot be updated | Backend. |\n| Template create | Name required by Pydantic; UI uses default if blank | UI/backend. |\n| Placeholder manual SQL | `sql_text` required | Backend and UI. |\n| Placeholder AI prompt | `prompt` required | Backend and UI. |\n| Placeholder sample value | Required before UI submit | UI only. |\n| Placeholder name | Normalized to lowercase underscore | UI only. |\n| Datasource ID | Must exist and be active for SQL test/generate SQL | Backend. |\n| Generation locale | Two lowercase letters | Backend Pydantic regex. |\n| Generation format | Output target regex | Backend Pydantic. |\n| Marketplace source ID | Must be valid UUID and existing source | Backend. |\n| Marketplace rating | 1.0 to 5.0 | Backend Pydantic. |\n| Block name | 1-255 characters | Backend Pydantic. |\n\n### 3.7 Error Handling Logic\n\n| Component/API | Error strategy |\n|---|---|\n| Axios client | Converts backend `detail` array/string to rejected `Error(message)`. |\n| List pages | Show loading, empty, and error states; some catch blocks silently return empty lists. |\n| Editor save/publish | Sets page error string and stops saving state. |\n| Placeholder form | Shows inline submit error. |\n| Generate panel | Shows API/poll/download errors; job error logs shown when job status is `error`. |\n| Backend generation | Catches render exceptions, updates `render_jobs.status='error'`, stores logs, writes audit where possible. |\n| AI tools | Returns `200` with `{ result:\"\", error:\"...\" }` for many validation/config errors instead of raising HTTP errors. |\n| Marketplace import/rate | Uses browser alerts on failure. |\n| Documents page download/view | Uses browser alerts or iframe error HTML. |\n\n### 3.8 Edge Cases\n\n| Edge case | Expected/current behavior |\n|---|---|\n| Empty template layout | HTML renderer returns page with `No content in this template.` |\n| Unknown token in text block | Inspector warns; renderer leaves token unchanged unless context contains matching key. |\n| Unknown token in table/image | Not shown by Inspector token validation. |\n| Duplicate placeholder name | Backend returns existing record on create and writes `create_duplicate` audit. |\n| Duplicate template name | Code tries to return existing on unique violation, but DDL shown does not define unique name. |\n| Published template update | Backend rejects with 400. |\n| Generate request missing runtime params | SQL tokens remain unreplaced in SQL; failed SQL falls back to sample values. |\n| Datasource unavailable | Resolver returns sample values for placeholders and logs connection failure. |\n| AI webhook unavailable | AI prompt placeholders fall back to sample value. |\n| Render fails after job insert | API still returns job ID; job status must be checked. |\n| Download before success | 400 job status. |\n| Marketplace source deleted after publish | Import uses stored payload if available; otherwise 404. |\n| DOCX/XLSX preview | UI informs user browser preview is unavailable. |\n| Output target filter | UI filter may not work because backend ignores it. |\n| Publish change summary | Frontend body may not be read by backend query-param handler. |\n\n### 3.9 Sequence Flows\n\n#### Create and Save Template\n\n1. User clicks New Template.\n2. UI opens modal and collects name/output/industry.\n3. UI calls `createTemplate`.\n4. Backend inserts draft row and audit event.\n5. UI navigates to `/templates/{template_id}`.\n6. Editor loads template and placeholder registry.\n7. User adds blocks and edits content.\n8. UI marks `isDirty=true`.\n9. User clicks Save.\n10. UI sends layout as `{blocks:[...]}`.\n11. Backend validates template exists and is not published.\n12. Backend updates fields and writes audit.\n13. UI clears dirty flag.\n\n#### Insert Placeholder into Text\n\n1. User selects a text block.\n2. User clicks a placeholder in the palette or drags it onto text block.\n3. UI creates token string `{{name}}`.\n4. Click insertion uses cursor position when possible; drag drop appends token with spacing.\n5. UI updates block content and marks dirty.\n6. UI attempts to bind placeholder to template with override sample value; errors are swallowed.\n7. Save persists token in `layout_json`.\n\n#### Generate Document\n\n1. User opens Generate panel.\n2. User selects output target and enters runtime params.\n3. UI calls `POST /documents/generate`.\n4. Backend loads template, inserts running job, writes audit.\n5. Backend builds context:\n   - Loads active placeholders.\n   - Resolves AI prompt placeholders via webhook or sample fallback.\n   - Resolves manual SQL placeholders by datasource.\n   - Resolves table repeat datasets.\n   - Adds non-placeholder runtime params into context.\n6. Backend renderer writes file to `RESULTS_DIR`.\n7. Backend updates job to `success` or `error`.\n8. UI polls job up to 30 times at 1-second intervals.\n9. On success, UI allows download/view and job appears in Documents page from backend list.\n\n#### Marketplace Import Template\n\n1. User clicks Import on a marketplace template.\n2. UI calls `POST /marketplace/{item_id}/import`.\n3. Backend verifies public item.\n4. Backend fetches source template or stored payload.\n5. Backend creates new draft template named `<source> (from Marketplace)`.\n6. Backend increments downloads.\n7. UI marks card as imported and optionally navigates to Templates.\n\n---\n\n## 4. QA Perspective\n\n### 4.1 Critical Test Areas\n\n| Area | Why critical | Tests |\n|---|---|---|\n| Template lifecycle | Core business workflow | Create, edit, save, publish, reject published update, revert, archive, list filters. |\n| Layout persistence | Main editor value | Add every block type, reorder, delete, save, reload, generate. |\n| Placeholder resolution | Dynamic document correctness | Manual SQL, AI prompt, sample fallback, runtime param injection, missing params. |\n| Render outputs | Customer-facing files | Generate/download/view all formats. |\n| Job state correctness | Generation API is async-like | Verify job status after success and forced renderer/datasource errors. |\n| Marketplace copy behavior | Data duplication/reuse | Publish/import template/block/placeholder and verify created records. |\n| Audit log | Governance | Verify events for create/update/publish/render/success/error/import/rate. |\n| AI tools | External dependency failures | Missing keys, webhook down, invalid tool, placeholders preserved in translate. |\n| API/UI contract alignment | Several mismatches exist | Confirm `layout_json` vs `root_layout_json`, filters, publish summary. |\n\n### 4.2 Risk Areas\n\n| Risk | Evidence | QA focus |\n|---|---|---|\n| SQL execution risk | User-created SQL is executed directly after string replacement. | Injection attempts, quote escaping, destructive SQL attempts if DB user allows. |\n| Auth missing | No authentication/authorization implemented. | Verify any user can access all APIs if network-accessible. |\n| Inconsistent API contracts | OpenAPI, TypeScript types, and route handlers differ. | Compare UI behavior to actual backend responses. |\n| Output target filter gap | UI sends `output_target`, backend ignores. | Defect if filter appears functional but results unchanged. |\n| Publish summary mismatch | Backend reads `change_summary` as query arg, UI sends JSON. | Verify stored version change_summary. |\n| Generation response misleading | API returns `{status:\"success\"}` even if render caught error later. | Require polling job before displaying success. |\n| Duplicate audit events | Marketplace publish/rate writes audit twice in code. | Verify duplicate rows. |\n| Hardcoded actors | Some audit writes use `system`/`dev_user`. | Verify actor consistency with `x-user-id`. |\n| UI text encoding | Source contains mojibake characters in comments/UI labels. | Visual QA for symbols/labels. |\n| Table/image token validation gap | Inspector validates text only. | Verify invalid table/image tokens can pass UI validation. |\n| Direct backend validation weaker than UI | Name normalization/sample required are UI-only. | API negative tests bypassing UI. |\n\n### 4.3 Edge Cases to Test\n\n| Category | Scenario |\n|---|---|\n| Template | Create with blank UI name; create via API with missing name; update with no fields; update published; publish archived/nonexistent. |\n| Layout | Empty blocks; duplicate block IDs; invalid block type; table with no columns; image with empty src; section with children. |\n| Tokens | `{{customer_name}}`, `{{ customer_name }}`, malformed `{{customer`, nested `{{a{{b}}`, unknown tokens, duplicate tokens. |\n| Placeholders | Duplicate name; manual mode without SQL; AI mode without prompt; inactive placeholder; invalid datasource ID. |\n| SQL | Query no rows; query multiple rows in scalar mode; invalid SQL; SQL with quotes in runtime param; missing runtime param. |\n| Formatting | Currency/date/number/string format_json valid and invalid. |\n| Generation | All output formats; unsupported format direct API; invalid locale; missing template; failed filesystem path; unavailable datasource. |\n| Downloads | Unknown job; running/error job; success job with deleted file. |\n| Marketplace | Publish duplicate; import private item; import source deleted; rate below 1/above 5. |\n| AI | Missing keys, timeout, empty result, invalid tool, translation preserving tokens. |\n\n### 4.4 Negative Scenarios\n\n| ID | Scenario | Expected result |\n|---|---|---|\n| NEG-001 | `GET /v1/templates/bad-id` | 404 or DB-cast error depending route/query; verify graceful API response. |\n| NEG-002 | `PUT /v1/templates/{published_id}` | 400 published template cannot be modified. |\n| NEG-003 | `POST /v1/templates/{non_draft_id}/publish` | 404 not found or not draft. |\n| NEG-004 | Create manual placeholder without `sql_text` | 422 validation error. |\n| NEG-005 | Create AI placeholder without `prompt` | 422 validation error. |\n| NEG-006 | Test SQL with invalid datasource | 404 datasource not found. |\n| NEG-007 | Test SQL with invalid SQL syntax | 200 with `error` populated. |\n| NEG-008 | Generate document with invalid `output_target` | 422 validation error. |\n| NEG-009 | Generate document with invalid locale `eng` | 422 validation error. |\n| NEG-010 | Download job with status `error` | 400 `Job status: error`. |\n| NEG-011 | Publish marketplace with invalid UUID | 400 invalid source ID. |\n| NEG-012 | Publish same source/type twice | 409 duplicate marketplace item. |\n| NEG-013 | Rate marketplace item as 0 or 6 | 422 validation error. |\n| NEG-014 | AI tool unknown value | 200 with `error: \"Unknown tool: ...\"`. |\n\n### 4.5 API vs UI Validation Points\n\n| Validation | UI | API | QA conclusion |\n|---|---|---|---|\n| Template name required | UI defaults blank to `Untitled Template` | Required by Pydantic | Test both UI and API direct. |\n| Placeholder name normalization | Yes | No equivalent normalization | API can create non-normalized names if DB accepts. |\n| Placeholder sample required | Yes | No backend validator | API direct can omit sample. |\n| Manual SQL required | Yes | Yes | Consistent. |\n| AI prompt required | Yes | Yes | Consistent. |\n| Output target | Selector | Pydantic/DB checks | Consistent for create/generate. |\n| Output target list filter | UI sends | Not implemented | Defect/risk. |\n| Publish change summary | UI sends JSON body | Handler uses query parameter | Defect/risk. |\n| Unknown tokens | UI text only | No backend validation endpoint currently enforced | Backend can render unresolved tokens. |\n| Auth/role permissions | None | None | Cannot test role restrictions as implemented. |\n\n### 4.6 Data Consistency Checks\n\n| Check | Query/verification |\n|---|---|\n| Template save | `templates.layout_json.blocks` matches UI block order/content after reload. |\n| Publish | `templates.status='published'`; `template_versions` has new immutable snapshot. |\n| Revert | `templates.status='draft'`; previous `template_versions` row still exists. |\n| Delete/archive | Template row remains with `status='archived'`; default UI list hides it. |\n| Placeholder binding | Inserting known token creates `template_placeholders` row unless duplicate constraint blocks it. |\n| Placeholder delete | Deleting registry item should fail or cascade depending FK; current DDL has FK from `template_placeholders` without cascade to registry. |\n| Document generation | `render_jobs` inserted as running then success/error; result file exists for success. |\n| Runtime params | `render_jobs.runtime_params` stores submitted runtime params. |\n| Audit events | Create/update/publish/render/generate/success/error rows exist with expected entity/action/actor. |\n| Marketplace import | New template/block/placeholder is created and marketplace downloads increments. |\n| Marketplace duplicate | Same source/type cannot create duplicate marketplace item. |\n| Blocks library | Saved block JSON includes original block fields and stored type. |\n\n### 4.7 Suggested QA Test Suite Structure\n\n| Suite | Coverage |\n|---|---|\n| UI smoke | Route rendering, navigation, loading/empty/error states. |\n| Template UI | Create/open/edit/save/publish/revert/archive. |\n| Editor UI | Block operations, drag reorder, token insert, inspector validation, library save/use. |\n| Placeholder UI | CRUD, SQL run, AI SQL generation, datasource list. |\n| Generation UI | Generate all formats, poll job, download/view, error cases. |\n| Marketplace UI | List/filter/rate/publish/import. |\n| Audit UI | Filter/search/expand details and actor/action consistency. |\n| API contract | Direct endpoint positive/negative validation using Postman/Newman/pytest. |\n| DB consistency | SQL checks after API/UI flows. |\n| Security/regression | SQL injection attempts, unauthorized access assumption, CORS exposure. |\n\n---\n\n## 5. Known Source-Level Gaps for Defect Tracking\n\n| Gap ID | Description | Impact |\n|---|---|---|\n| GAP-001 | Frontend `Template` type uses `root_layout_json`, backend uses `layout_json`; adapter code compensates in editor only. | Risk of bugs in components expecting one shape. |\n| GAP-002 | UI template format filter sends `output_target`; backend `list_templates` does not apply it. | UI filter may be misleading. |\n| GAP-003 | `publishTemplate` sends `change_summary` in JSON body, backend handler parameter is query parameter. | Version summary may always default to `Initial publish`. |\n| GAP-004 | Marketplace publish/rate insert audit logs twice in route code. | Duplicate audit rows. |\n| GAP-005 | Documents page format filter only lists `pdf`, `docx`, `html`; backend supports `xlsx`, `md`. | Generated XLSX/MD jobs are harder to filter. |\n| GAP-006 | Generate API returns `status:\"success\"` immediately even if job later becomes `error`. | Clients must poll job; response naming is misleading. |\n| GAP-007 | Placeholder delete may fail for in-use placeholders due to FK constraints; route does not catch IntegrityError. | Possible 500 instead of user-friendly error. |\n| GAP-008 | No actual authentication/authorization despite user roles implied by UI/audit. | Security and governance limitation. |\n| GAP-009 | UI contains mojibake/encoding artifacts in visible labels. | Visual quality issue. |\n| GAP-010 | SQL is user-authored and executed directly against datasource. | High-risk security and data safety area. |\n\n",
+  "design": "# Template Builder Application - QA-Focused BRD/FRD, HLD, LLD, and QA Analysis..\n\nSource basis: `Template-Builder-ui/template-builder-ui` React application and `template-builder-engine/template-builder-engine` FastAPI backend, OpenAPI file, database migration, renderers, and route handlers.\n\nImportant evidence rule: Requirements below are inferred from implemented source code and checked contracts only. Items marked \"Observed gap/risk\" are not assumed behavior; they are source-level inconsistencies or missing safeguards that QA should verify.\n\n---\n\n## 1. Requirement Document (BRD + FRD)\n\n### 1.1 Project Overview\n\nTemplate Builder Application is a web-based document template builder that allows users to create reusable block-based templates, insert dynamic placeholders, preview/generate documents, manage reusable blocks and placeholders, publish assets to a marketplace, and review audit/document history.\n\nThe backend provides REST APIs under `/v1`, stores metadata in PostgreSQL schemas `template_builder` and `eivs`, resolves placeholders from configured datasources, and renders output files in `html`, `docx`, `pdf`, `xlsx`, or `md`.\n\n### 1.2 Objective\n\n| ID | Objective | Expected behavior |\n|---|---|---|\n| OBJ-01 | Enable template creation and management | User can create, open, edit, publish, archive, and revert templates. |\n| OBJ-02 | Enable reusable data placeholders | User can create placeholders backed by SQL or AI prompt mode and use them as `{{token}}` values inside templates. |\n| OBJ-03 | Enable document generation | User can generate documents from templates with runtime parameters and download generated files. |\n| OBJ-04 | Enable governance/reuse | System records audit events and supports reusable blocks plus marketplace publish/import/rating. |\n| OBJ-05 | Support QA/API testing | Backend exposes testable CRUD, generation, preview, audit, datasource, test, AI, import, and marketplace endpoints. |\n\n### 1.3 User Roles\n\nThe source code does not implement authentication or authorization. The frontend sends `x-user-id` from `localStorage.tb_user_id`, defaulting to `dev_user`; several backend operations hardcode `system` or `dev_user`.\n\n| Role | Evidence | Allowed behavior |\n|---|---|---|\n| Template Designer | React editor pages and template APIs | Create/edit templates, add blocks, insert placeholders, save, publish, generate, use AI tools. |\n| Placeholder Manager | Placeholder registry page and APIs | Create/edit/delete placeholders, run SQL samples, generate SQL from prompt. |\n| Marketplace Contributor | Marketplace page and APIs | Publish/import/rate templates, blocks, and placeholders. |\n| QA/Admin Viewer | Audit/documents pages and APIs | View audit events and generated document jobs. |\n| External Integrator | `/v1/templates/{id}/inputs`, `/v1/documents/generate` | Discover runtime inputs and call document generation API. |\n\n### 1.4 End-to-End User Flow\n\n1. User opens `/templates`; system loads templates using `GET /v1/templates`.\n2. User creates a template; frontend sends `POST /v1/templates` with empty layout `{ \"blocks\": [] }`.\n3. User opens `/templates/{id}`; editor loads template and placeholders.\n4. User adds text/table/image/section blocks to canvas.\n5. User inserts placeholder tokens from the palette or types `{{...}}` manually.\n6. User saves; frontend sends `PUT /v1/templates/{id}` with `layout_json: { blocks: [...] }`.\n7. User optionally publishes; backend creates a version and updates status to `published`.\n8. User opens Generate panel, selects output format, provides runtime parameters, and calls `POST /v1/documents/generate`.\n9. Backend creates a render job, resolves SQL/AI/sample values, renders file, stores result path, updates job status.\n10. User downloads or views result through `/v1/documents/jobs/{job_id}/download`.\n11. System records audit events for create/update/publish/render/generate/success/error and marketplace actions where implemented.\n\n### 1.5 Functional Requirements\n\n#### Template Management\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-TPL-001 | System shall list templates. | `GET /v1/templates` returns templates ordered by newest first; UI hides archived templates unless archived filter is selected. | Verify filters, empty state, status counts. |\n| FR-TPL-002 | System shall filter templates by status, industry, tag/search where backend supports it. | Backend supports `status_filter`, `industry`, `tag`, `search`; UI also sends `output_target`, but backend does not filter output target. | Confirm `output_target` filter gap. |\n| FR-TPL-003 | System shall create a draft template. | `POST /v1/templates` creates `status='draft'`, stores layout JSON, output target, locale, tags, industry, creator, and audit event. | Validate required fields and response body. |\n| FR-TPL-004 | System shall open a template by ID. | Existing ID returns template; missing ID returns 404 `Template not found`. | Verify UUID and non-existent ID behavior. |\n| FR-TPL-005 | System shall update editable templates. | Draft templates can update name, description, output target, layout, locales, industry, tags; published templates return 400. | Verify no-field update returns 400. |\n| FR-TPL-006 | System shall archive a template from the list. | `DELETE /v1/templates/{id}` updates template status to `archived` and returns 204. | Verify data remains in DB with archived status. |\n| FR-TPL-007 | System shall publish draft templates. | `POST /v1/templates/{id}/publish` creates a version using next version number, sets template status to `published`, writes audit. | Verify only draft can publish. |\n| FR-TPL-008 | System shall revert published templates to draft. | `POST /v1/templates/{id}/revert-to-draft` changes status to draft without deleting version history. | Verify version history remains. |\n| FR-TPL-009 | System shall list template versions. | `GET /v1/templates/{id}/versions` returns versions newest first. | Verify version numbers increment. |\n| FR-TPL-010 | System shall identify placeholders used by a template. | `GET /v1/templates/{id}/placeholders` scans text content, table bindings, image source, and section children for `{{token}}`, then returns active registry matches. | Verify unresolved tokens are omitted here. |\n| FR-TPL-011 | System shall expose runtime input requirements. | `GET /v1/templates/{id}/inputs` returns SQL params, AI prompt placeholders, unresolved tokens, and example `/documents/generate` payload. | Verify manual SQL token extraction and AI prompt mode. |\n\n#### Editor and Block Management\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-EDT-001 | System shall provide a block canvas. | User can add `text`, `table`, `image`, and `section` blocks. | Verify block IDs are UUIDs on frontend. |\n| FR-EDT-002 | System shall reorder blocks. | Blocks can be reordered by drag handle using `@dnd-kit`; up/down controls also exist. | Verify saved order persists after reload. |\n| FR-EDT-003 | System shall delete blocks. | Deleted blocks are removed from state; selected ID clears if deleted. | Verify save persists deletion. |\n| FR-EDT-004 | System shall edit text block content. | Text content updates local state and marks template dirty. | Verify save button state. |\n| FR-EDT-005 | System shall edit text alignment and font size. | Alignment values: `left`, `center`, `right`; font size constrained by controls from 10 to 32 px. | Verify renderer applies these to HTML output. |\n| FR-EDT-006 | System shall edit table columns/cells. | Table has columns with `header` and `binding`, rows, and optional `repeat` SQL. | Verify table rendering with bindings and repeat datasets. |\n| FR-EDT-007 | System shall edit image source. | Image block stores `src`; empty src renders image placeholder in HTML. | Verify URL and `{{logo_url}}` behavior. |\n| FR-EDT-008 | System shall support reusable block library. | User can save a selected block to `/v1/blocks/`, browse library, and add saved block with a new block ID. | Verify tags/search/type filtering. |\n| FR-EDT-009 | System shall detect unknown text tokens. | Inspector compares text block `{{token}}` values against placeholder registry and displays unknown tokens. | Verify table/image token validation gap: validation applies only to text blocks. |\n\n#### Placeholder Registry\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-PH-001 | System shall list placeholders. | `GET /v1/registry/placeholders` returns registry rows ordered newest first; optional name search uses `ILIKE`. | Verify datasource/classification filters are not implemented despite OpenAPI. |\n| FR-PH-002 | System shall create manual SQL placeholders. | Requires `name`, `generation_mode=manual_sql`, `sql_text`, `datasource_id`, `sample_value`, `created_by`; backend validates `sql_text`. | Verify 422 validation on missing SQL. |\n| FR-PH-003 | System shall create AI prompt placeholders. | Requires `generation_mode=llm_prompt` and `prompt`; backend validates prompt. | Verify sample value requirement is frontend-only. |\n| FR-PH-004 | System shall normalize placeholder names in UI. | UI lowercases, replaces spaces with `_`, and strips non `[a-z0-9_]`. | Verify backend accepts raw names if called directly. |\n| FR-PH-005 | System shall test SQL against datasource. | `POST /v1/datasources/test-sql` executes SQL and returns scalar/list/table formatted result or error string. | Verify query failure returns 200 with `error`, not HTTP error. |\n| FR-PH-006 | System shall generate SQL from AI prompt. | `POST /v1/ai/generate-sql` calls `LLM_WEBHOOK_URL`, executes returned SQL, and returns SQL/value/error. | Verify webhook failure and SQL failure responses. |\n| FR-PH-007 | System shall update placeholders. | `PUT /v1/registry/placeholders/{id}` updates name/mode/prompt/sql/sample/type/cardinality. | UI disables name editing, but backend allows name change. |\n| FR-PH-008 | System shall delete placeholders. | `DELETE /v1/registry/placeholders/{id}` deletes registry row; 404 if missing. | Verify FK constraint behavior when bound/in-use. |\n\n#### Document Generation and Preview\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-DOC-001 | System shall preview templates with sample values. | `POST /v1/documents/preview` loads template, builds sample context, returns rendered HTML and placeholder count. | Verify missing template 404. |\n| FR-DOC-002 | System shall generate documents. | `POST /v1/documents/generate` creates running job, renders requested format, updates status to success or error, and returns `{status:\"success\", job_id}` even when internal render later fails. | Verify job status after error. |\n| FR-DOC-003 | System shall support output formats. | API validates `html|docx|pdf|xlsx|md`; renderers exist for all five. | Verify file extension and media type. |\n| FR-DOC-004 | System shall poll job status. | `GET /v1/documents/jobs/{id}` returns status, target, result path, logs, created/updated timestamps. | Verify 404 for unknown job. |\n| FR-DOC-005 | System shall list jobs. | `GET /v1/documents/jobs?limit=50` returns newest jobs, optionally by template. | Verify limit behavior and template filter. |\n| FR-DOC-006 | System shall download successful jobs. | `GET /v1/documents/jobs/{id}/download` returns file response only when job status is success and file exists. | Verify 400 for non-success job. |\n| FR-DOC-007 | System shall render placeholder values. | Renderer replaces exact `{{key}}` tokens with context values; unmatched tokens remain in output. | Verify spacing/case sensitivity. |\n\n#### AI Tools\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-AI-001 | System shall generate text content from description. | `/v1/ai/tools` with `tool=generate` calls LLM and returns generated text or error field. | Verify missing description returns `error`. |\n| FR-AI-002 | System shall polish selected text. | `tool=polish` requires content and tone, preserves placeholders via prompt instruction. | Verify selected text block required in UI. |\n| FR-AI-003 | System shall translate selected text. | `tool=translate` uses Google Translate API, protects `{{token}}` placeholders using sentinels and restores them. | Verify missing `GOOGLE_TRANSLATE_KEY`. |\n| FR-AI-004 | System shall check template anomalies. | `tool=check` sends all text block content to LLM and returns issues/no issues text. | Verify no text blocks case. |\n\n#### Marketplace, Audit, Blocks, Tests, Import\n\n| Req ID | Requirement | Expected behavior | Test points |\n|---|---|---|---|\n| FR-MP-001 | System shall list marketplace items. | `GET /v1/marketplace/` supports item type, tag, search, public-only. | UI passes `item_type`. |\n| FR-MP-002 | System shall publish marketplace items. | Template/block/placeholder source must exist; duplicate source/type returns 409. | Verify only published templates are selectable in UI. |\n| FR-MP-003 | System shall import marketplace items. | Import copies source or stored payload into local template/block/placeholder and increments downloads. | Verify import of deleted source with/without payload. |\n| FR-MP-004 | System shall rate marketplace items. | Rating must be 1.0 to 5.0; backend recalculates average using downloads as vote count proxy. | Verify boundary 1 and 5. |\n| FR-AUD-001 | System shall list audit events. | `GET /v1/audit/events` supports filters `entity_type`, `action`, `actor`, `limit`. | Verify newest first and expanded details JSON. |\n| FR-BLK-001 | System shall manage block library. | `/v1/blocks/` supports list/create/get/delete. | Verify invalid UUID returns 400. |\n| FR-TST-001 | System shall support template tests. | Routes exist for list/create/update/delete/run one/run all. | Verify actual logic in `backend/src/api/tests.py`. |\n| FR-IMP-001 | System shall import templates from file or URL. | Routes exist at `/v1/templates/import/file` and `/v1/templates/import/url`. | Verify accepted file types and extraction behavior from `import_routes.py`. |\n\n### 1.6 Non-Functional Requirements\n\n| NFR ID | Requirement | Expected behavior / measurable check |\n|---|---|---|\n| NFR-001 | API availability | FastAPI starts only after DB connection succeeds; `/healthz` and `/v1/healthz` return status OK. |\n| NFR-002 | CORS | Backend allows all origins, methods, and headers. |\n| NFR-003 | Auditability | Business operations should write audit events; QA must verify duplicate audit writes in marketplace publish/rate. |\n| NFR-004 | Data persistence | Templates, versions, placeholders, jobs, blocks, marketplace, and audit events persist in PostgreSQL. |\n| NFR-005 | File persistence | Generated result files are written to `RESULTS_DIR`, default `/app/results`. |\n| NFR-006 | Render format support | Document generation shall support HTML, DOCX, PDF, XLSX, Markdown. |\n| NFR-007 | Client error usability | Axios interceptor converts backend `detail` into readable Error messages. |\n| NFR-008 | Responsiveness | UI has loading, empty, and error states for main list pages. |\n| NFR-009 | Security baseline | SQL values are single-quote escaped during string replacement, but SQL text is still executed directly; this is a high-risk area. |\n| NFR-010 | Observability | Backend logs connection, resolver, render, AI, and datasource test failures. |\n\n### 1.7 Assumptions\n\nThese are operational assumptions required by the source code, not business guesses.\n\n| ID | Assumption |\n|---|---|\n| ASM-001 | `VITE_API_BASE` points to backend `/v1`; some download calls assume it is defined, while Documents page has fallback `http://localhost:10001/v1`. |\n| ASM-002 | PostgreSQL has schemas/tables from `db/migrations/V1__init.sql`. |\n| ASM-003 | `uuid-ossp` extension is available for DB-side UUID generation. |\n| ASM-004 | Datasource rows exist in `eivs.datasources` and connection strings are valid. |\n| ASM-005 | AI features require `COHERE_API_KEY`, `GOOGLE_TRANSLATE_KEY`, `LLM_ENDPOINT`, or `LLM_WEBHOOK_URL` depending on feature. |\n| ASM-006 | Current user identity is supplied via `x-user-id` or defaults to `dev_user/system`; no real auth is enforced. |\n\n### 1.8 Constraints\n\n| ID | Constraint |\n|---|---|\n| CON-001 | Published templates cannot be modified via `PUT /templates/{id}`. |\n| CON-002 | Template publish only works when current status is `draft`. |\n| CON-003 | Output target must be one of `html`, `docx`, `pdf`, `xlsx`, `md`. |\n| CON-004 | Locale in document generation must match two lowercase letters, e.g. `en`. |\n| CON-005 | Placeholder registry names are unique at DB level. |\n| CON-006 | Marketplace type must be `template`, `block`, or `placeholder`. |\n| CON-007 | Marketplace rating must be between 1.0 and 5.0. |\n| CON-008 | Template layout is expected as JSON object `{ \"blocks\": [...] }`. |\n| CON-009 | UI token validation covers text blocks only, not table bindings or image source. |\n\n### 1.9 Error Handling Requirements\n\n| Area | Trigger | Expected behavior |\n|---|---|---|\n| Template get/update/delete | Missing template ID | 404 `Template not found`. |\n| Template update | Published template | 400 `Cannot modify a published template; create a new version instead`. |\n| Template update | Empty request body | 400 `No fields to update`. |\n| Template create/update | Invalid output target DB check | 422 invalid output target message. |\n| Publish | Missing or non-draft template | 404 `Template not found or not in draft status`. |\n| Placeholder create | Missing SQL in manual mode | Pydantic validation error. |\n| Placeholder create | Missing prompt in AI mode | Pydantic validation error. |\n| Datasource test | Missing datasource | 404 datasource not found. |\n| Datasource test | SQL exception | 200 response with `{ \"value\": \"\", \"error\": \"...\" }`. |\n| Document generate | Missing template | 404 template not found. |\n| Document render failure | Renderer/resolver exception | Job status becomes `error`; API still returns generation response with job ID. |\n| Download | Unknown job | 404 job not found. |\n| Download | Non-success job | 400 with current job status. |\n| Download | Missing file | 404 file not found/no file generated. |\n| Marketplace publish | Invalid UUID | 400 invalid source ID. |\n| Marketplace publish | Duplicate item | 409 already published. |\n| Marketplace import | Missing public item | 404 public item not found. |\n| AI tools | Missing config/API failure | Response body contains `error` string. |\n\n---\n\n## 2. High Level Design (HLD)\n\n### 2.1 System Architecture Diagram\n\n```text\nBrowser / React UI (Vite)\n  |\n  | Axios REST calls with x-user-id\n  v\nFastAPI Backend (/v1)\n  |-- Templates API\n  |-- Placeholder Registry API\n  |-- Datasources/Test SQL API\n  |-- Documents Preview/Generate/Jobs API\n  |-- Blocks Library API\n  |-- Marketplace API\n  |-- Audit API\n  |-- AI Tools API\n  |\n  | SQLAlchemy async + asyncpg\n  v\nPostgreSQL\n  |-- template_builder.templates\n  |-- template_builder.template_versions\n  |-- template_builder.placeholders_registry\n  |-- template_builder.template_placeholders\n  |-- template_builder.render_jobs\n  |-- template_builder.blocks_library\n  |-- template_builder.marketplace_items\n  |-- template_builder.audit_events\n  |-- eivs.datasources / eivs.intents / eivs.intent_templates\n  |\n  | Datasource connection_key\n  v\nExternal/domain databases (example: kasetti_bank)\n\nAI/Webhook integrations:\n  FastAPI -> Cohere or LLM_ENDPOINT\n  FastAPI -> Google Translate\n  FastAPI -> LLM_WEBHOOK_URL for SQL/value generation\n\nFile output:\n  FastAPI renderers -> RESULTS_DIR -> FileResponse download\n```\n\n### 2.2 Frontend Architecture\n\n| Layer | Files | Responsibility |\n|---|---|---|\n| Routing shell | `src/App.tsx`, `components/layout/*` | Defines routes and shared layout/sidebar. |\n| Pages | `src/pages/*` | Templates, Editor, Placeholder Registry, Marketplace, Audit Log, Documents. |\n| API clients | `src/api/*` | Axios client, endpoint wrappers, response error normalization. |\n| Editor components | `components/editor/*` | Top bar, palette, canvas, inspector, preview, generate, AI tools, tests, versions. |\n| Block components | `components/editor/blocks/*` | Text/table/image/section block rendering and editing. |\n| Shared UI | `components/shared/*` | Status badge, spinner, error alert, empty state. |\n| Types | `src/types/api.ts` | TypeScript API/domain interfaces. |\n| Tests | `src/__tests__/*` | Unit/component/API tests using Jest and Testing Library. |\n\n### 2.3 Backend/API Architecture\n\n| Layer | Files | Responsibility |\n|---|---|---|\n| App bootstrap | `backend/src/main.py` | Creates FastAPI app, DB async engine, CORS, routers. |\n| API routers | `backend/src/api/*.py` | REST endpoint handlers. |\n| Core resolver | `backend/src/core/resolver.py` | Runtime SQL parameter injection, datasource query execution, formatting. |\n| Renderers | `backend/src/core/renderers/*.py` | Convert `layout_json` and context to HTML/DOCX/PDF/XLSX/MD. |\n| DB migration | `db/migrations/V1__init.sql` | PostgreSQL schema for all phases. |\n| Contracts | `openapi.yaml`, `backend/schema.py` | API schema reference; not fully aligned with implemented handlers. |\n\n### 2.4 Module Breakdown\n\n| Module | Frontend | Backend | Database |\n|---|---|---|---|\n| Templates | `TemplatesPage`, `EditorPage`, `api/templates.ts` | `templates.py` | `templates`, `template_versions`, `template_placeholders` |\n| Editor blocks | `BlockCanvas`, block components | `blocks.py` | `blocks_library` |\n| Placeholders | `PlaceholderRegistryPage`, `PlaceholderPalette` | `placeholders.py`, `datasources.py`, `resolver.py` | `placeholders_registry`, `eivs.datasources` |\n| Documents | `GeneratePanel`, `DocumentsPage`, `PreviewPane` | `documents.py`, renderers | `render_jobs` plus output files |\n| Marketplace | `MarketplacePage`, `api/marketplace.ts` | `marketplace.py` | `marketplace_items` |\n| Audit | `AuditLogPage`, `api/audit.ts` | `audit.py`, inline audit helpers | `audit_events` |\n| AI tools | `AIToolsPanel`, registry AI SQL controls | `ai.py` | AI suggestions table exists, not central to implemented tools |\n| Tests | `TestsPanel` | `tests.py` | `template_tests` |\n| Import | `ImportTemplateModal` | `import_routes.py`, `import_template.py` | `templates`, `uploaded_documents` where applicable |\n\n### 2.5 Data Flow (UI -> API -> DB)\n\n#### Template Save\n\n```text\nEditorPage state blocks[]\n  -> updateTemplate(id, { name, output_target, root_layout_json: blocks })\n  -> PUT /v1/templates/{id}\n  -> template_builder.templates.layout_json = {\"blocks\":[...]}\n  -> audit_events action=update\n  -> UI clears dirty flag\n```\n\n#### Placeholder Resolution and Document Generation\n\n```text\nGeneratePanel runtime_params\n  -> POST /v1/documents/generate\n  -> insert render_jobs(status=running)\n  -> load template layout_json\n  -> load active placeholders\n  -> AI placeholders:\n       runtime_params[placeholder_name] OR runtime_params.prompt OR saved prompt\n       -> LLM_WEBHOOK_URL -> value or sample fallback\n  -> SQL placeholders:\n       group by datasource connection_key\n       replace {{param}} in sql_text\n       execute SQL via asyncpg\n       apply format_json\n  -> table repeat SQL:\n       execute repeat SQL and store dataset rows by block_id\n  -> renderer writes file\n  -> update render_jobs(status=success/error)\n  -> GET /documents/jobs/{job_id}/download returns file\n```\n\n### 2.6 Technology Stack\n\n| Area | Technology |\n|---|---|\n| Frontend | React 19, TypeScript, Vite, React Router 7 |\n| HTTP client | Axios |\n| Drag and drop | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` |\n| Testing | Jest, ts-jest, Testing Library, jest-dom |\n| Backend | Python FastAPI, Pydantic, SQLAlchemy async, asyncpg |\n| Database | PostgreSQL |\n| Render outputs | Custom HTML/Markdown renderers and DOCX/PDF/XLSX renderer modules |\n| AI integrations | Cohere API or `LLM_ENDPOINT`, Google Translate API, `LLM_WEBHOOK_URL` |\n| Deployment artifacts | Dockerfile, docker-compose.yml |\n\n### 2.7 Integration Points\n\n| Integration | Direction | Purpose | Configuration |\n|---|---|---|---|\n| React -> FastAPI | Frontend to backend | CRUD/generation/audit/AI | `VITE_API_BASE` |\n| FastAPI -> PostgreSQL | Backend to DB | Metadata storage | `DATABASE_URL` or `DB_URL` |\n| FastAPI -> datasource DB | Backend to domain DB | Resolve placeholder SQL | `eivs.datasources.connection_key`, `KASETTI_DS_URL` |\n| FastAPI -> LLM webhook | Backend to webhook | AI prompt value/SQL generation | `LLM_WEBHOOK_URL` |\n| FastAPI -> Cohere/LLM service | Backend to AI | Generate/polish/check text | `COHERE_API_KEY` or `LLM_ENDPOINT` |\n| FastAPI -> Google Translate | Backend to API | Translate text preserving tokens | `GOOGLE_TRANSLATE_KEY` |\n| FastAPI -> filesystem | Backend local file write | Store generated documents | `RESULTS_DIR` |\n\n---\n\n## 3. Low Level Design (LLD)\n\n### 3.1 Screen-wise UI Breakdown\n\n#### Templates Page (`/templates`)\n\n| UI area | Behavior |\n|---|---|\n| Header | Shows Templates title, Import button, New Template button. |\n| Stats | Displays total, draft, published counts from currently loaded list. |\n| Filters | Search, status, output format, industry. |\n| Table | Shows name, status, format, industry, created date, Open/Delete actions. |\n| New Template modal | Captures name, output format, optional industry; blank name becomes `Untitled Template`. |\n| Delete | Confirms browser modal, calls archive endpoint, removes row locally. |\n| Empty/error/loading | Dedicated states shown. |\n\nObserved gap/risk: UI sends `output_target` filter but backend list endpoint ignores it.\n\n#### Editor Page (`/templates/{id}`)\n\n| UI area | Behavior |\n|---|---|\n| Top bar | Name/output target editing, save, publish/revert, generate, versions, tests, AI tools. |\n| Placeholder palette | Lists registry placeholders and inserts tokens into selected block. |\n| Canvas | Adds/reorders/edits/deletes blocks; can save blocks to library. |\n| Inspector | Edits selected block properties; validates unknown text tokens. |\n| Preview section | Open/close preview after refresh; receives blocks/placeholders/template ID. |\n| Generate panel | Builds runtime params, submits generation, polls job, downloads/views result. |\n| Version panel | Lists versions and can restore layout to current state. |\n| Tests panel | Manages template tests. |\n| AI tools panel | Generate/polish/translate/check content. |\n\n#### Placeholder Registry Page (`/registry/placeholders`)\n\n| UI area | Behavior |\n|---|---|\n| Header | New Placeholder button. |\n| Datasource banner | Lists active datasources from `/datasources`. |\n| Search/table | Filters by placeholder name and displays token, datasource, SQL, sample, type, actions. |\n| Create/edit modal | Supports manual SQL and AI prompt modes. |\n| SQL Run | Replaces `{{param}}` with guessed default values, calls datasource test endpoint, fills sample value. |\n| AI Generate SQL | Calls `/ai/generate-sql`, fills SQL and sample value. |\n| Submit validation | Requires normalized name, mode-specific SQL/prompt, and sample value. |\n\nObserved gap/risk: UI hint says popup asks for test values, but implementation auto-replaces with defaults and no popup exists.\n\n#### Documents Page (`/documents`)\n\n| UI area | Behavior |\n|---|---|\n| Header/stats | Shows generated job totals, successes, unique templates, last generated. |\n| Filters | Search by template name; format filter only includes `pdf`, `docx`, `html`. |\n| Table | Shows template, format, parameters, status, generated time, View/Download. |\n| View modal | PDF opens new tab; DOCX shows info message; HTML/other text loads into iframe via download endpoint. |\n| Clear history | Clears current UI state only; backend job history remains. |\n\n#### Marketplace Page (`/marketplace`)\n\n| UI area | Behavior |\n|---|---|\n| Filters | Search, type, tag. |\n| Cards | Show type, license, name, description, tags, rating, downloads, owner, date. |\n| Import | Calls marketplace import; template import optionally navigates to templates. |\n| Rating | 1-5 star click calls backend rate endpoint. |\n| Publish modal | Select type/source, name, description, tags, license and publish. |\n\n#### Audit Log Page (`/audit`)\n\n| UI area | Behavior |\n|---|---|\n| Header | Refresh button. |\n| Stats | Total events, today, errors, active users. |\n| Filters | Search, entity type, action. |\n| Table | Time, entity, action, summary, actor; expandable details JSON. |\n\n### 3.2 Component-level Behavior\n\n| Component | Behavior |\n|---|---|\n| `EditorTopBar` | Edits template metadata and triggers save/publish/generate/version/test/AI panels. |\n| `BlockCanvas` | Owns add/reorder/delete/save-to-library actions and renders each block in sortable context. |\n| `TextBlock` | Edits text content; receives known tokens for unknown-token visual handling. |\n| `TableBlock` | Edits headers, bindings, rows, repeat value and reports focused cells for token insertion. |\n| `ImageBlock` | Edits image source. |\n| `SectionBlock` | Edits section label. |\n| `InspectorPanel` | Edits selected block properties and provides `{{` autocomplete for text blocks. |\n| `PlaceholderPalette` | Supplies placeholder token insertion and drag token payload. |\n| `GeneratePanel` | Builds runtime params, calls document generation, polls up to 30 seconds, downloads/views file. |\n| `AIToolsPanel` | Calls `/ai/tools` and can apply generated text to selected text block. |\n| `PreviewPane` | Renders preview from blocks/placeholders/template ID. |\n| `VersionHistoryPanel` | Lists/restores versions. |\n| `TestsPanel` | Template test case workflow. |\n\n### 3.3 State Management Structure\n\nThe frontend uses local React component state only; no Redux/Zustand/context store is implemented for domain data.\n\n| State owner | State |\n|---|---|\n| `TemplatesPage` | templates, loading/error, create modal/form, filters, import modal. |\n| `EditorPage` | template, blocks, selected block ID, dirty/saving/loading/error, placeholders, preview/generate/version/test/AI panel toggles, focused table cell. |\n| `PlaceholderRegistryPage` | placeholders, datasources, form, modal, edit ID, search, loading/submitting/sample states. |\n| `GeneratePanel` | generation job, format, params, error/loading/download state, API preview state. |\n| `MarketplacePage` | items, published templates, filters, import state, publish form/modal/error/success, block/placeholder source lists. |\n| `AuditLogPage` | events, filters, expanded detail row, loading/error. |\n| `DocumentsPage` | jobs, filters, view modal/content/loading. |\n\nLocal storage keys:\n\n| Key | Purpose |\n|---|---|\n| `tb_user_id` | Sent as `x-user-id`; defaults to `dev_user`. |\n| `tb_generated_jobs` | Saved by `GeneratePanel`, but Documents page currently loads backend jobs, not this local list. |\n\n### 3.4 API Request/Response Structure\n\n#### Templates\n\nCreate:\n\n```json\nPOST /v1/templates\n{\n  \"name\": \"Loan Closure Letter\",\n  \"description\": \"\",\n  \"output_target\": \"pdf\",\n  \"layout_json\": { \"blocks\": [] },\n  \"default_locale\": \"en\",\n  \"supported_locales\": [\"en\"],\n  \"industry\": \"banking\",\n  \"tags\": [],\n  \"created_by\": \"dev_user\"\n}\n```\n\nResponse:\n\n```json\n{\n  \"template_id\": \"uuid\",\n  \"name\": \"Loan Closure Letter\",\n  \"description\": \"\",\n  \"status\": \"draft\",\n  \"output_target\": \"pdf\",\n  \"layout_json\": { \"blocks\": [] },\n  \"default_locale\": \"en\",\n  \"supported_locales\": [\"en\"],\n  \"industry\": \"banking\",\n  \"tags\": [],\n  \"created_by\": \"dev_user\",\n  \"created_at\": \"2026-05-06T...\"\n}\n```\n\nUpdate:\n\n```json\nPUT /v1/templates/{template_id}\n{\n  \"name\": \"Updated Name\",\n  \"output_target\": \"html\",\n  \"layout_json\": {\n    \"blocks\": [\n      {\n        \"block_id\": \"uuid\",\n        \"type\": \"text\",\n        \"content\": \"Dear {{customer_name}}\",\n        \"align\": \"left\",\n        \"fontSize\": 14\n      }\n    ]\n  },\n  \"tags\": []\n}\n```\n\nPublish:\n\n```json\nPOST /v1/templates/{template_id}/publish\n{\n  \"change_summary\": \"Initial publish\"\n}\n```\n\nActual handler note: `publish_template` accepts `change_summary` as a query parameter, while frontend sends JSON body. If QA observes summaries always becoming `Initial publish`, this mismatch is the reason.\n\n#### Placeholders\n\nManual SQL create:\n\n```json\nPOST /v1/registry/placeholders\n{\n  \"name\": \"customer_name\",\n  \"generation_mode\": \"manual_sql\",\n  \"sql_text\": \"SELECT full_name FROM crm.customers WHERE customer_id = '{{customer_id}}'\",\n  \"datasource_id\": 1,\n  \"value_type\": \"string\",\n  \"cardinality\": \"scalar\",\n  \"format_json\": {},\n  \"sample_value\": \"John Valid\",\n  \"metadata\": {},\n  \"is_active\": true,\n  \"created_by\": \"dev_user\"\n}\n```\n\nAI prompt create:\n\n```json\nPOST /v1/registry/placeholders\n{\n  \"name\": \"branch_manager\",\n  \"generation_mode\": \"llm_prompt\",\n  \"prompt\": \"Get the branch manager name for this loan\",\n  \"datasource_id\": 1,\n  \"sample_value\": \"Anita Rao\",\n  \"value_type\": \"string\",\n  \"cardinality\": \"scalar\",\n  \"created_by\": \"dev_user\"\n}\n```\n\n#### Datasource SQL Test\n\n```json\nPOST /v1/datasources/test-sql\n{\n  \"datasource_id\": 1,\n  \"sql_text\": \"SELECT full_name FROM crm.customers WHERE customer_id = '1'\",\n  \"cardinality\": \"scalar\"\n}\n```\n\nResponse:\n\n```json\n{ \"value\": \"John Valid\", \"error\": null }\n```\n\n#### Document Generation\n\n```json\nPOST /v1/documents/generate\n{\n  \"template_id\": \"uuid\",\n  \"output_target\": \"pdf\",\n  \"locale\": \"en\",\n  \"runtime_params\": {\n    \"customer_id\": \"1\",\n    \"month\": \"March 2026\"\n  }\n}\n```\n\nImmediate response:\n\n```json\n{ \"status\": \"success\", \"job_id\": \"uuid\" }\n```\n\nJob status:\n\n```json\nGET /v1/documents/jobs/{job_id}\n{\n  \"job_id\": \"uuid\",\n  \"status\": \"success\",\n  \"output_target\": \"pdf\",\n  \"result_location\": \"/app/results/{job_id}.pdf\",\n  \"logs\": null,\n  \"created_at\": \"2026-05-06T...\",\n  \"updated_at\": \"2026-05-06T...\"\n}\n```\n\n#### Blocks\n\n```json\nPOST /v1/blocks/\n{\n  \"name\": \"Loan Header\",\n  \"type\": \"text\",\n  \"block_json\": {\n    \"block_id\": \"uuid\",\n    \"type\": \"text\",\n    \"content\": \"Loan No: {{loan_number}}\"\n  },\n  \"tags\": [\"banking\", \"loan\"],\n  \"industry\": null\n}\n```\n\n#### Marketplace Publish\n\n```json\nPOST /v1/marketplace/\n{\n  \"type\": \"template\",\n  \"source_id\": \"uuid\",\n  \"name\": \"Loan Closure Template\",\n  \"description\": \"Template for loan closure documents\",\n  \"owner\": \"dev_user\",\n  \"license\": \"Community\",\n  \"tags\": [\"banking\", \"loan\"],\n  \"is_public\": true\n}\n```\n\n#### AI Tools\n\n```json\nPOST /v1/ai/tools\n{\n  \"tool\": \"translate\",\n  \"content\": \"Dear {{customer_name}}, your loan is closed.\",\n  \"language\": \"Hindi\"\n}\n```\n\nResponse:\n\n```json\n{ \"result\": \"translated text with {{customer_name}} preserved\", \"error\": \"\" }\n```\n\n### 3.5 Drag-and-Drop Logic\n\n| Feature | Implementation |\n|---|---|\n| Block reorder | `DndContext` with `PointerSensor` and `KeyboardSensor`; on drag end, locate active and over block IDs and call `arrayMove`. |\n| Drag handle | Sortable block exposes drag attributes/listeners on a side handle. |\n| Placeholder token drag | `PlaceholderPalette` and `BlockCanvas` share MIME key `application/x-placeholder-token`; text block drop appends `{{token}}` to content with spacing. |\n| Token click insert | If selected block is text, token is inserted at active cursor if textarea/input is focused; otherwise appended. |\n| Table token insert | Requires selected table block and focused binding/cell target; binding replaces column binding, cell replaces row cell content. |\n| Save persistence | Reorder/token changes are local until user clicks Save. |\n\n### 3.6 Validation Rules\n\n| Area | Rule | Enforced by |\n|---|---|---|\n| Template output target | `html`, `docx`, `pdf`, `xlsx`, `md` | Backend DB/check/Pydantic for generation; UI selector. |\n| Template layout | Must be JSON object, convention `{blocks: []}` | Frontend wrapper; backend stores dict. |\n| Template update | Published cannot be updated | Backend. |\n| Template create | Name required by Pydantic; UI uses default if blank | UI/backend. |\n| Placeholder manual SQL | `sql_text` required | Backend and UI. |\n| Placeholder AI prompt | `prompt` required | Backend and UI. |\n| Placeholder sample value | Required before UI submit | UI only. |\n| Placeholder name | Normalized to lowercase underscore | UI only. |\n| Datasource ID | Must exist and be active for SQL test/generate SQL | Backend. |\n| Generation locale | Two lowercase letters | Backend Pydantic regex. |\n| Generation format | Output target regex | Backend Pydantic. |\n| Marketplace source ID | Must be valid UUID and existing source | Backend. |\n| Marketplace rating | 1.0 to 5.0 | Backend Pydantic. |\n| Block name | 1-255 characters | Backend Pydantic. |\n\n### 3.7 Error Handling Logic\n\n| Component/API | Error strategy |\n|---|---|\n| Axios client | Converts backend `detail` array/string to rejected `Error(message)`. |\n| List pages | Show loading, empty, and error states; some catch blocks silently return empty lists. |\n| Editor save/publish | Sets page error string and stops saving state. |\n| Placeholder form | Shows inline submit error. |\n| Generate panel | Shows API/poll/download errors; job error logs shown when job status is `error`. |\n| Backend generation | Catches render exceptions, updates `render_jobs.status='error'`, stores logs, writes audit where possible. |\n| AI tools | Returns `200` with `{ result:\"\", error:\"...\" }` for many validation/config errors instead of raising HTTP errors. |\n| Marketplace import/rate | Uses browser alerts on failure. |\n| Documents page download/view | Uses browser alerts or iframe error HTML. |\n\n### 3.8 Edge Cases\n\n| Edge case | Expected/current behavior |\n|---|---|\n| Empty template layout | HTML renderer returns page with `No content in this template.` |\n| Unknown token in text block | Inspector warns; renderer leaves token unchanged unless context contains matching key. |\n| Unknown token in table/image | Not shown by Inspector token validation. |\n| Duplicate placeholder name | Backend returns existing record on create and writes `create_duplicate` audit. |\n| Duplicate template name | Code tries to return existing on unique violation, but DDL shown does not define unique name. |\n| Published template update | Backend rejects with 400. |\n| Generate request missing runtime params | SQL tokens remain unreplaced in SQL; failed SQL falls back to sample values. |\n| Datasource unavailable | Resolver returns sample values for placeholders and logs connection failure. |\n| AI webhook unavailable | AI prompt placeholders fall back to sample value. |\n| Render fails after job insert | API still returns job ID; job status must be checked. |\n| Download before success | 400 job status. |\n| Marketplace source deleted after publish | Import uses stored payload if available; otherwise 404. |\n| DOCX/XLSX preview | UI informs user browser preview is unavailable. |\n| Output target filter | UI filter may not work because backend ignores it. |\n| Publish change summary | Frontend body may not be read by backend query-param handler. |\n\n### 3.9 Sequence Flows\n\n#### Create and Save Template\n\n1. User clicks New Template.\n2. UI opens modal and collects name/output/industry.\n3. UI calls `createTemplate`.\n4. Backend inserts draft row and audit event.\n5. UI navigates to `/templates/{template_id}`.\n6. Editor loads template and placeholder registry.\n7. User adds blocks and edits content.\n8. UI marks `isDirty=true`.\n9. User clicks Save.\n10. UI sends layout as `{blocks:[...]}`.\n11. Backend validates template exists and is not published.\n12. Backend updates fields and writes audit.\n13. UI clears dirty flag.\n\n#### Insert Placeholder into Text\n\n1. User selects a text block.\n2. User clicks a placeholder in the palette or drags it onto text block.\n3. UI creates token string `{{name}}`.\n4. Click insertion uses cursor position when possible; drag drop appends token with spacing.\n5. UI updates block content and marks dirty.\n6. UI attempts to bind placeholder to template with override sample value; errors are swallowed.\n7. Save persists token in `layout_json`.\n\n#### Generate Document\n\n1. User opens Generate panel.\n2. User selects output target and enters runtime params.\n3. UI calls `POST /documents/generate`.\n4. Backend loads template, inserts running job, writes audit.\n5. Backend builds context:\n   - Loads active placeholders.\n   - Resolves AI prompt placeholders via webhook or sample fallback.\n   - Resolves manual SQL placeholders by datasource.\n   - Resolves table repeat datasets.\n   - Adds non-placeholder runtime params into context.\n6. Backend renderer writes file to `RESULTS_DIR`.\n7. Backend updates job to `success` or `error`.\n8. UI polls job up to 30 times at 1-second intervals.\n9. On success, UI allows download/view and job appears in Documents page from backend list.\n\n#### Marketplace Import Template\n\n1. User clicks Import on a marketplace template.\n2. UI calls `POST /marketplace/{item_id}/import`.\n3. Backend verifies public item.\n4. Backend fetches source template or stored payload.\n5. Backend creates new draft template named `<source> (from Marketplace)`.\n6. Backend increments downloads.\n7. UI marks card as imported and optionally navigates to Templates............\n\n---\n\n## 4. QA Perspective\n\n### 4.1 Critical Test Areas\n\n| Area | Why critical | Tests |\n|---|---|---|\n| Template lifecycle | Core business workflow | Create, edit, save, publish, reject published update, revert, archive, list filters. |\n| Layout persistence | Main editor value | Add every block type, reorder, delete, save, reload, generate. |\n| Placeholder resolution | Dynamic document correctness | Manual SQL, AI prompt, sample fallback, runtime param injection, missing params. |\n| Render outputs | Customer-facing files | Generate/download/view all formats. |\n| Job state correctness | Generation API is async-like | Verify job status after success and forced renderer/datasource errors. |\n| Marketplace copy behavior | Data duplication/reuse | Publish/import template/block/placeholder and verify created records. |\n| Audit log | Governance | Verify events for create/update/publish/render/success/error/import/rate. |\n| AI tools | External dependency failures | Missing keys, webhook down, invalid tool, placeholders preserved in translate. |\n| API/UI contract alignment | Several mismatches exist | Confirm `layout_json` vs `root_layout_json`, filters, publish summary. |\n\n### 4.2 Risk Areas\n\n| Risk | Evidence | QA focus |\n|---|---|---|\n| SQL execution risk | User-created SQL is executed directly after string replacement. | Injection attempts, quote escaping, destructive SQL attempts if DB user allows. |\n| Auth missing | No authentication/authorization implemented. | Verify any user can access all APIs if network-accessible. |\n| Inconsistent API contracts | OpenAPI, TypeScript types, and route handlers differ. | Compare UI behavior to actual backend responses. |\n| Output target filter gap | UI sends `output_target`, backend ignores. | Defect if filter appears functional but results unchanged. |\n| Publish summary mismatch | Backend reads `change_summary` as query arg, UI sends JSON. | Verify stored version change_summary. |\n| Generation response misleading | API returns `{status:\"success\"}` even if render caught error later. | Require polling job before displaying success. |\n| Duplicate audit events | Marketplace publish/rate writes audit twice in code. | Verify duplicate rows. |\n| Hardcoded actors | Some audit writes use `system`/`dev_user`. | Verify actor consistency with `x-user-id`. |\n| UI text encoding | Source contains mojibake characters in comments/UI labels. | Visual QA for symbols/labels. |\n| Table/image token validation gap | Inspector validates text only. | Verify invalid table/image tokens can pass UI validation. |\n| Direct backend validation weaker than UI | Name normalization/sample required are UI-only. | API negative tests bypassing UI. |\n\n### 4.3 Edge Cases to Test\n\n| Category | Scenario |\n|---|---|\n| Template | Create with blank UI name; create via API with missing name; update with no fields; update published; publish archived/nonexistent. |\n| Layout | Empty blocks; duplicate block IDs; invalid block type; table with no columns; image with empty src; section with children. |\n| Tokens | `{{customer_name}}`, `{{ customer_name }}`, malformed `{{customer`, nested `{{a{{b}}`, unknown tokens, duplicate tokens. |\n| Placeholders | Duplicate name; manual mode without SQL; AI mode without prompt; inactive placeholder; invalid datasource ID. |\n| SQL | Query no rows; query multiple rows in scalar mode; invalid SQL; SQL with quotes in runtime param; missing runtime param. |\n| Formatting | Currency/date/number/string format_json valid and invalid. |\n| Generation | All output formats; unsupported format direct API; invalid locale; missing template; failed filesystem path; unavailable datasource. |\n| Downloads | Unknown job; running/error job; success job with deleted file. |\n| Marketplace | Publish duplicate; import private item; import source deleted; rate below 1/above 5. |\n| AI | Missing keys, timeout, empty result, invalid tool, translation preserving tokens. |\n\n### 4.4 Negative Scenarios\n\n| ID | Scenario | Expected result |\n|---|---|---|\n| NEG-001 | `GET /v1/templates/bad-id` | 404 or DB-cast error depending route/query; verify graceful API response. |\n| NEG-002 | `PUT /v1/templates/{published_id}` | 400 published template cannot be modified. |\n| NEG-003 | `POST /v1/templates/{non_draft_id}/publish` | 404 not found or not draft. |\n| NEG-004 | Create manual placeholder without `sql_text` | 422 validation error. |\n| NEG-005 | Create AI placeholder without `prompt` | 422 validation error. |\n| NEG-006 | Test SQL with invalid datasource | 404 datasource not found. |\n| NEG-007 | Test SQL with invalid SQL syntax | 200 with `error` populated. |\n| NEG-008 | Generate document with invalid `output_target` | 422 validation error. |\n| NEG-009 | Generate document with invalid locale `eng` | 422 validation error. |\n| NEG-010 | Download job with status `error` | 400 `Job status: error`. |\n| NEG-011 | Publish marketplace with invalid UUID | 400 invalid source ID. |\n| NEG-012 | Publish same source/type twice | 409 duplicate marketplace item. |\n| NEG-013 | Rate marketplace item as 0 or 6 | 422 validation error. |\n| NEG-014 | AI tool unknown value | 200 with `error: \"Unknown tool: ...\"`. |\n\n### 4.5 API vs UI Validation Points\n\n| Validation | UI | API | QA conclusion |\n|---|---|---|---|\n| Template name required | UI defaults blank to `Untitled Template` | Required by Pydantic | Test both UI and API direct. |\n| Placeholder name normalization | Yes | No equivalent normalization | API can create non-normalized names if DB accepts. |\n| Placeholder sample required | Yes | No backend validator | API direct can omit sample. |\n| Manual SQL required | Yes | Yes | Consistent. |\n| AI prompt required | Yes | Yes | Consistent. |\n| Output target | Selector | Pydantic/DB checks | Consistent for create/generate. |\n| Output target list filter | UI sends | Not implemented | Defect/risk. |\n| Publish change summary | UI sends JSON body | Handler uses query parameter | Defect/risk. |\n| Unknown tokens | UI text only | No backend validation endpoint currently enforced | Backend can render unresolved tokens. |\n| Auth/role permissions | None | None | Cannot test role restrictions as implemented. |\n\n### 4.6 Data Consistency Checks\n\n| Check | Query/verification |\n|---|---|\n| Template save | `templates.layout_json.blocks` matches UI block order/content after reload. |\n| Publish | `templates.status='published'`; `template_versions` has new immutable snapshot. |\n| Revert | `templates.status='draft'`; previous `template_versions` row still exists. |\n| Delete/archive | Template row remains with `status='archived'`; default UI list hides it. |\n| Placeholder binding | Inserting known token creates `template_placeholders` row unless duplicate constraint blocks it. |\n| Placeholder delete | Deleting registry item should fail or cascade depending FK; current DDL has FK from `template_placeholders` without cascade to registry. |\n| Document generation | `render_jobs` inserted as running then success/error; result file exists for success. |\n| Runtime params | `render_jobs.runtime_params` stores submitted runtime params. |\n| Audit events | Create/update/publish/render/generate/success/error rows exist with expected entity/action/actor. |\n| Marketplace import | New template/block/placeholder is created and marketplace downloads increments. |\n| Marketplace duplicate | Same source/type cannot create duplicate marketplace item. |\n| Blocks library | Saved block JSON includes original block fields and stored type. |\n\n### 4.7 Suggested QA Test Suite Structure\n\n| Suite | Coverage |\n|---|---|\n| UI smoke | Route rendering, navigation, loading/empty/error states. |\n| Template UI | Create/open/edit/save/publish/revert/archive. |\n| Editor UI | Block operations, drag reorder, token insert, inspector validation, library save/use. |\n| Placeholder UI | CRUD, SQL run, AI SQL generation, datasource list. |\n| Generation UI | Generate all formats, poll job, download/view, error cases. |\n| Marketplace UI | List/filter/rate/publish/import. |\n| Audit UI | Filter/search/expand details and actor/action consistency. |\n| API contract | Direct endpoint positive/negative validation using Postman/Newman/pytest. |\n| DB consistency | SQL checks after API/UI flows. |\n| Security/regression | SQL injection attempts, unauthorized access assumption, CORS exposure. |\n\n---\n\n## 5. Known Source-Level Gaps for Defect Tracking\n\n| Gap ID | Description | Impact |\n|---|---|---|\n| GAP-001 | Frontend `Template` type uses `root_layout_json`, backend uses `layout_json`; adapter code compensates in editor only. | Risk of bugs in components expecting one shape. |\n| GAP-002 | UI template format filter sends `output_target`; backend `list_templates` does not apply it. | UI filter may be misleading. |\n| GAP-003 | `publishTemplate` sends `change_summary` in JSON body, backend handler parameter is query parameter. | Version summary may always default to `Initial publish`. |\n| GAP-004 | Marketplace publish/rate insert audit logs twice in route code. | Duplicate audit rows. |\n| GAP-005 | Documents page format filter only lists `pdf`, `docx`, `html`; backend supports `xlsx`, `md`. | Generated XLSX/MD jobs are harder to filter. |\n| GAP-006 | Generate API returns `status:\"success\"` immediately even if job later becomes `error`. | Clients must poll job; response naming is misleading. |\n| GAP-007 | Placeholder delete may fail for in-use placeholders due to FK constraints; route does not catch IntegrityError. | Possible 500 instead of user-friendly error. |\n| GAP-008 | No actual authentication/authorization despite user roles implied by UI/audit. | Security and governance limitation. |\n| GAP-009 | UI contains mojibake/encoding artifacts in visible labels. | Visual quality issue. |\n| GAP-010 | SQL is user-authored and executed directly against datasource. | High-risk security and data safety area. |\n\n",
+  "metadata": {
+    "repo": "kaalu35/Template_Builder",
+    "branch": "main",
+    "requirement_commit_id": "8a4218b49976ba7f1b09213926632afbbef70079",
+    "design_commit_id": "52241fd3de51e024b049e2252d5aeceae1287d3a",
+    "source_hash": "2585c20f0dbdbd8c9bff7956b80d0f11456acb9032c99c3562b32564d2f17f96",
+    "source_files_scanned": 120
+  },
+  "source_analysis": {
+    "enabled": true,
+    "repo": "kaalu35/Template_Builder",
+    "branch": "main",
+    "source_hash": "2585c20f0dbdbd8c9bff7956b80d0f11456acb9032c99c3562b32564d2f17f96",
+    "paths": [
+      "Template-Builder-ui/template-builder-ui",
+      "template-builder-engine"
+    ],
+    "files_scanned": 120,
+    "files_skipped": 0,
+    "files": [
+      {
+        "path": "Template-Builder-ui/template-builder-ui/README.md",
+        "sha": "7dbf7ebf3b2a3d84ad526bc47810d1d211331b8b",
+        "size": 2425
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "sha": "296c29f36256fa329775ebc92d27e61aad0decc3",
+        "size": 221
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "sha": "602eb23ee2eb4cdf1980f10c53fdba15ed65af34",
+        "size": 33
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "sha": "5e6b472f583e34a1cca751440d4f241495475723",
+        "size": 616
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/index.html",
+        "sha": "ba4d926e89ce28a9cbf2e7dabebb4c22bc0e6d22",
+        "size": 371
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/jest.setup.ts",
+        "sha": "fe3a92a4e21b27b6fd25918c45b97c5aa772b7d1",
+        "size": 393
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/package-lock.json",
+        "sha": "7e8a780844808fa6aeedca44818ec618f4453557",
+        "size": 270888
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/package.json",
+        "sha": "30f3bcfc63ebadaac6da26fb4b7547310a13d5dc",
+        "size": 1522
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/App.css",
+        "sha": "f90339d8f765fa2c69d9a341959a8ddb9fff5720",
+        "size": 2891
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/App.tsx",
+        "sha": "916bcc83572b2857ae1db60d06dc5db5be978c45",
+        "size": 1557
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/App.test.tsx",
+        "sha": "19005ca59e8aa3e2cc79b821522090123833910a",
+        "size": 864
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/audit.test.ts",
+        "sha": "c8dd60f91a678d2cf60cc4265c624bb90079ceae",
+        "size": 1877
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/client.test.ts",
+        "sha": "d16f4134b7a0ceb17edc77c58cb2aa1af7224c8f",
+        "size": 1123
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/datasources.test.ts",
+        "sha": "c19fbe2298e5ea686eecf0d805bfdf3a581deb62",
+        "size": 1252
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/documents.test.ts",
+        "sha": "547e50dc53f20fc1643e95134c7fe6a85af94573",
+        "size": 7072
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/marketplace.test.ts",
+        "sha": "72621f0e89afe45946b3aa0020fa9a484d499311",
+        "size": 4834
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/placeholders.test.ts",
+        "sha": "8e4b2c437e4c18ecd91e805fd172bda337018c06",
+        "size": 5117
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/templates.test.ts",
+        "sha": "55ace5fb175f8fd474e728530f0f80cfb4b0a8cd",
+        "size": 7759
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/ImportTemplateModal.test.tsx",
+        "sha": "b7ec6a2b42b1d64c43be1d24d8b6497af33a0706",
+        "size": 5467
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/AIToolsPanel.test.tsx",
+        "sha": "c332af49d253a6165bff915c34874060dbc7695a",
+        "size": 1901
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/BlockCanvas.test.tsx",
+        "sha": "b12c11d3e79a5875c26901a865565a21f33d0444",
+        "size": 3199
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/EditorTopBar.test.tsx",
+        "sha": "d8feca50ef929828d0d874163ca69f9bde3dd038",
+        "size": 1491
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/GeneratePanel.test.tsx",
+        "sha": "31b2a3b4d98d6151c79bd9209c2720c5877ffc42",
+        "size": 1286
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/InspectorPanel.test.tsx",
+        "sha": "bc392afdb36d9cde09f59d3c441223b2a2dec74c",
+        "size": 1161
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PlaceholderPalette.test.tsx",
+        "sha": "a91b3a57a57841de050c374b77bad3d5fe595f47",
+        "size": 1775
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PreviewBar.test.tsx",
+        "sha": "6af6f44f6a4f9641d0d5943d7e17dd32d361f10f",
+        "size": 963
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PreviewPane.test.tsx",
+        "sha": "61171edbd08ce45d009898c79fcd87e3aaba38c2",
+        "size": 1567
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/TestsPanel.test.tsx",
+        "sha": "c10e65dc66640c1c1068e2f87a2efaa1c105e3e3",
+        "size": 2385
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/VersionHistoryPanel.test.tsx",
+        "sha": "469670425603c2a8ffba740ca0ea6e100913baf6",
+        "size": 2716
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/BlockWrapper.test.tsx",
+        "sha": "7dda638d39319bc6dc2a3494a22e0e6ccfee5636",
+        "size": 710
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/ImageBlock.test.tsx",
+        "sha": "ea00154cf50f7d0a6996ba6432b3e274b4073124",
+        "size": 1437
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/SectionBlock.test.tsx",
+        "sha": "24efe4b9b064873163c5a88d530944151edc7970",
+        "size": 809
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/TableBlock.test.tsx",
+        "sha": "5f818ac96107669bcae516a00715791f4d3f36df",
+        "size": 1084
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/TextBlock.test.tsx",
+        "sha": "75c084f70ccd6b2a3f018cc49d26ab4bd3deafc1",
+        "size": 838
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/layout/AppLayout.test.tsx",
+        "sha": "4575709e9d2bcf51463424adca27606f5c49cf0e",
+        "size": 1610
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/layout/Sidebar.test.tsx",
+        "sha": "ba15c90f0d44841536f0a1c381850d73c43ef91c",
+        "size": 2143
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/EmptyState.test.tsx",
+        "sha": "2e9be5eb968d1b4211e8cf78910bf4b7a3c6dec0",
+        "size": 1196
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/ErrorAlert.test.tsx",
+        "sha": "82c44defcb3a98033586763e7f427d9cb683668b",
+        "size": 886
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/LoadingSpinner.test.tsx",
+        "sha": "9b927dcb8270b70fc394d37103b9cf4f40eb0473",
+        "size": 522
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/StatusBadge.test.tsx",
+        "sha": "f4d75a3aec51cb4025df4066cc921ba13ce35f4f",
+        "size": 1021
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/main.test.tsx",
+        "sha": "1c09aebf05f7024def866dcf5c349a72db2bea75",
+        "size": 698
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/AuditLogPage.test.tsx",
+        "sha": "1ebcf268a85760e7bcb4eba149b037d93fe677d8",
+        "size": 2209
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/DocumentsPage.test.tsx",
+        "sha": "75fa43b83e664542a2ef21ee53de7136ef008705",
+        "size": 3066
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/EditorPage.test.tsx",
+        "sha": "b4b094570bd399fbc5673eacc6c3d02940eacea1",
+        "size": 3695
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/MarketplacePage.test.tsx",
+        "sha": "25d17c489d9297f0f01749a9748394da4f89219d",
+        "size": 3577
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/PlaceholderRegistryPage.test.tsx",
+        "sha": "de6ff2aaf501c7d31725a1b6c20cb3b62f0615c8",
+        "size": 3383
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/TemplatesPage.test.tsx",
+        "sha": "451c18c267692169b4b260fac7c993322363f67c",
+        "size": 3533
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/api/audit.ts",
+        "sha": "191cf3b5be992e9536b3057134d13a586802932f",
+        "size": 618
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/api/client.ts",
+        "sha": "b79ef21e99e87ee64fc523ac3712f46225372799",
+        "size": 2127
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/api/datasources.ts",
+        "sha": "7d70e8acef0ccd0ccf2a203824536aba3f2f7f95",
+        "size": 345
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/api/documents.ts",
+        "sha": "08f06d9a1c3e2c8f213937b3bca77308be5feb73",
+        "size": 1822
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/api/marketplace.ts",
+        "sha": "e6220087a8861d03c0e9eb62b721723375d8e90e",
+        "size": 1513
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/api/placeholders.ts",
+        "sha": "54e1c07a6581e3f1d2918c0826efc8b71ce71253",
+        "size": 1669
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/api/templates.ts",
+        "sha": "dda95579a82233728c018097b86804ba1548c507",
+        "size": 3151
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/ImportTemplateModal.tsx",
+        "sha": "345ea4f8340dd1b638c49ccdaf30ba96846fc6bf",
+        "size": 17039
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/AIToolsPanel.tsx",
+        "sha": "df1e7b4deb6930d273c793f9f80d20074e5e29ea",
+        "size": 14669
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/BlockCanvas.tsx",
+        "sha": "3d09aea2c11dde8d1d034288250e32f162b7680b",
+        "size": 27167
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/EditorTopBar.tsx",
+        "sha": "8d5b6181f0aabf4f03cee2d2a468038e9adc2e2e",
+        "size": 9585
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/GeneratePanel.tsx",
+        "sha": "648f9af02855c619b5877ebcbbe664db572c47c7",
+        "size": 23265
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/InspectorPanel.tsx",
+        "sha": "1bad75b9680420234f32fc2e29e571a8f5370e73",
+        "size": 17837
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/PlaceholderPalette.tsx",
+        "sha": "882cf4ba5ba1de4b0123448fe3eff9b70f18cb04",
+        "size": 12974
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/PreviewBar.tsx",
+        "sha": "8cc8763cc9381a94f767e3277fb9b9a18646b602",
+        "size": 2574
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/PreviewPane.tsx",
+        "sha": "19b28eaf985ac78e08ebcf0fc597ef237b7773f4",
+        "size": 17187
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/TestsPanel.tsx",
+        "sha": "8ce47141eefb3df5fb00ee6f96e6028e2967a9f3",
+        "size": 21085
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/VersionHistoryPanel.tsx",
+        "sha": "5e989b27cf12b40acc55e489d139f351eec19aec",
+        "size": 23743
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/BlockWrapper.tsx",
+        "sha": "a1813fda925249b758e8b9706ff254d60b67e7e4",
+        "size": 3657
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/ImageBlock.tsx",
+        "sha": "4d876b77ffbd6fa4033693d80b699c7aa642b3b6",
+        "size": 9047
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/SectionBlock.tsx",
+        "sha": "c8e00c16a31a54b9ec4f6b24f466c66a80c162e0",
+        "size": 2103
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/TableBlock.tsx",
+        "sha": "70757613be6d3d693d6369c2952bb70d05a8f860",
+        "size": 13360
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/TextBlock.tsx",
+        "sha": "2419babfc5322397dd263dd1039bf669fb19e07a",
+        "size": 2750
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/layout/AppLayout.tsx",
+        "sha": "4b8c38f326fec038090c25a37bd69f5fb2778775",
+        "size": 1873
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/layout/Sidebar.tsx",
+        "sha": "dc508bca63c246bed10117b8d02f6b55a21f0344",
+        "size": 4537
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/shared/EmptyState.tsx",
+        "sha": "3bfd7e149be523eea8e8c365534930af0bdd9d1d",
+        "size": 1122
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/shared/ErrorAlert.tsx",
+        "sha": "18655656e3bb83ab3d6ea016afd9a7e125a23c39",
+        "size": 1244
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/shared/LoadingSpinner.tsx",
+        "sha": "70d9d6a7a7f35d1901f786f394b863b36afdc8cb",
+        "size": 1057
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/components/shared/StatusBadge.tsx",
+        "sha": "2b2402cfa7eea7b0c778582e057a34f463461b9f",
+        "size": 1004
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/index.css",
+        "sha": "cafd51ff260d86c29f29daeb25cd40c177065e76",
+        "size": 1514
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/main.tsx",
+        "sha": "2f256d37b0337d4d934678a6c46b3a289c98bbe6",
+        "size": 251
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/pages/AuditLogPage.tsx",
+        "sha": "11d09d80a790c2b51f4b5e1d8531ca9dfb3b85f9",
+        "size": 12840
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/pages/DocumentsPage.tsx",
+        "sha": "62be86101514a7f0a58ae8b333690551978b6373",
+        "size": 13060
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/pages/EditorPage.tsx",
+        "sha": "4dadffffee4610cfc20ac382fa979b2fe407d07d",
+        "size": 13811
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/pages/MarketplacePage.tsx",
+        "sha": "06dd8c70cd892099262f880ad3242bf96af72529",
+        "size": 21659
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/pages/PlaceholderRegistryPage.tsx",
+        "sha": "d48b06514ae53a87de49c6c6a60002a9549d09d4",
+        "size": 21083
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/pages/TemplatesPage.tsx",
+        "sha": "b4518edeee731a3aac51b7396930850803e1866d",
+        "size": 27346
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/app-shell.css",
+        "sha": "ae1919cc37e2a59c4187a59ace44aec5574d9a6f",
+        "size": 10368
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/audit-log-page.css",
+        "sha": "7474d39c699ab38db5364156462fb4fc2fbf3757",
+        "size": 13586
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/documents-page.css",
+        "sha": "61b54ab949d0188d51d02789fe05d38b1d5e732e",
+        "size": 17993
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/editor-page.css",
+        "sha": "85fed9ff07be37344adff789e8191d21d819b666",
+        "size": 1372
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/marketplace-page.css",
+        "sha": "cb223376ee5df40291f315cd4d5ad20d2a84ff40",
+        "size": 16720
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/placeholder-registry.css",
+        "sha": "1c4f40d74c9a40d01d4eec55ee1093e28919fda3",
+        "size": 23274
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/shared-ui.css",
+        "sha": "109d2e4041dd15fc5bcc9e3f4517533034f3f805",
+        "size": 5639
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/styles/templates-page.css",
+        "sha": "e07db808c88ed76d8acad4dfa6e64ce07a9765a2",
+        "size": 13256
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/src/types/api.ts",
+        "sha": "18dc72e05b7e67dbf024b3ec52b758f819b9c86d",
+        "size": 4924
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/tsconfig.app.json",
+        "sha": "9666ccf5ea76808fb70edf8316d41cbd47a01dd3",
+        "size": 621
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/tsconfig.json",
+        "sha": "01490aab43e52fabf4e1c19d986c32c9ecdf1a5b",
+        "size": 159
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/tsconfig.node.json",
+        "sha": "d3c52ea64c6cd6bad118474410f5322f48e257a6",
+        "size": 591
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/tsconfig.test.json",
+        "sha": "f6a38edc42f95f03e78ca1d80c3fef715017b289",
+        "size": 661
+      },
+      {
+        "path": "Template-Builder-ui/template-builder-ui/vite.config.ts",
+        "sha": "8b0f57b91aeb45c54467e29f983a0893dc83c4d9",
+        "size": 161
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/__init__.py",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/config.py",
+        "sha": "8b0b5054731e072ee4b4c822e5e647b192e368d1",
+        "size": 130
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/db.py",
+        "sha": "438536ca8ee4ef176fc66b9a24abba321c4c4e39",
+        "size": 381
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/schema.py",
+        "sha": "8763ea10313022e7e5dc5a04e64bb52485c7ca85",
+        "size": 4085
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/adapter/datasource_adapter.py",
+        "sha": "4f3eb47056b28ce6f2f6719edcb0f261118fe93c",
+        "size": 4680
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/__init__.py",
+        "sha": "eef7723ac948db5b73bfe4bc5bb830e85b2479e6",
+        "size": 56
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/ai.py",
+        "sha": "7122c19ff5fefe41d2b0c2f937a07d5808989afd",
+        "size": 15127
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/audit.py",
+        "sha": "89b1cc48c09e65da471ba3765d1e84ac26a8c744",
+        "size": 2037
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/blocks.py",
+        "sha": "12dda7af344fc64cdb5e23823edee5e63f4c00f6",
+        "size": 5147
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/datasources.py",
+        "sha": "a0a04192df2da3ed970ac649f7d5c44dc295588d",
+        "size": 5019
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/documents.py",
+        "sha": "5aad1161deb57aea23e22142cb97577aadb989a1",
+        "size": 25906
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/health.py",
+        "sha": "33860b51d682cad5acb3b6ebc771393bcf5800f0",
+        "size": 313
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/import_routes.py",
+        "sha": "4fe5c79e9808843134ed5c6752483248a3e4f65f",
+        "size": 29764
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/import_template.py",
+        "sha": "de55b7d83772362218d211873b78a02a78eed3ec",
+        "size": 32849
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/marketplace.py",
+        "sha": "43d4d38e4aca09b49d0847f05641e6398ba6a9d2",
+        "size": 27473
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/placeholders.py",
+        "sha": "03cfb78a90c68c6c051a76dd1786480b023d5e5d",
+        "size": 16890
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/render.py",
+        "sha": "79cf8368fe65dbfb758deec141fd8b107a986716",
+        "size": 581
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/templates.py",
+        "sha": "7dffd97acdb5af423c51950df043141c58308896",
+        "size": 35820
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/tests.py",
+        "sha": "7d6894b7d5ee0777b6ff2e50abb80557763e4ae5",
+        "size": 15518
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/api/ui.py",
+        "sha": "e1464ba3fb05ac8f69dfb40e03cbb282e5ad1cab",
+        "size": 724
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/core/__init__.py",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "template-builder-engine/template-builder-engine/backend/src/core/audit.py",
+        "sha": "4f3eb47056b28ce6f2f6719edcb0f261118fe93c",
+        "size": 4680
+      }
+    ],
+    "facts": {
+      "routes": [
+        "/favicon.svg",
+        "/src/main.tsx",
+        "/templates",
+        "/templates/:id",
+        "/registry/placeholders",
+        "/marketplace",
+        "/audit",
+        "/documents",
+        "/",
+        "/app/results/job-uuid-1.pdf",
+        "/documents/jobs/job-uuid-1",
+        "/test",
+        "/fail",
+        "/documents/generate",
+        "/datasources/",
+        "/marketplace/",
+        "/marketplace/market-uuid-1/import",
+        "/registry/placeholders/ph-uuid-1",
+        "/templates/uuid-1",
+        "/templates/uuid-1/publish",
+        "/templates/template-uuid/placeholders",
+        "/templates/import/file",
+        "/blocks/",
+        "/templates/t1",
+        "/templates/t1/publish",
+        "/templates/t1/placeholders",
+        "/marketplace/m1/import",
+        "/marketplace/m1/rate",
+        "/templates/import/url",
+        "/ai/tools",
+        "/documents/preview",
+        "/audit/events",
+        "/datasources",
+        "/datasources/test-sql",
+        "/ai/generate-sql",
+        "/blocks",
+        "/app/results",
+        "/preview",
+        "/generate",
+        "/jobs",
+        "/healthz"
+      ],
+      "labels": [
+        "template-builder-ui",
+        "viewport",
+        "=4.8.4",
+        "Test",
+        "CRM",
+        "Warehouse",
+        "Monthly Statement",
+        "T1",
+        "Header Block",
+        "Monthly Statement (from Marketplace)",
+        "customer_name",
+        "customer",
+        "duplicate",
+        "Updated Name",
+        "Saved Header",
+        "Saved Block",
+        "Loan Template",
+        "Save draft",
+        "loan_items",
+        "PDF",
+        "Mobile",
+        "Rendered HTML",
+        "John",
+        "Basic",
+        "New Test",
+        "Child",
+        "Outlet Content",
+        "Open navigation",
+        "Close navigation",
+        "Create template",
+        "No templates yet",
+        "Try again",
+        "Loan",
+        "Templates Route",
+        "Loan Letter",
+        "Published Template",
+        "Create Placeholder",
+        "\u25b6 Run SQL",
+        "Policy Letter",
+        "Delete",
+        "(config: AxiosRequestConfig): Promise",
+        "): Promise",
+        "\u2191 Import Template",
+        "Import from PDF, DOCX, HTML file or any public URL",
+        "Template Name",
+        "Industry",
+        "Output Format",
+        "(",
+        "Change file",
+        ") : (",
+        "PDF, DOCX, HTML \u00b7 Max 20MB",
+        "Public URL",
+        "\u2705 All these URLs work automatically:",
+        "\ud83d\udcc1 Google Drive \u2014 Make sure file is public",
+        "1. Open file in Drive \u2192 Click",
+        "Share",
+        "2. Change to",
+        "\"Anyone with the link\"",
+        "3. Click",
+        "Copy link",
+        "\u2192 Paste here \u2713",
+        "Cancel",
+        "HTML",
+        "DOCX",
+        "XLSX",
+        "e.g. Loan Offer Letter",
+        "https://drive.google.com/file/d/... or any public URL",
+        "Google Drive",
+        "Dropbox",
+        "OneDrive / SharePoint",
+        "Direct PDF / DOCX / HTML",
+        "Any public webpage",
+        "\u2726 AI Tools",
+        "Powered by Cohere",
+        "Selected block:",
+        ":",
+        "\u2190 Select a text block on the canvas first",
+        "Tone",
+        "Target Language",
+        "\u2726 AI Result",
+        "\u2190 Apply to block",
+        "Select a text block to apply",
+        "Copy",
+        "\u2726 Generate",
+        "\u270e Polish",
+        "\u2318 Translate",
+        "\u26a0 Check",
+        "Drop to insert token",
+        "\ud83d\udcda Blocks Library",
+        "Browse and reuse saved blocks",
+        "All types",
+        "Text",
+        "Table",
+        "Image",
+        "Section",
+        "Loading library...",
+        "0 && (",
+        "Add block",
+        "\ud83d\udcda Library",
+        "\u283f Drag to reorder",
+        "Canvas is empty",
+        "Use the toolbar above to add blocks, or browse the \ud83d\udcda Library",
+        "+ Use toolbar above to add more blocks",
+        "\u2606 Save to Library",
+        "\u2713 Saved to library!",
+        "Block Name",
+        "Tags (comma separated)",
+        "Drag to reorder",
+        "Drop a placeholder token here",
+        "Search blocks...",
+        "Browse saved blocks",
+        "e.g. Loan Offer Header",
+        "banking, loan, header",
+        "\u2190 Back",
+        "\u270e Edit Template",
+        "\u2726 AI",
+        "\ud83e\uddea Tests",
+        "\ud83d\udd52 Versions",
+        "\u26a1 Generate",
+        "Publish \u2191"
+      ],
+      "buttons": [
+        "Create template",
+        "Cancel",
+        "\u270e Edit Template",
+        "\u2726 AI",
+        "\ud83e\uddea Tests",
+        "\ud83d\udd52 Versions",
+        "\u26a1 Generate",
+        "Publish \u2191",
+        "+ Add Parameter",
+        "+ New Test",
+        "\u2715 Exit Compare",
+        "Try again",
+        "\u21bb Refresh",
+        "Clear history",
+        "+ New Placeholder"
+      ],
+      "selectors": [
+        "root"
+      ],
+      "inputs": [
+        "Search blocks...",
+        "e.g. customer_id",
+        "Search...",
+        "\ud83d\udd0d Search events...",
+        "Search by template name...",
+        "Search marketplace...",
+        "Filter by tag...",
+        "mp-input",
+        "Search placeholders...",
+        "ph-input",
+        "\ud83d\udd0d Search templates...",
+        "tb-modal-input"
+      ],
+      "api_endpoints": [],
+      "validations": [
+        "es-errors",
+        "node_modules/error-ex",
+        "https://registry.npmjs.org/error-ex/-/error-ex-1.3.4.tgz",
+        "node_modules/es-errors",
+        "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+        "returns error status with logs",
+        "error",
+        "SQL failed",
+        "throws on invalid job ID",
+        "; // Mock entire client to avoid import.meta.env error jest.mock(",
+        "throws on error",
+        "Network Error",
+        ", async () => { (apiRequest as any).mockRejectedValueOnce(new Error(",
+        "should_return_empty_array_when_request_rejects_with_non_error_value",
+        "throws on API error",
+        "returns empty array on error",
+        "Server Error",
+        ", async () => { (apiRequest as jest.Mock).mockRejectedValue(new Error(",
+        "throws on import error",
+        "throws on invalid ID",
+        "throws on update error",
+        "invalid-id",
+        "Name required",
+        "throws on delete error",
+        "should_show_validation_error_when_file_import_is_submitted_without_name",
+        "Template name is required.",
+        "should_show_error_when_selected_file_exceeds_max_size",
+        ", error:",
+        "should_show_config_error_when_ai_key_is_missing",
+        "Test name is required",
+        "; import ErrorAlert from",
+        "ErrorAlert",
+        "should_render_error_message",
+        "Failed to load templates",
+        ", async () => { const user = userEvent.setup(); const onRetry = jest.fn(); render(<ErrorAlert message=",
+        "Failed import",
+        "should_show_error_state_when_request_fails",
+        "failed",
+        "Name is required",
+        "? detail : error.response?.data?.message ?? error.message ??",
+        "&& !file) { setError(",
+        "&& !url.trim()) { setError(",
+        "); return false; } return true; } async function handleImport() { setError(null); if (!validate()) return; if (tab ===",
+        "); }, 900); } catch (err) { setError(extractError(err)); setIsImporting(false); setProgress(",
+        "); } } function extractError(err: unknown): string { const e = err as Record<string, unknown>; const resp = e?.[",
+        "Server error. Check Docker is running.",
+        "); } if (err instanceof Error) return err.message; return",
+        ", gap: 14 }, errorBox: { background:",
+        ", params); const { result, error } = response.data as { result: string; error: string }; if (error) throw new Error(error); if (!result) throw new Error(",
+        ", fontWeight: 500 }, errorBox: { backgroundColor:",
+        "; // \u2500\u2500 Drag token key (must match PlaceholderPalette) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 const DRAG_TOKEN_KEY =",
+        "); return; } setSaving(true); setSaveError(null); try { await apiClient.post(",
+        "}}> {saveError && ( <div style={{ backgroundColor:",
+        "}}> {saveError} </div> )} {savedBlockId && ( <div style={{ backgroundColor:",
+        "} } ); if (!response.ok) throw new Error(",
+        "Word documents (.docx) cannot be previewed in the browser.\\nClick",
+        "Excel files (.xlsx) cannot be previewed in the browser.\\nClick",
+        "); setTimeout(() => URL.revokeObjectURL(url), 10000); } catch { setError(",
+        ", marginTop: 10 }}>Also available in the Documents page</p> </div> )} {/* Error result */} {job?.status ===",
+        ", marginBottom: 6 }}>\u2717 Generation Failed</div> <p style={{ fontSize: 12, color:",
+        "Unknown error",
+        "}, errorBox: { display:",
+        "); } } catch { // Fall back to client-side rendering setUseBackend(false); setHtmlSrc(fallbackHtml); setHtmlError(",
+        ") { setPdfError(jobData?.logs ||",
+        ": htmlError ?",
+        "+ htmlError : useBackend ?",
+        "DOCX cannot be previewed \u2014 use \u26a1 Generate to download",
+        "XLSX cannot be previewed \u2014 use \u26a1 Generate to download",
+        "Markdown cannot be previewed \u2014 use \u26a1 Generate to download",
+        ", marginBottom: 6 }}>PDF preview failed</p> <p style={{ fontSize: 12, color:",
+        "); } catch { setFormError(",
+        "Delete failed. Please try again.",
+        "Run all failed:",
+        ", marginBottom: 12 }, formError: { backgroundColor:",
+        "Failed to restore version. Layout data may be corrupted.",
+        "}, errorBox: { backgroundColor:",
+        "style={styles.previewImg} onError={(e) => { (e.target as HTMLImageElement).style.opacity =",
+        "; // Must match PlaceholderPalette.tsx const DRAG_TOKEN_KEY =",
+        "}, error: { bg:",
+        ", params: { limit: 200 } }); setEvents(data); } catch { setError(",
+        "Errors",
+        ">Loading audit events...</span> </div> )} {/* Error */} {!isLoading && error && ( <div className=",
+        "alp-error-icon",
+        "alp-error-title",
+        "alp-error-desc",
+        ", { headers: getHeaders() } ); if (!res.ok) throw new Error(",
+        "Download failed: ${(err as Error).message}",
+        "Could not open PDF: ${(err as Error).message}",
+        ">Could not load: ${(err as Error).message}</p>",
+        "Failed to revert to draft. Please try again.",
+        "/> </div> ); } if (error && !template) { return ( <div className=",
+        "> <ErrorAlert message={error} onRetry={() => window.location.reload()} /> </div> ); } return ( <div className=",
+        "> <ErrorAlert message={error} onRetry={() => setError(null)} /> </div> )} <div className=",
+        "Cannot import: ${msg ||",
+        "Import failed. Please try again.",
+        "Rating failed. Please try again.",
+        "); return; } if (!publishForm.name.trim()) { setPublishError(",
+        "> {publishError && <div className=",
+        ">\u26a0 {publishError}</div>} {publishSuccess && <div className=",
+        "; // fallback }); const result = await apiRequest<{ value: string; error?: string }>({ method:",
+        ", display); } } catch (err) { setSubmitError(",
+        "); } finally { setIsFetchingSample(false); } } async function handleGenerateSQL() { if (!form.prompt.trim()) { setSubmitError(",
+        "); } } catch (err) { setSubmitError(",
+        "), }); setSubmitError(null); setShowModal(true); } async function handleDelete(registryId: string) { if (!window.confirm(",
+        "Failed to delete placeholder.",
+        "); if (!cleanName) { setSubmitError(",
+        "&& !form.sql_text.trim()) { setSubmitError(",
+        "&& !form.prompt.trim()) { setSubmitError(",
+        "); return; } if (!form.sample_value.trim()) { setSubmitError(",
+        "> {submitError && <div className=",
+        ">{submitError}</div>} {/* Name */} <div className=",
+        "ph-required",
+        "\u2014 name cannot be changed",
+        "/>} {/* Empty State */} {!isLoading && !error && templates.length === 0 && ( <div style={S.emptyState}> <div className=",
+        "}, ) if response.status_code != 200: raise ValueError(f",
+        "if not result: raise ValueError(",
+        ") return result except Exception as exc: logger.error(f",
+        ") raise ValueError(f",
+        ") # \u2500\u2500 Route 2: Cohere API (current) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 if not COHERE_API_KEY: raise ValueError(",
+        "Cohere API error HTTP {response.status_code}"
+      ],
+      "components": [
+        "App",
+        "MockFileReader",
+        "BASE_URL",
+        "JOBS_KEY",
+        "ImportTemplateModal",
+        "INDUSTRIES",
+        "OUTPUT_TARGETS",
+        "MAX_FILE_SIZE",
+        "AIToolsPanel",
+        "TONES",
+        "LANGUAGES",
+        "SortableBlock",
+        "BlocksLibraryPanel",
+        "BlockCanvas",
+        "DRAG_TOKEN_KEY",
+        "EditorTopBar",
+        "GeneratePanel",
+        "PARAM_SUGGESTIONS",
+        "InspectorPanel",
+        "FONT_SIZES",
+        "PlaceholderPalette",
+        "PreviewBar",
+        "DEVICES",
+        "FORMATS",
+        "PreviewPane",
+        "TestsPanel",
+        "EMPTY_FORM",
+        "VersionHistoryPanel",
+        "BlockWrapper",
+        "ImageBlock",
+        "SectionBlock",
+        "TableBlock",
+        "TextBlock",
+        "SparkIcon",
+        "AppLayout",
+        "GridIcon",
+        "LayersIcon",
+        "DocumentIcon",
+        "CompassIcon",
+        "ActivityIcon",
+        "CloseIcon",
+        "Sidebar",
+        "NAV_ITEMS",
+        "EmptyState",
+        "ErrorAlert",
+        "LoadingSpinner",
+        "StatusBadge",
+        "AuditLogPage",
+        "DocumentsPage",
+        "EditorPage",
+        "StarRating",
+        "MarketplacePage",
+        "PlaceholderRegistryPage",
+        "TemplatesPage",
+        "STATUS_OPTIONS",
+        "INDUSTRY_OPTIONS"
+      ]
+    },
+    "generated_at_utc": "2026-05-13T12:09:51.820042+00:00"
+  },
+  "saved_at_utc": "2026-05-13T12:13:22.231459+00:00"
+}

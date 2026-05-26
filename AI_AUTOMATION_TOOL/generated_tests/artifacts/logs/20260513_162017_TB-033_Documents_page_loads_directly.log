@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-033 Documents page loads directly
+status=p
+target_url=http://localhost:5173/documents
+notes=Template_Builder Playwright test passed.

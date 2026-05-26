@@ -1,0 +1,37 @@
+{
+  "run_id": "20260513_105631",
+  "status": "success",
+  "started_at_utc": "2026-05-13T10:56:31.586998+00:00",
+  "finished_at_utc": "2026-05-13T11:03:57.820742+00:00",
+  "duration_seconds": 446.23,
+  "github": {
+    "repo": "kaalu35/Template_Builder",
+    "branch": "main",
+    "requirement_commit_id": "8a4218b49976ba7f1b09213926632afbbef70079",
+    "design_commit_id": "52241fd3de51e024b049e2252d5aeceae1287d3a",
+    "source_hash": "2585c20f0dbdbd8c9bff7956b80d0f11456acb9032c99c3562b32564d2f17f96",
+    "source_files_scanned": 120
+  },
+  "testcases": {
+    "generated_count": 40,
+    "uploaded_to_testlink": 40,
+    "obsolete_marked": 0,
+    "regeneration_skipped": false,
+    "impact_analysis_enabled": false
+  },
+  "pytest": {
+    "exit_code": 0,
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "report_path": "reports/report.html"
+  },
+  "mantisbt": {
+    "created": 0,
+    "updated": 0,
+    "reopened": 0,
+    "closed": 0,
+    "failed": 0
+  }
+}

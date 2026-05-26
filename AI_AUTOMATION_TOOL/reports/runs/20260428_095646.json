@@ -1,0 +1,34 @@
+{
+  "run_id": "20260428_095646",
+  "status": "failed",
+  "started_at_utc": "2026-04-28T09:56:46.619308+00:00",
+  "finished_at_utc": "2026-04-28T09:57:46.372323+00:00",
+  "duration_seconds": 59.75,
+  "github": {
+    "repo": "kaalu35/calculator-team-project",
+    "branch": "main",
+    "requirement_commit_id": "7fbeafc2ce10b2bb03faa41c78f45ba6e71ae7e9",
+    "design_commit_id": "a00b37ced8ea85bfed5a9b3ff3248b094a85dcb8"
+  },
+  "testcases": {
+    "generated_count": 0,
+    "uploaded_to_testlink": 0,
+    "obsolete_marked": 0,
+    "regeneration_skipped": true
+  },
+  "pytest": {
+    "exit_code": 1,
+    "passed": 4,
+    "failed": 1,
+    "skipped": 0,
+    "errors": 0,
+    "report_path": "reports/report.html"
+  },
+  "mantisbt": {
+    "created": 0,
+    "updated": 1,
+    "reopened": 0,
+    "closed": 0,
+    "failed": 0
+  }
+}

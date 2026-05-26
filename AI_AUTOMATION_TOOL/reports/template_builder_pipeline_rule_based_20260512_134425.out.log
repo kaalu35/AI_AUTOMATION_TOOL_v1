@@ -1,0 +1,21 @@
+[INFO] Starting AI automation pipeline.
+[SUCCESS] All Python dependencies are already installed.
+[INFO] Ensuring Playwright browsers are installed.
+[SUCCESS] Playwright browsers are ready.
+[INFO] Fetching requirement.txt and design.txt from GitHub.
+[SUCCESS] Fetched requirement.txt from GitHub.
+[SUCCESS] Fetched design.txt from GitHub.
+[INFO] Requirement/design change detected. Starting selective regeneration workflow.
+[INFO] Analyzing requirement/design impact before regenerating testcases.
+[ERROR] Requirement impact analysis failed. Falling back to full regeneration: No testcases found in TestLink suite id 2.
+[INFO] Merging requirement and design, then generating strict JSON testcases.
+[INFO] Generating testcases using local rule-based generator.
+[SUCCESS] Validated testcases saved to generated_data\testcases.json.
+[INFO] Loading validated testcase JSON.
+[SUCCESS] Loaded 5 generated testcase(s).
+[INFO] Reviewing generated testcases before TestLink upload.
+[SUCCESS] Generated testcase review passed. See generated_data\review_summary.txt.
+[INFO] Uploading testcases into TestLink.
+[INFO] Ensuring TestLink automation test data custom field exists and is assigned.
+[ERROR] [WinError 2] The system cannot find the file specified
+[INFO] Run dashboard saved after failure: reports\runs\20260512_081428.html

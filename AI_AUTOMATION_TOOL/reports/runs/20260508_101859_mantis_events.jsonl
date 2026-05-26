@@ -1,0 +1,5 @@
+{"action":"reopened","testcase_name":"Login with valid credentials","issue_id":"12","created_at_utc":"2026-05-08T10:32:21.679083+00:00"}
+{"action":"reopened","testcase_name":"Register with valid details","issue_id":"13","created_at_utc":"2026-05-08T10:33:01.935227+00:00"}
+{"action":"reopened","testcase_name":"Add product to cart and update quantity","issue_id":"17","created_at_utc":"2026-05-08T10:33:46.508741+00:00"}
+{"action":"created","testcase_name":"Checkout with valid details and payment method","issue_id":"21","created_at_utc":"2026-05-08T10:34:45.979301+00:00"}
+{"action":"created","testcase_name":"Add product to cart and remove from cart","issue_id":"22","created_at_utc":"2026-05-08T10:35:32.725275+00:00"}

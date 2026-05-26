@@ -1,0 +1,3 @@
+pid=19636
+stdout=C:\Users\KT-User\Desktop\AI_AUTOMATION_PIPEINE\AI_AUTOMATION_TOOL\reports\template_builder_pipeline_ollama_tiny_20260512_124547.out.log
+stderr=C:\Users\KT-User\Desktop\AI_AUTOMATION_PIPEINE\AI_AUTOMATION_TOOL\reports\template_builder_pipeline_ollama_tiny_20260512_124547.err.log

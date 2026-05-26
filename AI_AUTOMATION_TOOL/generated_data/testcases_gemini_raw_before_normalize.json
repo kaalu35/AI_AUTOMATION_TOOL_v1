@@ -1,0 +1,714 @@
+{
+  "testcases": [
+    {
+      "name": "Create and Verify New Draft Template",
+      "summary": "User creates a new template with a unique name and verifies it is listed on the Templates page with 'draft' status.",
+      "steps": [
+        {
+          "actions": "Navigate to the Templates page. Click the 'New Template' button. Fill in a unique template name and select an output format. Click 'Create Template'.",
+          "expected_results": "The new template is listed on the Templates page with the correct name and 'draft' status."
+        }
+      ],
+      "testdata": {
+        "input1": "My Unique Test Template 12345",
+        "input2": "pdf",
+        "operator": "",
+        "expected": "My Unique Test Template 12345 (draft)",
+        "target_url": "/templates",
+        "selectors": {
+          "field1": "",
+          "field2": "",
+          "operator": "",
+          "submit": "",
+          "result": "",
+          "clear": "",
+          "new_template_button": "role=button[name=\"New Template\"]",
+          "template_name_input": "role=textbox[name=\"Template Name\"]",
+          "output_format_select": "role=combobox[name=\"Output Format\"]",
+          "create_template_button": "role=button[name=\"Create Template\"]",
+          "template_list_row": "role=row[name=\"{{input1}}\"]",
+          "template_status_badge": "role=row[name=\"{{input1}}\"] >> text=\"draft\""
+        },
+        "actions": [
+          {
+            "selector": "target_url",
+            "action": "goto",
+            "value": ""
+          },
+          {
+            "selector": "new_template_button",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "template_name_input",
+            "action": "fill",
+            "value": "input1"
+          },
+          {
+            "selector": "output_format_select",
+            "action": "select",
+            "value": "input2"
+          },
+          {
+            "selector": "create_template_button",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "template_list_row",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "template_status_badge",
+            "assertion_type": "text",
+            "expected": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Verify Templates Page Loads and New Template Creation Can Be Initiated",
+      "summary": "Confirms that the Templates page loads correctly, displays the 'Templates' title, and allows the user to click the 'New Template' button to open the creation modal, aligning with OBJ-01.",
+      "steps": [
+        {
+          "actions": "Navigate to the Templates page. Verify the 'Templates' title is visible. Click the 'New Template' button.",
+          "expected_results": "The 'New Template' modal should be visible, indicating the initiation of template creation."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "",
+        "expected": "The 'New Template' modal is visible.",
+        "target_url": "/templates",
+        "selectors": {
+          "templates_title": "h1:has-text('Templates')",
+          "new_template_button": "button:has-text('New Template')",
+          "new_template_modal_title": "h2:has-text('New Template')"
+        },
+        "actions": [
+          {
+            "selector": "target_url",
+            "action": "goto",
+            "value": ""
+          },
+          {
+            "selector": "new_template_button",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "templates_title",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "new_template_modal_title",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Verify creation of a manual SQL placeholder",
+      "summary": "User can successfully create a new placeholder configured for manual SQL generation, providing the necessary SQL text, datasource, and a sample value, and verify its presence in the registry.",
+      "steps": [
+        {
+          "actions": "Navigate to the Placeholder Registry page. Click the 'New Placeholder' button. Fill in the placeholder name 'My Manual SQL Placeholder'. Select 'Manual SQL' as the generation mode. Enter a valid SQL query 'SELECT 'Sample Value' AS result'. Select a datasource (e.g., 'Default Datasource'). Provide a 'Sample Value' of 'Sample Value'. Click the 'Submit' button.",
+          "expected_results": "The new placeholder 'my_manual_sql_placeholder' is created and displayed in the placeholder list with 'Manual SQL' mode and the specified sample value."
+        }
+      ],
+      "testdata": {
+        "input1": "My Manual SQL Placeholder",
+        "input2": "SELECT 'Sample Value' AS result",
+        "operator": "Default Datasource",
+        "expected": "Sample Value",
+        "target_url": "/registry/placeholders",
+        "selectors": {
+          "field1": "role=textbox[name=\"name\"]",
+          "field2": "role=textbox[name=\"sql_text\"]",
+          "operator": "role=combobox[name=\"datasource_id\"]",
+          "submit": "role=button[name=\"Submit\"]",
+          "result": "text=my_manual_sql_placeholder",
+          "clear": "role=button[name=\"Clear\"]"
+        },
+        "actions": [
+          {
+            "selector": "role=button[name=\"New Placeholder\"]",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=textbox[name=\"name\"]",
+            "action": "fill",
+            "value": "My Manual SQL Placeholder"
+          },
+          {
+            "selector": "role=combobox[name=\"generation_mode\"]",
+            "action": "select",
+            "value": "manual_sql"
+          },
+          {
+            "selector": "role=textbox[name=\"sql_text\"]",
+            "action": "fill",
+            "value": "SELECT 'Sample Value' AS result"
+          },
+          {
+            "selector": "role=combobox[name=\"datasource_id\"]",
+            "action": "select",
+            "value": "1"
+          },
+          {
+            "selector": "role=textbox[name=\"sample_value\"]",
+            "action": "fill",
+            "value": "Sample Value"
+          },
+          {
+            "selector": "role=button[name=\"Submit\"]",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "role=row[name=\"my_manual_sql_placeholder\"]",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "role=row[name=\"my_manual_sql_placeholder\"] >> text=Manual SQL",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "role=row[name=\"my_manual_sql_placeholder\"] >> text=Sample Value",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Verify document generation and download with runtime parameters",
+      "summary": "Tests that a user can generate a document from an existing template, provide runtime parameters, poll for job completion, and download the generated file.",
+      "steps": [
+        {
+          "actions": "Navigate to an existing template's editor page. Open the 'Generate' panel. Select 'PDF' as the output format. Input runtime parameters for 'customer_id' and 'month'. Click 'Generate Document'. Poll for job status until 'success'. Click 'Download'.",
+          "expected_results": "The document generation job completes successfully, and the generated PDF file is downloaded to the client machine."
+        }
+      ],
+      "testdata": {
+        "input1": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+        "input2": "customer_id=123, month=January 2024",
+        "operator": "generate",
+        "expected": "The generated PDF file is successfully downloaded.",
+        "target_url": "/templates/a1b2c3d4-e5f6-7890-1234-567890abcdef",
+        "selectors": {
+          "generate_panel_button": "button:has-text('Generate')",
+          "output_format_select": "select[name='output_target']",
+          "runtime_param_customer_id": "input[name='customer_id']",
+          "runtime_param_month": "input[name='month']",
+          "generate_document_button": "button:has-text('Generate Document')",
+          "job_status_text": "div[data-testid='job-status']",
+          "download_button": "button:has-text('Download')",
+          "clear": ""
+        },
+        "actions": [
+          {
+            "selector": "button:has-text('Generate')",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "select[name='output_target']",
+            "action": "select",
+            "value": "pdf"
+          },
+          {
+            "selector": "input[name='customer_id']",
+            "action": "fill",
+            "value": "123"
+          },
+          {
+            "selector": "input[name='month']",
+            "action": "fill",
+            "value": "January 2024"
+          },
+          {
+            "selector": "button:has-text('Generate Document')",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "div[data-testid='job-status']",
+            "action": "assert_text",
+            "value": "success"
+          },
+          {
+            "selector": "button:has-text('Download')",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "div[data-testid='job-status']",
+            "assertion_type": "text",
+            "expected": "success"
+          },
+          {
+            "selector": "download_event",
+            "assertion_type": "event",
+            "expected": "pdf"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Placeholder Manager can create a new manual SQL placeholder",
+      "summary": "Verifies that a user, acting as a Placeholder Manager, can successfully navigate to the Placeholder Registry and create a new manual SQL placeholder.",
+      "steps": [
+        {
+          "actions": "Navigate to the Placeholder Registry page. Click the 'New Placeholder' button. Fill in the required fields for a manual SQL placeholder (Name, SQL Text, Datasource, Sample Value). Click 'Create Placeholder' button within the modal.",
+          "expected_results": "The new placeholder should appear in the registry list. A success notification should be displayed, confirming the creation."
+        }
+      ],
+      "testdata": {
+        "input1": "my_test_sql_placeholder",
+        "input2": "SELECT 'Hello World' AS result",
+        "operator": "",
+        "expected": "my_test_sql_placeholder",
+        "target_url": "/registry/placeholders",
+        "selectors": {
+          "new_placeholder_button": "button:has-text('New Placeholder')",
+          "name_field": "input[name='name']",
+          "generation_mode_manual_sql_radio": "label:has-text('Manual SQL')",
+          "sql_text_field": "textarea[name='sql_text']",
+          "datasource_dropdown": "select[name='datasource_id']",
+          "sample_value_field": "input[name='sample_value']",
+          "create_placeholder_modal_button": "button:has-text('Create Placeholder')",
+          "placeholder_list_item": "tr:has-text('my_test_sql_placeholder')",
+          "success_toast": "div[role='status']:has-text('successfully')"
+        },
+        "actions": [
+          {
+            "selector": "page",
+            "action": "goto",
+            "value": "/registry/placeholders"
+          },
+          {
+            "selector": "button:has-text('New Placeholder')",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[name='name']",
+            "action": "fill",
+            "value": "my_test_sql_placeholder"
+          },
+          {
+            "selector": "label:has-text('Manual SQL')",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "textarea[name='sql_text']",
+            "action": "fill",
+            "value": "SELECT 'Hello World' AS result"
+          },
+          {
+            "selector": "select[name='datasource_id']",
+            "action": "select",
+            "value": "1"
+          },
+          {
+            "selector": "input[name='sample_value']",
+            "action": "fill",
+            "value": "Hello World"
+          },
+          {
+            "selector": "button:has-text('Create Placeholder')",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "tr:has-text('my_test_sql_placeholder')",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "div[role='status']:has-text('successfully')",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Verify Templates Page Loads and Displays Elements",
+      "summary": "Tests that navigating to the /templates page successfully loads the page, displays the 'Templates' title, the 'New Template' button, and the template list, indicating successful data retrieval.",
+      "steps": [
+        {
+          "actions": "Navigate to the Templates page.",
+          "expected_results": "The browser loads the '/templates' URL."
+        },
+        {
+          "actions": "Verify the presence of the page title, 'New Template' button, and the template list container.",
+          "expected_results": "The 'Templates' heading, 'New Template' button, and a table/list of templates are visible, indicating successful data loading."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "",
+        "expected": "true",
+        "target_url": "/templates",
+        "selectors": {
+          "page_title": "role=heading[name=\"Templates\"]",
+          "new_template_button": "role=button[name=\"New Template\"]",
+          "template_list_container": "role=table"
+        },
+        "actions": [
+          {
+            "selector": "/templates",
+            "action": "navigate",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "role=heading[name=\"Templates\"]",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "role=button[name=\"New Template\"]",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "role=table",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Publish a draft template",
+      "summary": "Verifies that a user can publish a draft template from the editor, which updates its status to 'published' and creates a new version.",
+      "steps": [
+        {
+          "actions": "Navigate to the templates list, create a new draft template, open it in the editor, and click the 'Publish' button.",
+          "expected_results": "The template's status is updated to 'published', and a new version is created in the backend."
+        }
+      ],
+      "testdata": {
+        "input1": "Test Template for Publishing",
+        "input2": "",
+        "operator": "",
+        "expected": "published",
+        "target_url": "/templates",
+        "selectors": {
+          "newTemplateButton": "role=button[name='New Template']",
+          "templateNameInput": "role=textbox[name='Template Name']",
+          "createTemplateSubmitButton": "role=button[name='Create Template']",
+          "publishButton": "role=button[name='Publish']",
+          "templateStatusBadge": "[data-testid='template-status-badge']"
+        },
+        "actions": [
+          {
+            "selector": "role=button[name='New Template']",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=textbox[name='Template Name']",
+            "action": "fill",
+            "value": "Test Template for Publishing"
+          },
+          {
+            "selector": "role=button[name='Create Template']",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "url",
+            "action": "assert_url_matches",
+            "value": "/templates/[a-f0-9-]{36}"
+          },
+          {
+            "selector": "role=button[name='Publish']",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "[data-testid='template-status-badge']",
+            "assertion_type": "text",
+            "expected": "published"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UI Document Generation Triggers Backend Render Job and Updates Status",
+      "summary": "Verify that when a user initiates document generation from the UI, the backend successfully creates a render job, resolves placeholders, renders the file, and updates the job status to 'success', making the result available for download/view.",
+      "steps": [
+        {
+          "actions": "Precondition: An existing template with at least one placeholder (e.g., {{customer_name}}) and a configured datasource is available. User navigates to the Editor page for the pre-existing template.",
+          "expected_results": "The template editor page loads successfully."
+        },
+        {
+          "actions": "User clicks the 'Generate' button in the top bar to open the Generate panel.",
+          "expected_results": "The Generate panel opens, displaying output format options and runtime parameter inputs."
+        },
+        {
+          "actions": "User selects 'pdf' as the output format and enters a value for the 'customer_id' runtime parameter (e.g., '1').",
+          "expected_results": "The output format and runtime parameter fields are populated."
+        },
+        {
+          "actions": "User clicks the 'Generate Document' button within the Generate panel.",
+          "expected_results": "A document generation request is sent to the backend, and the UI displays a job status indicator (e.g., 'running')."
+        },
+        {
+          "actions": "The UI polls for the job status until it reports 'success'.",
+          "expected_results": "The document generation job is successfully processed by the backend, its status is updated to 'success', and the 'Download' button becomes enabled in the UI."
+        }
+      ],
+      "testdata": {
+        "input1": "test-template-uuid-123",
+        "input2": "1",
+        "operator": "pdf",
+        "expected": "success",
+        "target_url": "/templates/test-template-uuid-123",
+        "selectors": {
+          "generate_button_top_bar": "button:has-text('Generate')",
+          "generate_panel_output_format_select": "select[name='output_target']",
+          "generate_panel_runtime_param_input_customer_id": "input[name='customer_id']",
+          "generate_panel_generate_document_button": "button:has-text('Generate Document')",
+          "generate_panel_job_status_text": "[data-testid='job-status']",
+          "generate_panel_download_button": "button:has-text('Download')"
+        },
+        "actions": [
+          {
+            "selector": "generate_button_top_bar",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "generate_panel_output_format_select",
+            "action": "select",
+            "value": "pdf"
+          },
+          {
+            "selector": "generate_panel_runtime_param_input_customer_id",
+            "action": "fill",
+            "value": "1"
+          },
+          {
+            "selector": "generate_panel_generate_document_button",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "generate_panel_job_status_text",
+            "assertion_type": "text",
+            "expected": "Status: success"
+          },
+          {
+            "selector": "generate_panel_download_button",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Verify Output Target Filter Does Not Filter Templates",
+      "summary": "Tests that applying an 'output target' filter on the templates listing page does not actually filter the templates, confirming the known backend gap where the filter is ignored.",
+      "steps": [
+        {
+          "actions": "Navigate to the Templates page. Create three templates with different output targets (PDF, HTML, DOCX). Apply the 'Output Format' filter for 'PDF'.",
+          "expected_results": "All three templates (PDF, HTML, DOCX) should still be visible in the list, indicating the filter did not take effect."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "",
+        "expected": "All templates (PDF, HTML, DOCX) remain visible after applying the 'PDF' output target filter.",
+        "target_url": "/templates",
+        "selectors": {
+          "newTemplateButton": "role=button[name=\"New Template\"]",
+          "templateNameField": "role=textbox[name=\"Template Name\"]",
+          "outputTargetSelect": "role=combobox[name=\"Output Target\"]",
+          "createTemplateButton": "role=button[name=\"Create Template\"]",
+          "outputTargetFilterSelect": "role=combobox[name=\"Output Format\"]",
+          "templateListRow": "[data-testid^=\"template-row-\"]",
+          "templateNameInList": "[data-testid=\"template-name\"]"
+        },
+        "actions": [
+          {
+            "selector": "role=button[name=\"New Template\"]",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=textbox[name=\"Template Name\"]",
+            "action": "fill",
+            "value": "Test Template PDF"
+          },
+          {
+            "selector": "role=combobox[name=\"Output Target\"]",
+            "action": "select",
+            "value": "pdf"
+          },
+          {
+            "selector": "role=button[name=\"Create Template\"]",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=button[name=\"New Template\"]",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=textbox[name=\"Template Name\"]",
+            "action": "fill",
+            "value": "Test Template HTML"
+          },
+          {
+            "selector": "role=combobox[name=\"Output Target\"]",
+            "action": "select",
+            "value": "html"
+          },
+          {
+            "selector": "role=button[name=\"Create Template\"]",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=button[name=\"New Template\"]",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=textbox[name=\"Template Name\"]",
+            "action": "fill",
+            "value": "Test Template DOCX"
+          },
+          {
+            "selector": "role=combobox[name=\"Output Target\"]",
+            "action": "select",
+            "value": "docx"
+          },
+          {
+            "selector": "role=button[name=\"Create Template\"]",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "role=combobox[name=\"Output Format\"]",
+            "action": "select",
+            "value": "pdf"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "text=\"Test Template PDF\"",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "text=\"Test Template HTML\"",
+            "assertion_type": "visible",
+            "expected": "true"
+          },
+          {
+            "selector": "text=\"Test Template DOCX\"",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create a Draft Template via UI",
+      "summary": "Verifies that a new draft template can be successfully created through the UI, leading to the editor page with the correct template name displayed.",
+      "steps": [
+        {
+          "actions": "Navigate to the templates list page. Click the 'New Template' button to open the creation modal. Fill in the template name, select an output format and industry. Click the 'Create' button in the modal.",
+          "expected_results": "The system should create a new draft template, close the modal, and redirect the user to the template editor page. The editor page should display the newly created template's name in its header."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "",
+        "expected": "My New Draft Template",
+        "target_url": "/templates",
+        "selectors": {
+          "newTemplateButton": "button:has-text(\"New Template\")",
+          "templateNameField": "input[name=\"name\"]",
+          "outputFormatSelect": "select[name=\"output_target\"]",
+          "industrySelect": "select[name=\"industry\"]",
+          "createButton": "button:has-text(\"Create\")",
+          "editorTemplateNameDisplay": "[data-testid=\"template-name-display\"]"
+        },
+        "actions": [
+          {
+            "selector": "newTemplateButton",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "templateNameField",
+            "action": "fill",
+            "value": "My New Draft Template"
+          },
+          {
+            "selector": "outputFormatSelect",
+            "action": "select",
+            "value": "pdf"
+          },
+          {
+            "selector": "industrySelect",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "createButton",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "url",
+            "assertion_type": "url",
+            "expected": "/templates/[0-9a-fA-F-]{36}"
+          },
+          {
+            "selector": "editorTemplateNameDisplay",
+            "assertion_type": "text",
+            "expected": "My New Draft Template"
+          }
+        ]
+      }
+    }
+  ]
+}

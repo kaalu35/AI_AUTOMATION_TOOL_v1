@@ -1,0 +1,3 @@
+pid=20644
+stdout=C:\Users\KT-User\Desktop\AI_AUTOMATION_PIPEINE\AI_AUTOMATION_TOOL\reports\template_builder_pipeline_rule_based_20260512_134907.out.log
+stderr=C:\Users\KT-User\Desktop\AI_AUTOMATION_PIPEINE\AI_AUTOMATION_TOOL\reports\template_builder_pipeline_rule_based_20260512_134907.err.log

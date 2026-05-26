@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-040 Source-backed template workflow coverage smoke
+status=p
+target_url=http://localhost:5173/templates
+notes=Template_Builder Playwright test passed.

@@ -1,0 +1,997 @@
+{
+  "enabled": true,
+  "repo": "kaalu35/Template_Builder",
+  "branch": "main",
+  "source_hash": "2585c20f0dbdbd8c9bff7956b80d0f11456acb9032c99c3562b32564d2f17f96",
+  "paths": [
+    "Template-Builder-ui/template-builder-ui",
+    "template-builder-engine"
+  ],
+  "files_scanned": 120,
+  "files_skipped": 0,
+  "files": [
+    {
+      "path": "Template-Builder-ui/template-builder-ui/README.md",
+      "sha": "7dbf7ebf3b2a3d84ad526bc47810d1d211331b8b",
+      "size": 2425
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+      "sha": "296c29f36256fa329775ebc92d27e61aad0decc3",
+      "size": 221
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+      "sha": "602eb23ee2eb4cdf1980f10c53fdba15ed65af34",
+      "size": 33
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/eslint.config.js",
+      "sha": "5e6b472f583e34a1cca751440d4f241495475723",
+      "size": 616
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/index.html",
+      "sha": "ba4d926e89ce28a9cbf2e7dabebb4c22bc0e6d22",
+      "size": 371
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/jest.setup.ts",
+      "sha": "fe3a92a4e21b27b6fd25918c45b97c5aa772b7d1",
+      "size": 393
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/package-lock.json",
+      "sha": "7e8a780844808fa6aeedca44818ec618f4453557",
+      "size": 270888
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/package.json",
+      "sha": "30f3bcfc63ebadaac6da26fb4b7547310a13d5dc",
+      "size": 1522
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/App.css",
+      "sha": "f90339d8f765fa2c69d9a341959a8ddb9fff5720",
+      "size": 2891
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/App.tsx",
+      "sha": "916bcc83572b2857ae1db60d06dc5db5be978c45",
+      "size": 1557
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/App.test.tsx",
+      "sha": "19005ca59e8aa3e2cc79b821522090123833910a",
+      "size": 864
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/audit.test.ts",
+      "sha": "c8dd60f91a678d2cf60cc4265c624bb90079ceae",
+      "size": 1877
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/client.test.ts",
+      "sha": "d16f4134b7a0ceb17edc77c58cb2aa1af7224c8f",
+      "size": 1123
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/datasources.test.ts",
+      "sha": "c19fbe2298e5ea686eecf0d805bfdf3a581deb62",
+      "size": 1252
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/documents.test.ts",
+      "sha": "547e50dc53f20fc1643e95134c7fe6a85af94573",
+      "size": 7072
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/marketplace.test.ts",
+      "sha": "72621f0e89afe45946b3aa0020fa9a484d499311",
+      "size": 4834
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/placeholders.test.ts",
+      "sha": "8e4b2c437e4c18ecd91e805fd172bda337018c06",
+      "size": 5117
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/api/templates.test.ts",
+      "sha": "55ace5fb175f8fd474e728530f0f80cfb4b0a8cd",
+      "size": 7759
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/ImportTemplateModal.test.tsx",
+      "sha": "b7ec6a2b42b1d64c43be1d24d8b6497af33a0706",
+      "size": 5467
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/AIToolsPanel.test.tsx",
+      "sha": "c332af49d253a6165bff915c34874060dbc7695a",
+      "size": 1901
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/BlockCanvas.test.tsx",
+      "sha": "b12c11d3e79a5875c26901a865565a21f33d0444",
+      "size": 3199
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/EditorTopBar.test.tsx",
+      "sha": "d8feca50ef929828d0d874163ca69f9bde3dd038",
+      "size": 1491
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/GeneratePanel.test.tsx",
+      "sha": "31b2a3b4d98d6151c79bd9209c2720c5877ffc42",
+      "size": 1286
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/InspectorPanel.test.tsx",
+      "sha": "bc392afdb36d9cde09f59d3c441223b2a2dec74c",
+      "size": 1161
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PlaceholderPalette.test.tsx",
+      "sha": "a91b3a57a57841de050c374b77bad3d5fe595f47",
+      "size": 1775
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PreviewBar.test.tsx",
+      "sha": "6af6f44f6a4f9641d0d5943d7e17dd32d361f10f",
+      "size": 963
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PreviewPane.test.tsx",
+      "sha": "61171edbd08ce45d009898c79fcd87e3aaba38c2",
+      "size": 1567
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/TestsPanel.test.tsx",
+      "sha": "c10e65dc66640c1c1068e2f87a2efaa1c105e3e3",
+      "size": 2385
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/VersionHistoryPanel.test.tsx",
+      "sha": "469670425603c2a8ffba740ca0ea6e100913baf6",
+      "size": 2716
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/BlockWrapper.test.tsx",
+      "sha": "7dda638d39319bc6dc2a3494a22e0e6ccfee5636",
+      "size": 710
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/ImageBlock.test.tsx",
+      "sha": "ea00154cf50f7d0a6996ba6432b3e274b4073124",
+      "size": 1437
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/SectionBlock.test.tsx",
+      "sha": "24efe4b9b064873163c5a88d530944151edc7970",
+      "size": 809
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/TableBlock.test.tsx",
+      "sha": "5f818ac96107669bcae516a00715791f4d3f36df",
+      "size": 1084
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/blocks/TextBlock.test.tsx",
+      "sha": "75c084f70ccd6b2a3f018cc49d26ab4bd3deafc1",
+      "size": 838
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/layout/AppLayout.test.tsx",
+      "sha": "4575709e9d2bcf51463424adca27606f5c49cf0e",
+      "size": 1610
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/layout/Sidebar.test.tsx",
+      "sha": "ba15c90f0d44841536f0a1c381850d73c43ef91c",
+      "size": 2143
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/EmptyState.test.tsx",
+      "sha": "2e9be5eb968d1b4211e8cf78910bf4b7a3c6dec0",
+      "size": 1196
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/ErrorAlert.test.tsx",
+      "sha": "82c44defcb3a98033586763e7f427d9cb683668b",
+      "size": 886
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/LoadingSpinner.test.tsx",
+      "sha": "9b927dcb8270b70fc394d37103b9cf4f40eb0473",
+      "size": 522
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/components/shared/StatusBadge.test.tsx",
+      "sha": "f4d75a3aec51cb4025df4066cc921ba13ce35f4f",
+      "size": 1021
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/main.test.tsx",
+      "sha": "1c09aebf05f7024def866dcf5c349a72db2bea75",
+      "size": 698
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/AuditLogPage.test.tsx",
+      "sha": "1ebcf268a85760e7bcb4eba149b037d93fe677d8",
+      "size": 2209
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/DocumentsPage.test.tsx",
+      "sha": "75fa43b83e664542a2ef21ee53de7136ef008705",
+      "size": 3066
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/EditorPage.test.tsx",
+      "sha": "b4b094570bd399fbc5673eacc6c3d02940eacea1",
+      "size": 3695
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/MarketplacePage.test.tsx",
+      "sha": "25d17c489d9297f0f01749a9748394da4f89219d",
+      "size": 3577
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/PlaceholderRegistryPage.test.tsx",
+      "sha": "de6ff2aaf501c7d31725a1b6c20cb3b62f0615c8",
+      "size": 3383
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/__tests__/pages/TemplatesPage.test.tsx",
+      "sha": "451c18c267692169b4b260fac7c993322363f67c",
+      "size": 3533
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/api/audit.ts",
+      "sha": "191cf3b5be992e9536b3057134d13a586802932f",
+      "size": 618
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/api/client.ts",
+      "sha": "b79ef21e99e87ee64fc523ac3712f46225372799",
+      "size": 2127
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/api/datasources.ts",
+      "sha": "7d70e8acef0ccd0ccf2a203824536aba3f2f7f95",
+      "size": 345
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/api/documents.ts",
+      "sha": "08f06d9a1c3e2c8f213937b3bca77308be5feb73",
+      "size": 1822
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/api/marketplace.ts",
+      "sha": "e6220087a8861d03c0e9eb62b721723375d8e90e",
+      "size": 1513
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/api/placeholders.ts",
+      "sha": "54e1c07a6581e3f1d2918c0826efc8b71ce71253",
+      "size": 1669
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/api/templates.ts",
+      "sha": "dda95579a82233728c018097b86804ba1548c507",
+      "size": 3151
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/ImportTemplateModal.tsx",
+      "sha": "345ea4f8340dd1b638c49ccdaf30ba96846fc6bf",
+      "size": 17039
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/AIToolsPanel.tsx",
+      "sha": "df1e7b4deb6930d273c793f9f80d20074e5e29ea",
+      "size": 14669
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/BlockCanvas.tsx",
+      "sha": "3d09aea2c11dde8d1d034288250e32f162b7680b",
+      "size": 27167
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/EditorTopBar.tsx",
+      "sha": "8d5b6181f0aabf4f03cee2d2a468038e9adc2e2e",
+      "size": 9585
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/GeneratePanel.tsx",
+      "sha": "648f9af02855c619b5877ebcbbe664db572c47c7",
+      "size": 23265
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/InspectorPanel.tsx",
+      "sha": "1bad75b9680420234f32fc2e29e571a8f5370e73",
+      "size": 17837
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/PlaceholderPalette.tsx",
+      "sha": "882cf4ba5ba1de4b0123448fe3eff9b70f18cb04",
+      "size": 12974
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/PreviewBar.tsx",
+      "sha": "8cc8763cc9381a94f767e3277fb9b9a18646b602",
+      "size": 2574
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/PreviewPane.tsx",
+      "sha": "19b28eaf985ac78e08ebcf0fc597ef237b7773f4",
+      "size": 17187
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/TestsPanel.tsx",
+      "sha": "8ce47141eefb3df5fb00ee6f96e6028e2967a9f3",
+      "size": 21085
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/VersionHistoryPanel.tsx",
+      "sha": "5e989b27cf12b40acc55e489d139f351eec19aec",
+      "size": 23743
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/BlockWrapper.tsx",
+      "sha": "a1813fda925249b758e8b9706ff254d60b67e7e4",
+      "size": 3657
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/ImageBlock.tsx",
+      "sha": "4d876b77ffbd6fa4033693d80b699c7aa642b3b6",
+      "size": 9047
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/SectionBlock.tsx",
+      "sha": "c8e00c16a31a54b9ec4f6b24f466c66a80c162e0",
+      "size": 2103
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/TableBlock.tsx",
+      "sha": "70757613be6d3d693d6369c2952bb70d05a8f860",
+      "size": 13360
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/editor/blocks/TextBlock.tsx",
+      "sha": "2419babfc5322397dd263dd1039bf669fb19e07a",
+      "size": 2750
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/layout/AppLayout.tsx",
+      "sha": "4b8c38f326fec038090c25a37bd69f5fb2778775",
+      "size": 1873
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/layout/Sidebar.tsx",
+      "sha": "dc508bca63c246bed10117b8d02f6b55a21f0344",
+      "size": 4537
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/shared/EmptyState.tsx",
+      "sha": "3bfd7e149be523eea8e8c365534930af0bdd9d1d",
+      "size": 1122
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/shared/ErrorAlert.tsx",
+      "sha": "18655656e3bb83ab3d6ea016afd9a7e125a23c39",
+      "size": 1244
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/shared/LoadingSpinner.tsx",
+      "sha": "70d9d6a7a7f35d1901f786f394b863b36afdc8cb",
+      "size": 1057
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/components/shared/StatusBadge.tsx",
+      "sha": "2b2402cfa7eea7b0c778582e057a34f463461b9f",
+      "size": 1004
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/index.css",
+      "sha": "cafd51ff260d86c29f29daeb25cd40c177065e76",
+      "size": 1514
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/main.tsx",
+      "sha": "2f256d37b0337d4d934678a6c46b3a289c98bbe6",
+      "size": 251
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/pages/AuditLogPage.tsx",
+      "sha": "11d09d80a790c2b51f4b5e1d8531ca9dfb3b85f9",
+      "size": 12840
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/pages/DocumentsPage.tsx",
+      "sha": "62be86101514a7f0a58ae8b333690551978b6373",
+      "size": 13060
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/pages/EditorPage.tsx",
+      "sha": "4dadffffee4610cfc20ac382fa979b2fe407d07d",
+      "size": 13811
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/pages/MarketplacePage.tsx",
+      "sha": "06dd8c70cd892099262f880ad3242bf96af72529",
+      "size": 21659
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/pages/PlaceholderRegistryPage.tsx",
+      "sha": "d48b06514ae53a87de49c6c6a60002a9549d09d4",
+      "size": 21083
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/pages/TemplatesPage.tsx",
+      "sha": "b4518edeee731a3aac51b7396930850803e1866d",
+      "size": 27346
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/app-shell.css",
+      "sha": "ae1919cc37e2a59c4187a59ace44aec5574d9a6f",
+      "size": 10368
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/audit-log-page.css",
+      "sha": "7474d39c699ab38db5364156462fb4fc2fbf3757",
+      "size": 13586
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/documents-page.css",
+      "sha": "61b54ab949d0188d51d02789fe05d38b1d5e732e",
+      "size": 17993
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/editor-page.css",
+      "sha": "85fed9ff07be37344adff789e8191d21d819b666",
+      "size": 1372
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/marketplace-page.css",
+      "sha": "cb223376ee5df40291f315cd4d5ad20d2a84ff40",
+      "size": 16720
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/placeholder-registry.css",
+      "sha": "1c4f40d74c9a40d01d4eec55ee1093e28919fda3",
+      "size": 23274
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/shared-ui.css",
+      "sha": "109d2e4041dd15fc5bcc9e3f4517533034f3f805",
+      "size": 5639
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/styles/templates-page.css",
+      "sha": "e07db808c88ed76d8acad4dfa6e64ce07a9765a2",
+      "size": 13256
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/src/types/api.ts",
+      "sha": "18dc72e05b7e67dbf024b3ec52b758f819b9c86d",
+      "size": 4924
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/tsconfig.app.json",
+      "sha": "9666ccf5ea76808fb70edf8316d41cbd47a01dd3",
+      "size": 621
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/tsconfig.json",
+      "sha": "01490aab43e52fabf4e1c19d986c32c9ecdf1a5b",
+      "size": 159
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/tsconfig.node.json",
+      "sha": "d3c52ea64c6cd6bad118474410f5322f48e257a6",
+      "size": 591
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/tsconfig.test.json",
+      "sha": "f6a38edc42f95f03e78ca1d80c3fef715017b289",
+      "size": 661
+    },
+    {
+      "path": "Template-Builder-ui/template-builder-ui/vite.config.ts",
+      "sha": "8b0f57b91aeb45c54467e29f983a0893dc83c4d9",
+      "size": 161
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/config.py",
+      "sha": "8b0b5054731e072ee4b4c822e5e647b192e368d1",
+      "size": 130
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/db.py",
+      "sha": "438536ca8ee4ef176fc66b9a24abba321c4c4e39",
+      "size": 381
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/schema.py",
+      "sha": "8763ea10313022e7e5dc5a04e64bb52485c7ca85",
+      "size": 4085
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/adapter/datasource_adapter.py",
+      "sha": "4f3eb47056b28ce6f2f6719edcb0f261118fe93c",
+      "size": 4680
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/__init__.py",
+      "sha": "eef7723ac948db5b73bfe4bc5bb830e85b2479e6",
+      "size": 56
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/ai.py",
+      "sha": "7122c19ff5fefe41d2b0c2f937a07d5808989afd",
+      "size": 15127
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/audit.py",
+      "sha": "89b1cc48c09e65da471ba3765d1e84ac26a8c744",
+      "size": 2037
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/blocks.py",
+      "sha": "12dda7af344fc64cdb5e23823edee5e63f4c00f6",
+      "size": 5147
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/datasources.py",
+      "sha": "a0a04192df2da3ed970ac649f7d5c44dc295588d",
+      "size": 5019
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/documents.py",
+      "sha": "5aad1161deb57aea23e22142cb97577aadb989a1",
+      "size": 25906
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/health.py",
+      "sha": "33860b51d682cad5acb3b6ebc771393bcf5800f0",
+      "size": 313
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/import_routes.py",
+      "sha": "4fe5c79e9808843134ed5c6752483248a3e4f65f",
+      "size": 29764
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/import_template.py",
+      "sha": "de55b7d83772362218d211873b78a02a78eed3ec",
+      "size": 32849
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/marketplace.py",
+      "sha": "43d4d38e4aca09b49d0847f05641e6398ba6a9d2",
+      "size": 27473
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/placeholders.py",
+      "sha": "03cfb78a90c68c6c051a76dd1786480b023d5e5d",
+      "size": 16890
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/render.py",
+      "sha": "79cf8368fe65dbfb758deec141fd8b107a986716",
+      "size": 581
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/templates.py",
+      "sha": "7dffd97acdb5af423c51950df043141c58308896",
+      "size": 35820
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/tests.py",
+      "sha": "7d6894b7d5ee0777b6ff2e50abb80557763e4ae5",
+      "size": 15518
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/api/ui.py",
+      "sha": "e1464ba3fb05ac8f69dfb40e03cbb282e5ad1cab",
+      "size": 724
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/core/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "template-builder-engine/template-builder-engine/backend/src/core/audit.py",
+      "sha": "4f3eb47056b28ce6f2f6719edcb0f261118fe93c",
+      "size": 4680
+    }
+  ],
+  "facts": {
+    "routes": [
+      "/favicon.svg",
+      "/src/main.tsx",
+      "/templates",
+      "/templates/:id",
+      "/registry/placeholders",
+      "/marketplace",
+      "/audit",
+      "/documents",
+      "/",
+      "/app/results/job-uuid-1.pdf",
+      "/documents/jobs/job-uuid-1",
+      "/test",
+      "/fail",
+      "/documents/generate",
+      "/datasources/",
+      "/marketplace/",
+      "/marketplace/market-uuid-1/import",
+      "/registry/placeholders/ph-uuid-1",
+      "/templates/uuid-1",
+      "/templates/uuid-1/publish",
+      "/templates/template-uuid/placeholders",
+      "/templates/import/file",
+      "/blocks/",
+      "/templates/t1",
+      "/templates/t1/publish",
+      "/templates/t1/placeholders",
+      "/marketplace/m1/import",
+      "/marketplace/m1/rate",
+      "/templates/import/url",
+      "/ai/tools",
+      "/documents/preview",
+      "/audit/events",
+      "/datasources",
+      "/datasources/test-sql",
+      "/ai/generate-sql",
+      "/blocks",
+      "/app/results",
+      "/preview",
+      "/generate",
+      "/jobs",
+      "/healthz"
+    ],
+    "labels": [
+      "template-builder-ui",
+      "viewport",
+      "=4.8.4",
+      "Test",
+      "CRM",
+      "Warehouse",
+      "Monthly Statement",
+      "T1",
+      "Header Block",
+      "Monthly Statement (from Marketplace)",
+      "customer_name",
+      "customer",
+      "duplicate",
+      "Updated Name",
+      "Saved Header",
+      "Saved Block",
+      "Loan Template",
+      "Save draft",
+      "loan_items",
+      "PDF",
+      "Mobile",
+      "Rendered HTML",
+      "John",
+      "Basic",
+      "New Test",
+      "Child",
+      "Outlet Content",
+      "Open navigation",
+      "Close navigation",
+      "Create template",
+      "No templates yet",
+      "Try again",
+      "Loan",
+      "Templates Route",
+      "Loan Letter",
+      "Published Template",
+      "Create Placeholder",
+      "\u25b6 Run SQL",
+      "Policy Letter",
+      "Delete",
+      "(config: AxiosRequestConfig): Promise",
+      "): Promise",
+      "\u2191 Import Template",
+      "Import from PDF, DOCX, HTML file or any public URL",
+      "Template Name",
+      "Industry",
+      "Output Format",
+      "(",
+      "Change file",
+      ") : (",
+      "PDF, DOCX, HTML \u00b7 Max 20MB",
+      "Public URL",
+      "\u2705 All these URLs work automatically:",
+      "\ud83d\udcc1 Google Drive \u2014 Make sure file is public",
+      "1. Open file in Drive \u2192 Click",
+      "Share",
+      "2. Change to",
+      "\"Anyone with the link\"",
+      "3. Click",
+      "Copy link",
+      "\u2192 Paste here \u2713",
+      "Cancel",
+      "HTML",
+      "DOCX",
+      "XLSX",
+      "e.g. Loan Offer Letter",
+      "https://drive.google.com/file/d/... or any public URL",
+      "Google Drive",
+      "Dropbox",
+      "OneDrive / SharePoint",
+      "Direct PDF / DOCX / HTML",
+      "Any public webpage",
+      "\u2726 AI Tools",
+      "Powered by Cohere",
+      "Selected block:",
+      ":",
+      "\u2190 Select a text block on the canvas first",
+      "Tone",
+      "Target Language",
+      "\u2726 AI Result",
+      "\u2190 Apply to block",
+      "Select a text block to apply",
+      "Copy",
+      "\u2726 Generate",
+      "\u270e Polish",
+      "\u2318 Translate",
+      "\u26a0 Check",
+      "Drop to insert token",
+      "\ud83d\udcda Blocks Library",
+      "Browse and reuse saved blocks",
+      "All types",
+      "Text",
+      "Table",
+      "Image",
+      "Section",
+      "Loading library...",
+      "0 && (",
+      "Add block",
+      "\ud83d\udcda Library",
+      "\u283f Drag to reorder",
+      "Canvas is empty",
+      "Use the toolbar above to add blocks, or browse the \ud83d\udcda Library",
+      "+ Use toolbar above to add more blocks",
+      "\u2606 Save to Library",
+      "\u2713 Saved to library!",
+      "Block Name",
+      "Tags (comma separated)",
+      "Drag to reorder",
+      "Drop a placeholder token here",
+      "Search blocks...",
+      "Browse saved blocks",
+      "e.g. Loan Offer Header",
+      "banking, loan, header",
+      "\u2190 Back",
+      "\u270e Edit Template",
+      "\u2726 AI",
+      "\ud83e\uddea Tests",
+      "\ud83d\udd52 Versions",
+      "\u26a1 Generate",
+      "Publish \u2191"
+    ],
+    "buttons": [
+      "Create template",
+      "Cancel",
+      "\u270e Edit Template",
+      "\u2726 AI",
+      "\ud83e\uddea Tests",
+      "\ud83d\udd52 Versions",
+      "\u26a1 Generate",
+      "Publish \u2191",
+      "+ Add Parameter",
+      "+ New Test",
+      "\u2715 Exit Compare",
+      "Try again",
+      "\u21bb Refresh",
+      "Clear history",
+      "+ New Placeholder"
+    ],
+    "selectors": [
+      "root"
+    ],
+    "inputs": [
+      "Search blocks...",
+      "e.g. customer_id",
+      "Search...",
+      "\ud83d\udd0d Search events...",
+      "Search by template name...",
+      "Search marketplace...",
+      "Filter by tag...",
+      "mp-input",
+      "Search placeholders...",
+      "ph-input",
+      "\ud83d\udd0d Search templates...",
+      "tb-modal-input"
+    ],
+    "api_endpoints": [],
+    "validations": [
+      "es-errors",
+      "node_modules/error-ex",
+      "https://registry.npmjs.org/error-ex/-/error-ex-1.3.4.tgz",
+      "node_modules/es-errors",
+      "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+      "returns error status with logs",
+      "error",
+      "SQL failed",
+      "throws on invalid job ID",
+      "; // Mock entire client to avoid import.meta.env error jest.mock(",
+      "throws on error",
+      "Network Error",
+      ", async () => { (apiRequest as any).mockRejectedValueOnce(new Error(",
+      "should_return_empty_array_when_request_rejects_with_non_error_value",
+      "throws on API error",
+      "returns empty array on error",
+      "Server Error",
+      ", async () => { (apiRequest as jest.Mock).mockRejectedValue(new Error(",
+      "throws on import error",
+      "throws on invalid ID",
+      "throws on update error",
+      "invalid-id",
+      "Name required",
+      "throws on delete error",
+      "should_show_validation_error_when_file_import_is_submitted_without_name",
+      "Template name is required.",
+      "should_show_error_when_selected_file_exceeds_max_size",
+      ", error:",
+      "should_show_config_error_when_ai_key_is_missing",
+      "Test name is required",
+      "; import ErrorAlert from",
+      "ErrorAlert",
+      "should_render_error_message",
+      "Failed to load templates",
+      ", async () => { const user = userEvent.setup(); const onRetry = jest.fn(); render(<ErrorAlert message=",
+      "Failed import",
+      "should_show_error_state_when_request_fails",
+      "failed",
+      "Name is required",
+      "? detail : error.response?.data?.message ?? error.message ??",
+      "&& !file) { setError(",
+      "&& !url.trim()) { setError(",
+      "); return false; } return true; } async function handleImport() { setError(null); if (!validate()) return; if (tab ===",
+      "); }, 900); } catch (err) { setError(extractError(err)); setIsImporting(false); setProgress(",
+      "); } } function extractError(err: unknown): string { const e = err as Record<string, unknown>; const resp = e?.[",
+      "Server error. Check Docker is running.",
+      "); } if (err instanceof Error) return err.message; return",
+      ", gap: 14 }, errorBox: { background:",
+      ", params); const { result, error } = response.data as { result: string; error: string }; if (error) throw new Error(error); if (!result) throw new Error(",
+      ", fontWeight: 500 }, errorBox: { backgroundColor:",
+      "; // \u2500\u2500 Drag token key (must match PlaceholderPalette) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 const DRAG_TOKEN_KEY =",
+      "); return; } setSaving(true); setSaveError(null); try { await apiClient.post(",
+      "}}> {saveError && ( <div style={{ backgroundColor:",
+      "}}> {saveError} </div> )} {savedBlockId && ( <div style={{ backgroundColor:",
+      "} } ); if (!response.ok) throw new Error(",
+      "Word documents (.docx) cannot be previewed in the browser.\\nClick",
+      "Excel files (.xlsx) cannot be previewed in the browser.\\nClick",
+      "); setTimeout(() => URL.revokeObjectURL(url), 10000); } catch { setError(",
+      ", marginTop: 10 }}>Also available in the Documents page</p> </div> )} {/* Error result */} {job?.status ===",
+      ", marginBottom: 6 }}>\u2717 Generation Failed</div> <p style={{ fontSize: 12, color:",
+      "Unknown error",
+      "}, errorBox: { display:",
+      "); } } catch { // Fall back to client-side rendering setUseBackend(false); setHtmlSrc(fallbackHtml); setHtmlError(",
+      ") { setPdfError(jobData?.logs ||",
+      ": htmlError ?",
+      "+ htmlError : useBackend ?",
+      "DOCX cannot be previewed \u2014 use \u26a1 Generate to download",
+      "XLSX cannot be previewed \u2014 use \u26a1 Generate to download",
+      "Markdown cannot be previewed \u2014 use \u26a1 Generate to download",
+      ", marginBottom: 6 }}>PDF preview failed</p> <p style={{ fontSize: 12, color:",
+      "); } catch { setFormError(",
+      "Delete failed. Please try again.",
+      "Run all failed:",
+      ", marginBottom: 12 }, formError: { backgroundColor:",
+      "Failed to restore version. Layout data may be corrupted.",
+      "}, errorBox: { backgroundColor:",
+      "style={styles.previewImg} onError={(e) => { (e.target as HTMLImageElement).style.opacity =",
+      "; // Must match PlaceholderPalette.tsx const DRAG_TOKEN_KEY =",
+      "}, error: { bg:",
+      ", params: { limit: 200 } }); setEvents(data); } catch { setError(",
+      "Errors",
+      ">Loading audit events...</span> </div> )} {/* Error */} {!isLoading && error && ( <div className=",
+      "alp-error-icon",
+      "alp-error-title",
+      "alp-error-desc",
+      ", { headers: getHeaders() } ); if (!res.ok) throw new Error(",
+      "Download failed: ${(err as Error).message}",
+      "Could not open PDF: ${(err as Error).message}",
+      ">Could not load: ${(err as Error).message}</p>",
+      "Failed to revert to draft. Please try again.",
+      "/> </div> ); } if (error && !template) { return ( <div className=",
+      "> <ErrorAlert message={error} onRetry={() => window.location.reload()} /> </div> ); } return ( <div className=",
+      "> <ErrorAlert message={error} onRetry={() => setError(null)} /> </div> )} <div className=",
+      "Cannot import: ${msg ||",
+      "Import failed. Please try again.",
+      "Rating failed. Please try again.",
+      "); return; } if (!publishForm.name.trim()) { setPublishError(",
+      "> {publishError && <div className=",
+      ">\u26a0 {publishError}</div>} {publishSuccess && <div className=",
+      "; // fallback }); const result = await apiRequest<{ value: string; error?: string }>({ method:",
+      ", display); } } catch (err) { setSubmitError(",
+      "); } finally { setIsFetchingSample(false); } } async function handleGenerateSQL() { if (!form.prompt.trim()) { setSubmitError(",
+      "); } } catch (err) { setSubmitError(",
+      "), }); setSubmitError(null); setShowModal(true); } async function handleDelete(registryId: string) { if (!window.confirm(",
+      "Failed to delete placeholder.",
+      "); if (!cleanName) { setSubmitError(",
+      "&& !form.sql_text.trim()) { setSubmitError(",
+      "&& !form.prompt.trim()) { setSubmitError(",
+      "); return; } if (!form.sample_value.trim()) { setSubmitError(",
+      "> {submitError && <div className=",
+      ">{submitError}</div>} {/* Name */} <div className=",
+      "ph-required",
+      "\u2014 name cannot be changed",
+      "/>} {/* Empty State */} {!isLoading && !error && templates.length === 0 && ( <div style={S.emptyState}> <div className=",
+      "}, ) if response.status_code != 200: raise ValueError(f",
+      "if not result: raise ValueError(",
+      ") return result except Exception as exc: logger.error(f",
+      ") raise ValueError(f",
+      ") # \u2500\u2500 Route 2: Cohere API (current) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 if not COHERE_API_KEY: raise ValueError(",
+      "Cohere API error HTTP {response.status_code}"
+    ],
+    "components": [
+      "App",
+      "MockFileReader",
+      "BASE_URL",
+      "JOBS_KEY",
+      "ImportTemplateModal",
+      "INDUSTRIES",
+      "OUTPUT_TARGETS",
+      "MAX_FILE_SIZE",
+      "AIToolsPanel",
+      "TONES",
+      "LANGUAGES",
+      "SortableBlock",
+      "BlocksLibraryPanel",
+      "BlockCanvas",
+      "DRAG_TOKEN_KEY",
+      "EditorTopBar",
+      "GeneratePanel",
+      "PARAM_SUGGESTIONS",
+      "InspectorPanel",
+      "FONT_SIZES",
+      "PlaceholderPalette",
+      "PreviewBar",
+      "DEVICES",
+      "FORMATS",
+      "PreviewPane",
+      "TestsPanel",
+      "EMPTY_FORM",
+      "VersionHistoryPanel",
+      "BlockWrapper",
+      "ImageBlock",
+      "SectionBlock",
+      "TableBlock",
+      "TextBlock",
+      "SparkIcon",
+      "AppLayout",
+      "GridIcon",
+      "LayersIcon",
+      "DocumentIcon",
+      "CompassIcon",
+      "ActivityIcon",
+      "CloseIcon",
+      "Sidebar",
+      "NAV_ITEMS",
+      "EmptyState",
+      "ErrorAlert",
+      "LoadingSpinner",
+      "StatusBadge",
+      "AuditLogPage",
+      "DocumentsPage",
+      "EditorPage",
+      "StarRating",
+      "MarketplacePage",
+      "PlaceholderRegistryPage",
+      "TemplatesPage",
+      "STATUS_OPTIONS",
+      "INDUSTRY_OPTIONS"
+    ]
+  },
+  "generated_at_utc": "2026-05-13T12:27:56.979864+00:00"
+}

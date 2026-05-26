@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-015 Create template and switch preview to tablet
+status=p
+target_url=http://localhost:5173/templates
+notes=Template_Builder Playwright test passed.

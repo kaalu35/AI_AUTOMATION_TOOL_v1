@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-036 Navigate to Audit Log
+status=p
+target_url=http://localhost:5173/templates
+notes=Template_Builder Playwright test passed.

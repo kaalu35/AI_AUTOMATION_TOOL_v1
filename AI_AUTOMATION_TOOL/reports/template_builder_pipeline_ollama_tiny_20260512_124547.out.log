@@ -1,0 +1,15 @@
+[INFO] Starting AI automation pipeline.
+[SUCCESS] All Python dependencies are already installed.
+[INFO] Ensuring Playwright browsers are installed.
+[SUCCESS] Playwright browsers are ready.
+[INFO] Fetching requirement.txt and design.txt from GitHub.
+[SUCCESS] Fetched requirement.txt from GitHub.
+[SUCCESS] Fetched design.txt from GitHub.
+[INFO] Requirement/design change detected. Starting selective regeneration workflow.
+[INFO] Analyzing requirement/design impact before regenerating testcases.
+[ERROR] Requirement impact analysis failed. Falling back to full regeneration: No testcases found in TestLink suite id 2.
+[INFO] Merging requirement and design, then generating strict JSON testcases.
+[INFO] Compressed repetitive large requirement from 50718 to 7029 chars before generation.
+[INFO] Large requirement detected (101436 chars). Generating testcases in 15 chunk(s).
+[INFO] Generating testcases for requirement chunk 1/15.
+[INFO] Generating testcases using local Ollama model: qwen2.5:3b

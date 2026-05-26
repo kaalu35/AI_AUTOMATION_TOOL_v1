@@ -1,0 +1,1056 @@
+{
+  "generated_at_utc": "2026-05-13T12:09:51.845303+00:00",
+  "total_testcases": 30,
+  "rows": [
+    {
+      "index": 1,
+      "testcase_name": "TB-001 Create PDF banking template and open editor",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Created PDF banking template opens in editor."
+    },
+    {
+      "index": 2,
+      "testcase_name": "TB-002 Create DOCX insurance template and open editor",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Created DOCX insurance template opens in editor."
+    },
+    {
+      "index": 3,
+      "testcase_name": "TB-003 Create HTML healthcare template and open editor",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Created HTML healthcare template opens in editor."
+    },
+    {
+      "index": 4,
+      "testcase_name": "TB-004 Create XLSX sales template and open editor",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Created XLSX sales template opens in editor."
+    },
+    {
+      "index": 5,
+      "testcase_name": "TB-005 Create Markdown legal template and open editor",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Created Markdown legal template opens in editor."
+    },
+    {
+      "index": 6,
+      "testcase_name": "TB-006 Create template and add text block",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Text block workflow reaches editor canvas and preview."
+    },
+    {
+      "index": 7,
+      "testcase_name": "TB-007 Create template and add table block",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Table block workflow reaches editor canvas and preview."
+    },
+    {
+      "index": 8,
+      "testcase_name": "TB-008 Create template and add image block",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Image block workflow reaches editor canvas and preview."
+    },
+    {
+      "index": 9,
+      "testcase_name": "TB-009 Create template and add section block",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Section block workflow reaches editor canvas and preview."
+    },
+    {
+      "index": 10,
+      "testcase_name": "TB-010 Create template and save draft with change summary",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Draft save workflow completes from the editor."
+    },
+    {
+      "index": 11,
+      "testcase_name": "TB-011 Create template and open generate panel",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Generate panel opens for the created template."
+    },
+    {
+      "index": 12,
+      "testcase_name": "TB-012 Create template and publish it",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Publish workflow updates the template status."
+    },
+    {
+      "index": 13,
+      "testcase_name": "TB-013 Create template and switch preview to PDF",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Preview can switch to PDF output."
+    },
+    {
+      "index": 14,
+      "testcase_name": "TB-014 Create template and switch preview to DOCX",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Preview can switch to DOCX output."
+    },
+    {
+      "index": 15,
+      "testcase_name": "TB-015 Create template and switch preview to tablet",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Preview can switch to tablet viewport."
+    },
+    {
+      "index": 16,
+      "testcase_name": "TB-016 Create template and switch preview to mobile",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Preview can switch to mobile viewport."
+    },
+    {
+      "index": 17,
+      "testcase_name": "TB-017 Create template and refresh preview",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Refresh preview remains available after template creation."
+    },
+    {
+      "index": 18,
+      "testcase_name": "TB-018 Create template and return to templates list",
+      "module": "Templates",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "User can return from editor to templates list."
+    },
+    {
+      "index": 19,
+      "testcase_name": "TB-019 Create template then search for it in the list",
+      "module": "Template Search/Filters",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Created template can be searched from the templates list."
+    },
+    {
+      "index": 20,
+      "testcase_name": "TB-020 Create template then filter draft PDF banking",
+      "module": "Template Search/Filters",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Created draft template list remains stable after combined filtering."
+    },
+    {
+      "index": 21,
+      "testcase_name": "TB-021 Import template URL workflow accepts URL",
+      "module": "Template Import",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Import from URL workflow accepts a URL value."
+    },
+    {
+      "index": 22,
+      "testcase_name": "TB-022 Import template modal can cancel back to list",
+      "module": "Template Import",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/README.md",
+        "Template-Builder-ui/template-builder-ui/__mocks__/client.ts",
+        "Template-Builder-ui/template-builder-ui/__mocks__/fileMock.js",
+        "Template-Builder-ui/template-builder-ui/eslint.config.js",
+        "Template-Builder-ui/template-builder-ui/index.html"
+      ],
+      "automation_status": "automated",
+      "expected": "Import modal cancellation returns to Templates list."
+    },
+    {
+      "index": 23,
+      "testcase_name": "TB-023 Create placeholder with SQL metadata",
+      "module": "Placeholder Registry",
+      "route": "/registry/placeholders",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/placeholders.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PlaceholderPalette.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/PlaceholderRegistryPage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/placeholders.ts",
+        "Template-Builder-ui/template-builder-ui/src/components/editor/PlaceholderPalette.tsx"
+      ],
+      "automation_status": "automated",
+      "expected": "Placeholder modal accepts name, SQL and sample values."
+    },
+    {
+      "index": 24,
+      "testcase_name": "TB-024 Placeholder search after entering SQL placeholder data",
+      "module": "Placeholder Registry",
+      "route": "/registry/placeholders",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/placeholders.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/components/editor/PlaceholderPalette.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/PlaceholderRegistryPage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/placeholders.ts",
+        "Template-Builder-ui/template-builder-ui/src/components/editor/PlaceholderPalette.tsx"
+      ],
+      "automation_status": "automated",
+      "expected": "Placeholder registry search accepts created placeholder keyword."
+    },
+    {
+      "index": 25,
+      "testcase_name": "TB-025 Navigate Templates to Documents after creating template",
+      "module": "Documents",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/documents.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/DocumentsPage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/documents.ts",
+        "Template-Builder-ui/template-builder-ui/src/pages/DocumentsPage.tsx",
+        "Template-Builder-ui/template-builder-ui/src/styles/documents-page.css"
+      ],
+      "automation_status": "automated",
+      "expected": "Documents page opens after creating a template."
+    },
+    {
+      "index": 26,
+      "testcase_name": "TB-026 Navigate Templates to Marketplace after creating template",
+      "module": "Marketplace",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/marketplace.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/MarketplacePage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/marketplace.ts",
+        "Template-Builder-ui/template-builder-ui/src/pages/MarketplacePage.tsx",
+        "Template-Builder-ui/template-builder-ui/src/styles/marketplace-page.css"
+      ],
+      "automation_status": "automated",
+      "expected": "Marketplace page opens after creating a template."
+    },
+    {
+      "index": 27,
+      "testcase_name": "TB-027 Navigate Templates to Audit after creating template",
+      "module": "Audit Log",
+      "route": "/templates",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/audit.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/AuditLogPage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/audit.ts",
+        "Template-Builder-ui/template-builder-ui/src/pages/AuditLogPage.tsx",
+        "Template-Builder-ui/template-builder-ui/src/styles/audit-log-page.css"
+      ],
+      "automation_status": "automated",
+      "expected": "Audit Log page opens after creating a template."
+    },
+    {
+      "index": 28,
+      "testcase_name": "TB-028 Documents page direct workflow loads",
+      "module": "Documents",
+      "route": "/documents",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/documents.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/DocumentsPage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/documents.ts",
+        "Template-Builder-ui/template-builder-ui/src/pages/DocumentsPage.tsx",
+        "Template-Builder-ui/template-builder-ui/src/styles/documents-page.css"
+      ],
+      "automation_status": "automated",
+      "expected": "Documents route can navigate back to Templates."
+    },
+    {
+      "index": 29,
+      "testcase_name": "TB-029 Marketplace direct workflow loads",
+      "module": "Marketplace",
+      "route": "/marketplace",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/marketplace.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/MarketplacePage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/marketplace.ts",
+        "Template-Builder-ui/template-builder-ui/src/pages/MarketplacePage.tsx",
+        "Template-Builder-ui/template-builder-ui/src/styles/marketplace-page.css"
+      ],
+      "automation_status": "automated",
+      "expected": "Marketplace route can navigate back to Templates."
+    },
+    {
+      "index": 30,
+      "testcase_name": "TB-030 Audit direct workflow loads",
+      "module": "Audit Log",
+      "route": "/audit",
+      "requirement_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "design_refs": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-04",
+        "OBJ-05",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "source_files": [
+        "Template-Builder-ui/template-builder-ui/src/__tests__/api/audit.test.ts",
+        "Template-Builder-ui/template-builder-ui/src/__tests__/pages/AuditLogPage.test.tsx",
+        "Template-Builder-ui/template-builder-ui/src/api/audit.ts",
+        "Template-Builder-ui/template-builder-ui/src/pages/AuditLogPage.tsx",
+        "Template-Builder-ui/template-builder-ui/src/styles/audit-log-page.css"
+      ],
+      "automation_status": "automated",
+      "expected": "Audit route can navigate back to Templates."
+    }
+  ]
+}

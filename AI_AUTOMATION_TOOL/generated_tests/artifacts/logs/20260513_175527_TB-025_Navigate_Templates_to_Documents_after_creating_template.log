@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-025 Navigate Templates to Documents after creating template
+status=p
+target_url=http://localhost:5173/templates
+notes=Template_Builder Playwright test passed.

@@ -1,0 +1,3 @@
+pid=18328
+stdout=C:\Users\KT-User\Desktop\AI_AUTOMATION_PIPEINE\AI_AUTOMATION_TOOL\reports\template_builder_pipeline_deepseek_20260512_120245.out.log
+stderr=C:\Users\KT-User\Desktop\AI_AUTOMATION_PIPEINE\AI_AUTOMATION_TOOL\reports\template_builder_pipeline_deepseek_20260512_120245.err.log

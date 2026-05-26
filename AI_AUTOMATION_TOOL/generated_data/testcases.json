@@ -1,0 +1,2110 @@
+{
+  "testcases": [
+    {
+      "name": "TB-001 Create PDF banking template and open editor",
+      "summary": "Created PDF banking template opens in editor.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Created PDF banking template opens in editor."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Created PDF banking template opens in editor."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E PDF Banking Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Created PDF banking template opens in editor.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E PDF Banking Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Automation E2E PDF Banking Template"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Draft"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-002 Create DOCX insurance template and open editor",
+      "summary": "Created DOCX insurance template opens in editor.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Created DOCX insurance template opens in editor."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Created DOCX insurance template opens in editor."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E DOCX Insurance Template",
+        "input2": "DOCX",
+        "operator": "template_e2e",
+        "expected": "Created DOCX insurance template opens in editor.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E DOCX Insurance Template"
+          },
+          {
+            "selector": "button:has-text(\"DOCX\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "insurance"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Automation E2E DOCX Insurance Template"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "DOCX"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-003 Create HTML healthcare template and open editor",
+      "summary": "Created HTML healthcare template opens in editor.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Created HTML healthcare template opens in editor."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Created HTML healthcare template opens in editor."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E HTML Healthcare Template",
+        "input2": "HTML",
+        "operator": "template_e2e",
+        "expected": "Created HTML healthcare template opens in editor.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E HTML Healthcare Template"
+          },
+          {
+            "selector": "button:has-text(\"HTML\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "healthcare"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Automation E2E HTML Healthcare Template"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "HTML"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-004 Create XLSX sales template and open editor",
+      "summary": "Created XLSX sales template opens in editor.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Created XLSX sales template opens in editor."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Created XLSX sales template opens in editor."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E XLSX Sales Template",
+        "input2": "XLSX",
+        "operator": "template_e2e",
+        "expected": "Created XLSX sales template opens in editor.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E XLSX Sales Template"
+          },
+          {
+            "selector": "button:has-text(\"XLSX\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "sales"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Automation E2E XLSX Sales Template"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "XLSX"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-005 Create Markdown legal template and open editor",
+      "summary": "Created Markdown legal template opens in editor.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Created Markdown legal template opens in editor."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Created Markdown legal template opens in editor."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E MD Legal Template",
+        "input2": "MD",
+        "operator": "template_e2e",
+        "expected": "Created Markdown legal template opens in editor.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E MD Legal Template"
+          },
+          {
+            "selector": "button:has-text(\"MD\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "legal"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Automation E2E MD Legal Template"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "MD"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-006 Create template and add text block",
+      "summary": "Text block workflow reaches editor canvas and preview.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Text block workflow reaches editor canvas and preview."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Text block workflow reaches editor canvas and preview."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Text Block Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Text block workflow reaches editor canvas and preview.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Text Block Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"+ Text\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Inspector"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-007 Create template and add table block",
+      "summary": "Table block workflow reaches editor canvas and preview.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Table block workflow reaches editor canvas and preview."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Table block workflow reaches editor canvas and preview."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Table Block Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Table block workflow reaches editor canvas and preview.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Table Block Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"+ Table\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Inspector"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-008 Create template and add image block",
+      "summary": "Image block workflow reaches editor canvas and preview.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Image block workflow reaches editor canvas and preview."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Image block workflow reaches editor canvas and preview."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Image Block Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Image block workflow reaches editor canvas and preview.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Image Block Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"+ Image\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Inspector"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-009 Create template and add section block",
+      "summary": "Section block workflow reaches editor canvas and preview.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Section block workflow reaches editor canvas and preview."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Section block workflow reaches editor canvas and preview."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Section Block Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Section block workflow reaches editor canvas and preview.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Section Block Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"+ Section\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Inspector"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-010 Create template and save draft with change summary",
+      "summary": "Draft save workflow completes from the editor.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Draft save workflow completes from the editor."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Draft save workflow completes from the editor."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Save Draft Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Draft save workflow completes from the editor.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Save Draft Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"+ Text\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "button:has-text(\"Save draft\")",
+            "action": "click_accept_dialog",
+            "value": "Automation save draft"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Automation E2E Save Draft Template"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Draft"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-011 Create template and open generate panel",
+      "summary": "Generate panel opens for the created template.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Generate panel opens for the created template."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Generate panel opens for the created template."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Generate Panel Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Generate panel opens for the created template.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Generate Panel Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"Generate\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Generate PDF"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-012 Create template and publish it",
+      "summary": "Publish workflow updates the template status.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Publish workflow updates the template status."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Publish workflow updates the template status."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Publish Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Publish workflow updates the template status.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Publish Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"+ Text\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "button:has-text(\"Publish\")",
+            "action": "click_accept_dialog",
+            "value": "Automation publish"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Published"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-013 Create template and switch preview to PDF",
+      "summary": "Preview can switch to PDF output.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Preview can switch to PDF output."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Preview can switch to PDF output."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Preview PDF Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Preview can switch to PDF output.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Preview PDF Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "PDF"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-014 Create template and switch preview to DOCX",
+      "summary": "Preview can switch to DOCX output.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Preview can switch to DOCX output."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Preview can switch to DOCX output."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Preview DOCX Template",
+        "input2": "DOCX",
+        "operator": "template_e2e",
+        "expected": "Preview can switch to DOCX output.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Preview DOCX Template"
+          },
+          {
+            "selector": "button:has-text(\"DOCX\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "insurance"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"DOCX\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "DOCX"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-015 Create template and switch preview to tablet",
+      "summary": "Preview can switch to tablet viewport.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Preview can switch to tablet viewport."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Preview can switch to tablet viewport."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Tablet Preview Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Preview can switch to tablet viewport.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Tablet Preview Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "healthcare"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"Tablet\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Tablet"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-016 Create template and switch preview to mobile",
+      "summary": "Preview can switch to mobile viewport.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Preview can switch to mobile viewport."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Preview can switch to mobile viewport."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Mobile Preview Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Preview can switch to mobile viewport.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Mobile Preview Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "education"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"Mobile\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          },
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Mobile"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-017 Create template and refresh preview",
+      "summary": "Refresh preview remains available after template creation.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "Refresh preview remains available after template creation."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "Refresh preview remains available after template creation."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Refresh Preview Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "Refresh preview remains available after template creation.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Refresh Preview Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "logistics"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"Refresh Preview\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Preview"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-018 Create template and return to templates list",
+      "summary": "User can return from editor to templates list.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Execute the editor workflow action for this testcase.",
+          "expected_results": "User can return from editor to templates list."
+        },
+        {
+          "actions": "Verify the final editor or list state.",
+          "expected_results": "User can return from editor to templates list."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Back To List Template",
+        "input2": "PDF",
+        "operator": "template_e2e",
+        "expected": "User can return from editor to templates list.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Back To List Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "real_estate"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"Back\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Templates"
+          },
+          {
+            "selector": "input[placeholder*=\"Search templates\"]",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-019 Create template then search for it in the list",
+      "summary": "Create a template, return to the list, and search by its name.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Return to the templates list and search for the created template.",
+          "expected_results": "Search field contains the created template name."
+        },
+        {
+          "actions": "Verify the search value.",
+          "expected_results": "Created template search value is retained."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Searchable",
+        "input2": "",
+        "operator": "create_search",
+        "expected": "Created template can be searched from the templates list.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Searchable Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"Back\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder*=\"Search templates\"]",
+            "action": "fill",
+            "value": "Automation E2E Searchable"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "input[placeholder*=\"Search templates\"]",
+            "assertion_type": "value",
+            "expected": "Automation E2E Searchable"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-020 Create template then filter draft PDF banking",
+      "summary": "Create a draft template and apply status, format and industry filters.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Return to the templates list and apply Draft/PDF/Banking filters.",
+          "expected_results": "The filtered templates list remains visible."
+        },
+        {
+          "actions": "Verify templates list state.",
+          "expected_results": "Templates list is available after filtering."
+        }
+      ],
+      "testdata": {
+        "input1": "Automation E2E Filter Template",
+        "input2": "",
+        "operator": "create_filter",
+        "expected": "Created draft template list remains stable after combined filtering.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Filter Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "button:has-text(\"Back\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=0",
+            "action": "select",
+            "value": "draft"
+          },
+          {
+            "selector": "main select >> nth=1",
+            "action": "select",
+            "value": "pdf"
+          },
+          {
+            "selector": "main select >> nth=2",
+            "action": "select",
+            "value": "banking"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Templates"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-021 Import template URL workflow accepts URL",
+      "summary": "Open import URL workflow and enter a public template URL.",
+      "steps": [
+        {
+          "actions": "Open the Import Template workflow.",
+          "expected_results": "Import modal opens."
+        },
+        {
+          "actions": "Switch to Import from URL and enter a URL.",
+          "expected_results": "Public URL input accepts the value."
+        },
+        {
+          "actions": "Verify URL import state.",
+          "expected_results": "Public URL workflow remains visible."
+        }
+      ],
+      "testdata": {
+        "input1": "https://example.com/template.docx",
+        "input2": "",
+        "operator": "import_url_e2e",
+        "expected": "Import from URL workflow accepts a URL value.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"Import\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "button:has-text(\"Import from URL\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder*=\"https://\"]",
+            "action": "fill",
+            "value": "https://example.com/template.docx"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Public URL"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-022 Import template modal can cancel back to list",
+      "summary": "Open import workflow and cancel it back to Templates.",
+      "steps": [
+        {
+          "actions": "Open the Import Template workflow.",
+          "expected_results": "Import modal opens."
+        },
+        {
+          "actions": "Cancel the workflow.",
+          "expected_results": "Templates list is visible again."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "import_cancel_e2e",
+        "expected": "Import modal cancellation returns to Templates list.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"Import\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "button:has-text(\"Cancel\")",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Templates"
+          },
+          {
+            "selector": "input[placeholder*=\"Search templates\"]",
+            "assertion_type": "visible",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-023 Create placeholder with SQL metadata",
+      "summary": "Open Placeholder Registry and create SQL placeholder data.",
+      "steps": [
+        {
+          "actions": "Open Placeholder Registry and click New Placeholder.",
+          "expected_results": "New Placeholder modal opens."
+        },
+        {
+          "actions": "Enter placeholder name, SQL query and sample value.",
+          "expected_results": "Fields retain entered placeholder data."
+        }
+      ],
+      "testdata": {
+        "input1": "automation_customer_name",
+        "input2": "SELECT full_name FROM crm.customers",
+        "operator": "placeholder_sql_e2e",
+        "expected": "Placeholder modal accepts name, SQL and sample values.",
+        "target_url": "http://localhost:5173/registry/placeholders",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Placeholder\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. customer_name\"]",
+            "action": "fill",
+            "value": "automation_customer_name"
+          },
+          {
+            "selector": "textarea[placeholder*=\"SELECT full_name\"]",
+            "action": "fill",
+            "value": "SELECT full_name FROM crm.customers"
+          },
+          {
+            "selector": "input[placeholder*=\"Run SQL\"]",
+            "action": "fill",
+            "value": "Sample Customer"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "input[placeholder=\"e.g. customer_name\"]",
+            "assertion_type": "value",
+            "expected": "automation_customer_name"
+          },
+          {
+            "selector": "textarea[placeholder*=\"SELECT full_name\"]",
+            "assertion_type": "value",
+            "expected": "SELECT full_name FROM crm.customers"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-024 Placeholder search after entering SQL placeholder data",
+      "summary": "Create placeholder data and use registry search.",
+      "steps": [
+        {
+          "actions": "Enter placeholder metadata in the modal.",
+          "expected_results": "Placeholder fields accept metadata."
+        },
+        {
+          "actions": "Cancel back to registry and search for policy.",
+          "expected_results": "Registry search field contains policy."
+        }
+      ],
+      "testdata": {
+        "input1": "policy",
+        "input2": "",
+        "operator": "placeholder_search_e2e",
+        "expected": "Placeholder registry search accepts created placeholder keyword.",
+        "target_url": "http://localhost:5173/registry/placeholders",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Placeholder\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. customer_name\"]",
+            "action": "fill",
+            "value": "automation_policy_number"
+          },
+          {
+            "selector": "textarea[placeholder*=\"SELECT full_name\"]",
+            "action": "fill",
+            "value": "SELECT policy_number FROM insurance.policies"
+          },
+          {
+            "selector": "input[placeholder*=\"Run SQL\"]",
+            "action": "fill",
+            "value": "POL-1001"
+          },
+          {
+            "selector": "button:has-text(\"Cancel\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"Search placeholders...\"]",
+            "action": "fill",
+            "value": "policy"
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "input[placeholder=\"Search placeholders...\"]",
+            "assertion_type": "value",
+            "expected": "policy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-025 Navigate Templates to Documents after creating template",
+      "summary": "Create a template and navigate to Documents from the shell.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Navigate to Documents.",
+          "expected_results": "Documents page is visible."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "create_navigate_documents",
+        "expected": "Documents page opens after creating a template.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Documents Navigation Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "a[href=\"/documents\"]",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Documents"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-026 Navigate Templates to Marketplace after creating template",
+      "summary": "Create a template and navigate to Marketplace from the shell.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Navigate to Marketplace.",
+          "expected_results": "Marketplace page is visible."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "create_navigate_marketplace",
+        "expected": "Marketplace page opens after creating a template.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Marketplace Navigation Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "a[href=\"/marketplace\"]",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Marketplace"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-027 Navigate Templates to Audit after creating template",
+      "summary": "Create a template and navigate to Audit Log from the shell.",
+      "steps": [
+        {
+          "actions": "Open Templates and click New Template.",
+          "expected_results": "New Template modal opens."
+        },
+        {
+          "actions": "Enter template details, choose output format and industry, then create it.",
+          "expected_results": "Template editor opens for the created template."
+        },
+        {
+          "actions": "Navigate to Audit Log.",
+          "expected_results": "Audit Log page is visible."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "create_navigate_audit",
+        "expected": "Audit Log page opens after creating a template.",
+        "target_url": "http://localhost:5173/templates",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "button:has-text(\"+ New Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "input[placeholder=\"e.g. Loan Closure Letter\"]",
+            "action": "fill",
+            "value": "Automation E2E Audit Navigation Template"
+          },
+          {
+            "selector": "button:has-text(\"PDF\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "main select >> nth=3",
+            "action": "select",
+            "value": "banking"
+          },
+          {
+            "selector": "button:has-text(\"+ Create Template\")",
+            "action": "click",
+            "value": ""
+          },
+          {
+            "selector": "body",
+            "action": "assert_url",
+            "value": "/templates/"
+          },
+          {
+            "selector": "a[href=\"/audit\"]",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-028 Documents page direct workflow loads",
+      "summary": "Open Documents directly and verify the documents workspace.",
+      "steps": [
+        {
+          "actions": "Open Documents directly.",
+          "expected_results": "Documents workspace loads."
+        },
+        {
+          "actions": "Navigate back to Templates.",
+          "expected_results": "Templates workspace is visible."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "documents_to_templates",
+        "expected": "Documents route can navigate back to Templates.",
+        "target_url": "http://localhost:5173/documents",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "body",
+            "action": "assert_visible",
+            "value": "true"
+          },
+          {
+            "selector": "a[href=\"/templates\"]",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Templates"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-029 Marketplace direct workflow loads",
+      "summary": "Open Marketplace directly and verify navigation back to Templates.",
+      "steps": [
+        {
+          "actions": "Open Marketplace directly.",
+          "expected_results": "Marketplace workspace loads."
+        },
+        {
+          "actions": "Navigate back to Templates.",
+          "expected_results": "Templates workspace is visible."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "marketplace_to_templates",
+        "expected": "Marketplace route can navigate back to Templates.",
+        "target_url": "http://localhost:5173/marketplace",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "body",
+            "action": "assert_visible",
+            "value": "true"
+          },
+          {
+            "selector": "a[href=\"/templates\"]",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Templates"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TB-030 Audit direct workflow loads",
+      "summary": "Open Audit Log directly and verify navigation back to Templates.",
+      "steps": [
+        {
+          "actions": "Open Audit Log directly.",
+          "expected_results": "Audit workspace loads."
+        },
+        {
+          "actions": "Navigate back to Templates.",
+          "expected_results": "Templates workspace is visible."
+        }
+      ],
+      "testdata": {
+        "input1": "",
+        "input2": "",
+        "operator": "audit_to_templates",
+        "expected": "Audit route can navigate back to Templates.",
+        "target_url": "http://localhost:5173/audit",
+        "selectors": {},
+        "actions": [
+          {
+            "selector": "body",
+            "action": "assert_visible",
+            "value": "true"
+          },
+          {
+            "selector": "a[href=\"/templates\"]",
+            "action": "click",
+            "value": ""
+          }
+        ],
+        "assertions": [
+          {
+            "selector": "body",
+            "assertion_type": "text",
+            "expected": "Templates"
+          }
+        ]
+      }
+    }
+  ]
+}

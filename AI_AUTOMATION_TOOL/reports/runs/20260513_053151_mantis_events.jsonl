@@ -1,0 +1,10 @@
+{"action":"created","testcase_name":"Create and Verify New Draft Template","issue_id":"30","created_at_utc":"2026-05-13T05:33:39.801684+00:00"}
+{"action":"created","testcase_name":"Verify Templates Page Loads and New Template Creation Can Be Initiated","issue_id":"31","created_at_utc":"2026-05-13T05:34:02.215341+00:00"}
+{"action":"created","testcase_name":"Verify creation of a manual SQL placeholder","issue_id":"32","created_at_utc":"2026-05-13T05:34:26.247362+00:00"}
+{"action":"created","testcase_name":"Verify document generation and download with runtime parameters","issue_id":"33","created_at_utc":"2026-05-13T05:34:49.757706+00:00"}
+{"action":"created","testcase_name":"Placeholder Manager can create a new manual SQL placeholder","issue_id":"34","created_at_utc":"2026-05-13T05:35:13.972053+00:00"}
+{"action":"created","testcase_name":"Verify Templates Page Loads and Displays Elements","issue_id":"35","created_at_utc":"2026-05-13T05:35:36.845880+00:00"}
+{"action":"created","testcase_name":"Publish a draft template","issue_id":"36","created_at_utc":"2026-05-13T05:35:58.546632+00:00"}
+{"action":"created","testcase_name":"UI Document Generation Triggers Backend Render Job and Updates Status","issue_id":"37","created_at_utc":"2026-05-13T05:36:22.725033+00:00"}
+{"action":"created","testcase_name":"Verify Output Target Filter Does Not Filter Templates","issue_id":"38","created_at_utc":"2026-05-13T05:36:44.972750+00:00"}
+{"action":"created","testcase_name":"Create a Draft Template via UI","issue_id":"39","created_at_utc":"2026-05-13T05:37:07.294320+00:00"}

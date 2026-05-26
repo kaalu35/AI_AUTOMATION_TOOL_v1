@@ -1,0 +1,60 @@
+[INFO] Starting AI automation pipeline.
+[SUCCESS] All Python dependencies are already installed.
+[INFO] Ensuring Playwright browsers are installed.
+[SUCCESS] Playwright browsers are ready.
+[INFO] Fetching requirement.txt and design.txt from GitHub.
+[SUCCESS] Fetched requirement.txt from GitHub.
+[SUCCESS] Fetched design.txt from GitHub.
+[INFO] Requirement/design change detected. Starting selective regeneration workflow.
+[INFO] Analyzing requirement/design impact before regenerating testcases.
+[ERROR] Requirement impact analysis failed. Falling back to full regeneration: No testcases found in TestLink suite id 2.
+[INFO] Merging requirement and design, then generating strict JSON testcases.
+[INFO] Generating testcases using local rule-based generator.
+[SUCCESS] Validated testcases saved to generated_data\testcases.json.
+[INFO] Loading validated testcase JSON.
+[SUCCESS] Loaded 5 generated testcase(s).
+[INFO] Reviewing generated testcases before TestLink upload.
+[SUCCESS] Generated testcase review passed. See generated_data\review_summary.txt.
+[INFO] Uploading testcases into TestLink.
+[INFO] Ensuring TestLink automation test data custom field exists and is assigned.
+[SUCCESS] TestLink custom field ready: automation_testdata_json (id 1).
+[SUCCESS] Created new TestLink testcase: Application home page loads
+[SUCCESS] Assigned testcase to Test Plan 105: Application home page loads
+[SUCCESS] Verified testcase version in Test Plan 105: Application home page loads
+[SUCCESS] Uploaded custom test data to TestLink: Application home page loads
+[SUCCESS] Created new TestLink testcase: Main content is visible
+[SUCCESS] Assigned testcase to Test Plan 105: Main content is visible
+[SUCCESS] Verified testcase version in Test Plan 105: Main content is visible
+[SUCCESS] Uploaded custom test data to TestLink: Main content is visible
+[SUCCESS] Created new TestLink testcase: Public user entry point is available
+[SUCCESS] Assigned testcase to Test Plan 105: Public user entry point is available
+[SUCCESS] Verified testcase version in Test Plan 105: Public user entry point is available
+[SUCCESS] Uploaded custom test data to TestLink: Public user entry point is available
+[SUCCESS] Created new TestLink testcase: Application responds over configured URL
+[SUCCESS] Assigned testcase to Test Plan 105: Application responds over configured URL
+[SUCCESS] Verified testcase version in Test Plan 105: Application responds over configured URL
+[SUCCESS] Uploaded custom test data to TestLink: Application responds over configured URL
+[SUCCESS] Created new TestLink testcase: Core UI shell renders
+[SUCCESS] Assigned testcase to Test Plan 105: Core UI shell renders
+[SUCCESS] Verified testcase version in Test Plan 105: Core UI shell renders
+[SUCCESS] Uploaded custom test data to TestLink: Core UI shell renders
+[INFO] TestLink upload completed. Upserted 5/5 without creating duplicates.
+[INFO] Generating Playwright pytest scripts.
+[SUCCESS] Selector validation passed. See generated_data\selector_validation_report.txt.
+[SUCCESS] Generated Playwright pytest script at generated_tests\test_calculator_generated.py.
+[INFO] Saved run metadata to generated_data\run_metadata.json.
+[INFO] Saved source snapshot to generated_data\source_snapshot.json.
+[INFO] Executing generated Playwright pytest tests.
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.2, pluggy-1.6.0
+rootdir: C:\Users\KT-User\Desktop\AI_AUTOMATION_PIPEINE\AI_AUTOMATION_TOOL
+plugins: anyio-4.13.0, base-url-2.1.0, html-4.2.0, json-report-1.5.0, metadata-3.1.1, playwright-0.7.2
+collected 5 items
+
+generated_tests\test_calculator_generated.py .....                       [100%]
+
+- Generated html report: file:///C:/Users/KT-User/Desktop/AI_AUTOMATION_PIPEINE/AI_AUTOMATION_TOOL/reports/report.html -
+============================= 5 passed in 31.86s ==============================
+[SUCCESS] Pipeline completed successfully.
+[SUCCESS] Run dashboard saved: reports\runs\20260512_081910.html
+[INFO] Run dashboard JSON saved: reports\runs\20260512_081910.json

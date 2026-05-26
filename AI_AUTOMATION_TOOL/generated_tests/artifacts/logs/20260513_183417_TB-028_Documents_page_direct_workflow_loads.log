@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-028 Documents page direct workflow loads
+status=p
+target_url=http://localhost:5173/documents
+notes=Template_Builder Playwright test passed.

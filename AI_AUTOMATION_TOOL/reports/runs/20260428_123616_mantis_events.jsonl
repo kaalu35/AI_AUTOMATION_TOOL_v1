@@ -1,0 +1,6 @@
+{"action":"created","testcase_name":"Test Product Search","issue_id":"6","created_at_utc":"2026-04-28T12:45:16.962067+00:00"}
+{"action":"created","testcase_name":"Test Cart Functionality - Add Product","issue_id":"7","created_at_utc":"2026-04-28T12:46:04.339216+00:00"}
+{"action":"created","testcase_name":"Test Cart Functionality - Remove Product","issue_id":"8","created_at_utc":"2026-04-28T12:46:48.909630+00:00"}
+{"action":"created","testcase_name":"Test Order History - View Details","issue_id":"9","created_at_utc":"2026-04-28T12:47:39.904405+00:00"}
+{"action":"created","testcase_name":"Test Invalid Login Credentials - Error Handling","issue_id":"10","created_at_utc":"2026-04-28T12:48:20.751266+00:00"}
+{"action":"created","testcase_name":"Test Invalid Quantity - Error Handling","issue_id":"11","created_at_utc":"2026-04-28T12:49:00.440387+00:00"}

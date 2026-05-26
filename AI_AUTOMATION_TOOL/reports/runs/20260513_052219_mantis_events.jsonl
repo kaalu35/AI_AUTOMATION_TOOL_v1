@@ -1,0 +1,4 @@
+{"action":"created","testcase_name":"Verify creation of a manual SQL placeholder","issue_id":"26","created_at_utc":"2026-05-13T05:28:50.047040+00:00"}
+{"action":"created","testcase_name":"UI Document Generation Triggers Backend Render Job and Updates Status","issue_id":"27","created_at_utc":"2026-05-13T05:28:55.649957+00:00"}
+{"action":"created","testcase_name":"Verify Output Target Filter Does Not Filter Templates","issue_id":"28","created_at_utc":"2026-05-13T05:29:00.149022+00:00"}
+{"action":"created","testcase_name":"Create a Draft Template via UI","issue_id":"29","created_at_utc":"2026-05-13T05:29:05.196427+00:00"}

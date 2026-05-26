@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-029 Marketplace direct workflow loads
+status=p
+target_url=http://localhost:5173/marketplace
+notes=Template_Builder Playwright test passed.

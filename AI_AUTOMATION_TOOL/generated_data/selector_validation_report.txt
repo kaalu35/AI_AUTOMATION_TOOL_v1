@@ -1,0 +1,125 @@
+{
+  "total_testcases": 30,
+  "testcases": [
+    {
+      "name": "TB-001 Create PDF banking template and open editor",
+      "warnings": []
+    },
+    {
+      "name": "TB-002 Create DOCX insurance template and open editor",
+      "warnings": []
+    },
+    {
+      "name": "TB-003 Create HTML healthcare template and open editor",
+      "warnings": []
+    },
+    {
+      "name": "TB-004 Create XLSX sales template and open editor",
+      "warnings": []
+    },
+    {
+      "name": "TB-005 Create Markdown legal template and open editor",
+      "warnings": []
+    },
+    {
+      "name": "TB-006 Create template and add text block",
+      "warnings": []
+    },
+    {
+      "name": "TB-007 Create template and add table block",
+      "warnings": []
+    },
+    {
+      "name": "TB-008 Create template and add image block",
+      "warnings": []
+    },
+    {
+      "name": "TB-009 Create template and add section block",
+      "warnings": []
+    },
+    {
+      "name": "TB-010 Create template and save draft with change summary",
+      "warnings": []
+    },
+    {
+      "name": "TB-011 Create template and open generate panel",
+      "warnings": []
+    },
+    {
+      "name": "TB-012 Create template and publish it",
+      "warnings": []
+    },
+    {
+      "name": "TB-013 Create template and switch preview to PDF",
+      "warnings": []
+    },
+    {
+      "name": "TB-014 Create template and switch preview to DOCX",
+      "warnings": []
+    },
+    {
+      "name": "TB-015 Create template and switch preview to tablet",
+      "warnings": []
+    },
+    {
+      "name": "TB-016 Create template and switch preview to mobile",
+      "warnings": []
+    },
+    {
+      "name": "TB-017 Create template and refresh preview",
+      "warnings": []
+    },
+    {
+      "name": "TB-018 Create template and return to templates list",
+      "warnings": []
+    },
+    {
+      "name": "TB-019 Create template then search for it in the list",
+      "warnings": []
+    },
+    {
+      "name": "TB-020 Create template then filter draft PDF banking",
+      "warnings": []
+    },
+    {
+      "name": "TB-021 Import template URL workflow accepts URL",
+      "warnings": []
+    },
+    {
+      "name": "TB-022 Import template modal can cancel back to list",
+      "warnings": []
+    },
+    {
+      "name": "TB-023 Create placeholder with SQL metadata",
+      "warnings": []
+    },
+    {
+      "name": "TB-024 Placeholder search after entering SQL placeholder data",
+      "warnings": []
+    },
+    {
+      "name": "TB-025 Navigate Templates to Documents after creating template",
+      "warnings": []
+    },
+    {
+      "name": "TB-026 Navigate Templates to Marketplace after creating template",
+      "warnings": []
+    },
+    {
+      "name": "TB-027 Navigate Templates to Audit after creating template",
+      "warnings": []
+    },
+    {
+      "name": "TB-028 Documents page direct workflow loads",
+      "warnings": []
+    },
+    {
+      "name": "TB-029 Marketplace direct workflow loads",
+      "warnings": []
+    },
+    {
+      "name": "TB-030 Audit direct workflow loads",
+      "warnings": []
+    }
+  ]
+}

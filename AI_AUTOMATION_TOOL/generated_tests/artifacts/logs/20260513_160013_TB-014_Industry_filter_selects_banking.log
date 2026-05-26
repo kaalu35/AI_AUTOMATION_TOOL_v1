@@ -1,0 +1,5 @@
+project=Template_Builder
+testcase=TB-014 Industry filter selects banking
+status=p
+target_url=http://localhost:5173/templates
+notes=Template_Builder Playwright test passed.
