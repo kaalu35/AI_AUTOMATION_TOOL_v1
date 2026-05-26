@@ -1,0 +1,469 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: TB
+      - generic [ref=e7]:
+        - generic [ref=e8]: Document Studio
+        - generic [ref=e9]: TemplateBuilder
+      - button "Close navigation" [ref=e10] [cursor=pointer]:
+        - img [ref=e11]
+    - navigation [ref=e13]:
+      - link "Templates" [ref=e14] [cursor=pointer]:
+        - /url: /templates
+        - img [ref=e16]
+        - generic [ref=e18]: Templates
+      - link "Placeholder Registry" [ref=e19] [cursor=pointer]:
+        - /url: /registry/placeholders
+        - img [ref=e21]
+        - generic [ref=e23]: Placeholder Registry
+      - link "Documents" [ref=e24] [cursor=pointer]:
+        - /url: /documents
+        - img [ref=e26]
+        - generic [ref=e29]: Documents
+      - link "Marketplace" [ref=e30] [cursor=pointer]:
+        - /url: /marketplace
+        - img [ref=e32]
+        - generic [ref=e34]: Marketplace
+      - link "Audit Log" [ref=e35] [cursor=pointer]:
+        - /url: /audit
+        - img [ref=e37]
+        - generic [ref=e39]: Audit Log
+    - generic [ref=e41]:
+      - generic [ref=e42]: DU
+      - generic [ref=e43]:
+        - generic [ref=e44]: dev_user
+        - generic [ref=e45]: Local workspace
+      - generic "Online" [ref=e46]
+  - generic [ref=e47]:
+    - banner [ref=e48]:
+      - generic [ref=e49]:
+        - button "Open navigation" [ref=e50] [cursor=pointer]
+        - generic [ref=e54]:
+          - generic [ref=e55]: Document Studio
+          - generic [ref=e56]: TemplateBuilder
+      - generic [ref=e58]:
+        - img [ref=e59]
+        - text: Production Workspace
+    - main [ref=e61]:
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - generic [ref=e65]: 📄
+            - generic [ref=e66]:
+              - heading "Templates" [level=1] [ref=e67]
+              - paragraph [ref=e68]: Build, manage and publish document templates
+          - generic [ref=e69]:
+            - button "↑ Import" [ref=e70] [cursor=pointer]
+            - button "+ New Template" [ref=e71] [cursor=pointer]
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - generic [ref=e74]:
+              - generic [ref=e75]: "24"
+              - generic [ref=e76]: 📄
+            - generic [ref=e77]: Total
+          - generic [ref=e78]:
+            - generic [ref=e79]:
+              - generic [ref=e80]: "23"
+              - generic [ref=e81]: ✏️
+            - generic [ref=e82]: Drafts
+          - generic [ref=e83]:
+            - generic [ref=e84]:
+              - generic [ref=e85]: "1"
+              - generic [ref=e86]: ✅
+            - generic [ref=e87]: Published
+        - generic [ref=e88]:
+          - textbox "🔍 Search templates..." [ref=e89]:
+            - /placeholder: 🔍  Search templates...
+          - combobox [ref=e90] [cursor=pointer]:
+            - option "All statuses" [selected]
+            - option "Draft"
+            - option "Published"
+            - option "Archived"
+          - combobox [ref=e91] [cursor=pointer]:
+            - option "All formats" [selected]
+            - option "PDF"
+            - option "DOCX"
+            - option "XLSX"
+            - option "HTML"
+            - option "Markdown"
+          - combobox [ref=e92] [cursor=pointer]:
+            - option "All industries" [selected]
+            - option "🏦 Banking"
+            - option "🛡 Insurance"
+            - option "🏥 Healthcare"
+            - option "💼 Sales"
+            - option "⚖ Legal"
+            - option "🎓 Education"
+            - option "🚚 Logistics"
+            - option "🏠 Real Estate"
+          - generic [ref=e93]: 24 templates
+        - table [ref=e95]:
+          - rowgroup [ref=e96]:
+            - row "Name Status Format Industry Created" [ref=e97]:
+              - columnheader "Name" [ref=e98]
+              - columnheader "Status" [ref=e99]
+              - columnheader "Format" [ref=e100]
+              - columnheader "Industry" [ref=e101]
+              - columnheader "Created" [ref=e102]
+              - columnheader [ref=e103]
+          - rowgroup [ref=e104]:
+            - row "📄 Automation E2E Audit Navigation Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e105] [cursor=pointer]:
+              - cell "📄 Automation E2E Audit Navigation Template" [ref=e106]:
+                - generic [ref=e107]:
+                  - generic [ref=e108]: 📄
+                  - generic [ref=e110]: Automation E2E Audit Navigation Template
+              - cell "draft" [ref=e111]:
+                - generic [ref=e112]: draft
+              - cell "📄 PDF" [ref=e113]:
+                - generic [ref=e114]: 📄 PDF
+              - cell "Banking" [ref=e115]
+              - cell "13 May 2026" [ref=e116]
+              - cell "Open → Delete" [ref=e117]:
+                - generic [ref=e118]:
+                  - button "Open →" [ref=e119]
+                  - button "Delete" [ref=e120]
+            - row "📄 Automation E2E Marketplace Navigation Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e121] [cursor=pointer]:
+              - cell "📄 Automation E2E Marketplace Navigation Template" [ref=e122]:
+                - generic [ref=e123]:
+                  - generic [ref=e124]: 📄
+                  - generic [ref=e126]: Automation E2E Marketplace Navigation Template
+              - cell "draft" [ref=e127]:
+                - generic [ref=e128]: draft
+              - cell "📄 PDF" [ref=e129]:
+                - generic [ref=e130]: 📄 PDF
+              - cell "Banking" [ref=e131]
+              - cell "13 May 2026" [ref=e132]
+              - cell "Open → Delete" [ref=e133]:
+                - generic [ref=e134]:
+                  - button "Open →" [ref=e135]
+                  - button "Delete" [ref=e136]
+            - row "📄 Automation E2E Documents Navigation Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e137] [cursor=pointer]:
+              - cell "📄 Automation E2E Documents Navigation Template" [ref=e138]:
+                - generic [ref=e139]:
+                  - generic [ref=e140]: 📄
+                  - generic [ref=e142]: Automation E2E Documents Navigation Template
+              - cell "draft" [ref=e143]:
+                - generic [ref=e144]: draft
+              - cell "📄 PDF" [ref=e145]:
+                - generic [ref=e146]: 📄 PDF
+              - cell "Banking" [ref=e147]
+              - cell "13 May 2026" [ref=e148]
+              - cell "Open → Delete" [ref=e149]:
+                - generic [ref=e150]:
+                  - button "Open →" [ref=e151]
+                  - button "Delete" [ref=e152]
+            - row "📄 Automation E2E Filter Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e153] [cursor=pointer]:
+              - cell "📄 Automation E2E Filter Template" [ref=e154]:
+                - generic [ref=e155]:
+                  - generic [ref=e156]: 📄
+                  - generic [ref=e158]: Automation E2E Filter Template
+              - cell "draft" [ref=e159]:
+                - generic [ref=e160]: draft
+              - cell "📄 PDF" [ref=e161]:
+                - generic [ref=e162]: 📄 PDF
+              - cell "Banking" [ref=e163]
+              - cell "13 May 2026" [ref=e164]
+              - cell "Open → Delete" [ref=e165]:
+                - generic [ref=e166]:
+                  - button "Open →" [ref=e167]
+                  - button "Delete" [ref=e168]
+            - row "📄 Automation E2E Searchable Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e169] [cursor=pointer]:
+              - cell "📄 Automation E2E Searchable Template" [ref=e170]:
+                - generic [ref=e171]:
+                  - generic [ref=e172]: 📄
+                  - generic [ref=e174]: Automation E2E Searchable Template
+              - cell "draft" [ref=e175]:
+                - generic [ref=e176]: draft
+              - cell "📄 PDF" [ref=e177]:
+                - generic [ref=e178]: 📄 PDF
+              - cell "Banking" [ref=e179]
+              - cell "13 May 2026" [ref=e180]
+              - cell "Open → Delete" [ref=e181]:
+                - generic [ref=e182]:
+                  - button "Open →" [ref=e183]
+                  - button "Delete" [ref=e184]
+            - row "📄 Automation E2E Back To List Template draft 📄 PDF Real Estate 13 May 2026 Open → Delete" [ref=e185] [cursor=pointer]:
+              - cell "📄 Automation E2E Back To List Template" [ref=e186]:
+                - generic [ref=e187]:
+                  - generic [ref=e188]: 📄
+                  - generic [ref=e190]: Automation E2E Back To List Template
+              - cell "draft" [ref=e191]:
+                - generic [ref=e192]: draft
+              - cell "📄 PDF" [ref=e193]:
+                - generic [ref=e194]: 📄 PDF
+              - cell "Real Estate" [ref=e195]
+              - cell "13 May 2026" [ref=e196]
+              - cell "Open → Delete" [ref=e197]:
+                - generic [ref=e198]:
+                  - button "Open →" [ref=e199]
+                  - button "Delete" [ref=e200]
+            - row "📄 Automation E2E Refresh Preview Template draft 📄 PDF Logistics 13 May 2026 Open → Delete" [ref=e201] [cursor=pointer]:
+              - cell "📄 Automation E2E Refresh Preview Template" [ref=e202]:
+                - generic [ref=e203]:
+                  - generic [ref=e204]: 📄
+                  - generic [ref=e206]: Automation E2E Refresh Preview Template
+              - cell "draft" [ref=e207]:
+                - generic [ref=e208]: draft
+              - cell "📄 PDF" [ref=e209]:
+                - generic [ref=e210]: 📄 PDF
+              - cell "Logistics" [ref=e211]
+              - cell "13 May 2026" [ref=e212]
+              - cell "Open → Delete" [ref=e213]:
+                - generic [ref=e214]:
+                  - button "Open →" [ref=e215]
+                  - button "Delete" [ref=e216]
+            - row "📄 Automation E2E Mobile Preview Template draft 📄 PDF Education 13 May 2026 Open → Delete" [ref=e217] [cursor=pointer]:
+              - cell "📄 Automation E2E Mobile Preview Template" [ref=e218]:
+                - generic [ref=e219]:
+                  - generic [ref=e220]: 📄
+                  - generic [ref=e222]: Automation E2E Mobile Preview Template
+              - cell "draft" [ref=e223]:
+                - generic [ref=e224]: draft
+              - cell "📄 PDF" [ref=e225]:
+                - generic [ref=e226]: 📄 PDF
+              - cell "Education" [ref=e227]
+              - cell "13 May 2026" [ref=e228]
+              - cell "Open → Delete" [ref=e229]:
+                - generic [ref=e230]:
+                  - button "Open →" [ref=e231]
+                  - button "Delete" [ref=e232]
+            - row "📄 Automation E2E Tablet Preview Template draft 📄 PDF Healthcare 13 May 2026 Open → Delete" [ref=e233] [cursor=pointer]:
+              - cell "📄 Automation E2E Tablet Preview Template" [ref=e234]:
+                - generic [ref=e235]:
+                  - generic [ref=e236]: 📄
+                  - generic [ref=e238]: Automation E2E Tablet Preview Template
+              - cell "draft" [ref=e239]:
+                - generic [ref=e240]: draft
+              - cell "📄 PDF" [ref=e241]:
+                - generic [ref=e242]: 📄 PDF
+              - cell "Healthcare" [ref=e243]
+              - cell "13 May 2026" [ref=e244]
+              - cell "Open → Delete" [ref=e245]:
+                - generic [ref=e246]:
+                  - button "Open →" [ref=e247]
+                  - button "Delete" [ref=e248]
+            - row "📝 Automation E2E Preview DOCX Template draft 📝 DOCX Insurance 13 May 2026 Open → Delete" [ref=e249] [cursor=pointer]:
+              - cell "📝 Automation E2E Preview DOCX Template" [ref=e250]:
+                - generic [ref=e251]:
+                  - generic [ref=e252]: 📝
+                  - generic [ref=e254]: Automation E2E Preview DOCX Template
+              - cell "draft" [ref=e255]:
+                - generic [ref=e256]: draft
+              - cell "📝 DOCX" [ref=e257]:
+                - generic [ref=e258]: 📝 DOCX
+              - cell "Insurance" [ref=e259]
+              - cell "13 May 2026" [ref=e260]
+              - cell "Open → Delete" [ref=e261]:
+                - generic [ref=e262]:
+                  - button "Open →" [ref=e263]
+                  - button "Delete" [ref=e264]
+            - row "📄 Automation E2E Preview PDF Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e265] [cursor=pointer]:
+              - cell "📄 Automation E2E Preview PDF Template" [ref=e266]:
+                - generic [ref=e267]:
+                  - generic [ref=e268]: 📄
+                  - generic [ref=e270]: Automation E2E Preview PDF Template
+              - cell "draft" [ref=e271]:
+                - generic [ref=e272]: draft
+              - cell "📄 PDF" [ref=e273]:
+                - generic [ref=e274]: 📄 PDF
+              - cell "Banking" [ref=e275]
+              - cell "13 May 2026" [ref=e276]
+              - cell "Open → Delete" [ref=e277]:
+                - generic [ref=e278]:
+                  - button "Open →" [ref=e279]
+                  - button "Delete" [ref=e280]
+            - row "📄 Automation E2E Publish Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e281] [cursor=pointer]:
+              - cell "📄 Automation E2E Publish Template" [ref=e282]:
+                - generic [ref=e283]:
+                  - generic [ref=e284]: 📄
+                  - generic [ref=e286]: Automation E2E Publish Template
+              - cell "draft" [ref=e287]:
+                - generic [ref=e288]: draft
+              - cell "📄 PDF" [ref=e289]:
+                - generic [ref=e290]: 📄 PDF
+              - cell "Banking" [ref=e291]
+              - cell "13 May 2026" [ref=e292]
+              - cell "Open → Delete" [ref=e293]:
+                - generic [ref=e294]:
+                  - button "Open →" [ref=e295]
+                  - button "Delete" [ref=e296]
+            - row "📄 Automation E2E Generate Panel Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e297] [cursor=pointer]:
+              - cell "📄 Automation E2E Generate Panel Template" [ref=e298]:
+                - generic [ref=e299]:
+                  - generic [ref=e300]: 📄
+                  - generic [ref=e302]: Automation E2E Generate Panel Template
+              - cell "draft" [ref=e303]:
+                - generic [ref=e304]: draft
+              - cell "📄 PDF" [ref=e305]:
+                - generic [ref=e306]: 📄 PDF
+              - cell "Banking" [ref=e307]
+              - cell "13 May 2026" [ref=e308]
+              - cell "Open → Delete" [ref=e309]:
+                - generic [ref=e310]:
+                  - button "Open →" [ref=e311]
+                  - button "Delete" [ref=e312]
+            - row "📄 Automation E2E Save Draft Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e313] [cursor=pointer]:
+              - cell "📄 Automation E2E Save Draft Template" [ref=e314]:
+                - generic [ref=e315]:
+                  - generic [ref=e316]: 📄
+                  - generic [ref=e318]: Automation E2E Save Draft Template
+              - cell "draft" [ref=e319]:
+                - generic [ref=e320]: draft
+              - cell "📄 PDF" [ref=e321]:
+                - generic [ref=e322]: 📄 PDF
+              - cell "Banking" [ref=e323]
+              - cell "13 May 2026" [ref=e324]
+              - cell "Open → Delete" [ref=e325]:
+                - generic [ref=e326]:
+                  - button "Open →" [ref=e327]
+                  - button "Delete" [ref=e328]
+            - row "📄 Automation E2E Section Block Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e329] [cursor=pointer]:
+              - cell "📄 Automation E2E Section Block Template" [ref=e330]:
+                - generic [ref=e331]:
+                  - generic [ref=e332]: 📄
+                  - generic [ref=e334]: Automation E2E Section Block Template
+              - cell "draft" [ref=e335]:
+                - generic [ref=e336]: draft
+              - cell "📄 PDF" [ref=e337]:
+                - generic [ref=e338]: 📄 PDF
+              - cell "Banking" [ref=e339]
+              - cell "13 May 2026" [ref=e340]
+              - cell "Open → Delete" [ref=e341]:
+                - generic [ref=e342]:
+                  - button "Open →" [ref=e343]
+                  - button "Delete" [ref=e344]
+            - row "📄 Automation E2E Image Block Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e345] [cursor=pointer]:
+              - cell "📄 Automation E2E Image Block Template" [ref=e346]:
+                - generic [ref=e347]:
+                  - generic [ref=e348]: 📄
+                  - generic [ref=e350]: Automation E2E Image Block Template
+              - cell "draft" [ref=e351]:
+                - generic [ref=e352]: draft
+              - cell "📄 PDF" [ref=e353]:
+                - generic [ref=e354]: 📄 PDF
+              - cell "Banking" [ref=e355]
+              - cell "13 May 2026" [ref=e356]
+              - cell "Open → Delete" [ref=e357]:
+                - generic [ref=e358]:
+                  - button "Open →" [ref=e359]
+                  - button "Delete" [ref=e360]
+            - row "📄 Automation E2E Table Block Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e361] [cursor=pointer]:
+              - cell "📄 Automation E2E Table Block Template" [ref=e362]:
+                - generic [ref=e363]:
+                  - generic [ref=e364]: 📄
+                  - generic [ref=e366]: Automation E2E Table Block Template
+              - cell "draft" [ref=e367]:
+                - generic [ref=e368]: draft
+              - cell "📄 PDF" [ref=e369]:
+                - generic [ref=e370]: 📄 PDF
+              - cell "Banking" [ref=e371]
+              - cell "13 May 2026" [ref=e372]
+              - cell "Open → Delete" [ref=e373]:
+                - generic [ref=e374]:
+                  - button "Open →" [ref=e375]
+                  - button "Delete" [ref=e376]
+            - row "📄 Automation E2E Text Block Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e377] [cursor=pointer]:
+              - cell "📄 Automation E2E Text Block Template" [ref=e378]:
+                - generic [ref=e379]:
+                  - generic [ref=e380]: 📄
+                  - generic [ref=e382]: Automation E2E Text Block Template
+              - cell "draft" [ref=e383]:
+                - generic [ref=e384]: draft
+              - cell "📄 PDF" [ref=e385]:
+                - generic [ref=e386]: 📄 PDF
+              - cell "Banking" [ref=e387]
+              - cell "13 May 2026" [ref=e388]
+              - cell "Open → Delete" [ref=e389]:
+                - generic [ref=e390]:
+                  - button "Open →" [ref=e391]
+                  - button "Delete" [ref=e392]
+            - row "📋 Automation E2E MD Legal Template draft 📋 MD Legal 13 May 2026 Open → Delete" [ref=e393] [cursor=pointer]:
+              - cell "📋 Automation E2E MD Legal Template" [ref=e394]:
+                - generic [ref=e395]:
+                  - generic [ref=e396]: 📋
+                  - generic [ref=e398]: Automation E2E MD Legal Template
+              - cell "draft" [ref=e399]:
+                - generic [ref=e400]: draft
+              - cell "📋 MD" [ref=e401]:
+                - generic [ref=e402]: 📋 MD
+              - cell "Legal" [ref=e403]
+              - cell "13 May 2026" [ref=e404]
+              - cell "Open → Delete" [ref=e405]:
+                - generic [ref=e406]:
+                  - button "Open →" [ref=e407]
+                  - button "Delete" [ref=e408]
+            - row "📊 Automation E2E XLSX Sales Template draft 📊 XLSX Sales 13 May 2026 Open → Delete" [ref=e409] [cursor=pointer]:
+              - cell "📊 Automation E2E XLSX Sales Template" [ref=e410]:
+                - generic [ref=e411]:
+                  - generic [ref=e412]: 📊
+                  - generic [ref=e414]: Automation E2E XLSX Sales Template
+              - cell "draft" [ref=e415]:
+                - generic [ref=e416]: draft
+              - cell "📊 XLSX" [ref=e417]:
+                - generic [ref=e418]: 📊 XLSX
+              - cell "Sales" [ref=e419]
+              - cell "13 May 2026" [ref=e420]
+              - cell "Open → Delete" [ref=e421]:
+                - generic [ref=e422]:
+                  - button "Open →" [ref=e423]
+                  - button "Delete" [ref=e424]
+            - row "🌐 Automation E2E HTML Healthcare Template draft 🌐 HTML Healthcare 13 May 2026 Open → Delete" [ref=e425] [cursor=pointer]:
+              - cell "🌐 Automation E2E HTML Healthcare Template" [ref=e426]:
+                - generic [ref=e427]:
+                  - generic [ref=e428]: 🌐
+                  - generic [ref=e430]: Automation E2E HTML Healthcare Template
+              - cell "draft" [ref=e431]:
+                - generic [ref=e432]: draft
+              - cell "🌐 HTML" [ref=e433]:
+                - generic [ref=e434]: 🌐 HTML
+              - cell "Healthcare" [ref=e435]
+              - cell "13 May 2026" [ref=e436]
+              - cell "Open → Delete" [ref=e437]:
+                - generic [ref=e438]:
+                  - button "Open →" [ref=e439]
+                  - button "Delete" [ref=e440]
+            - row "📝 Automation E2E DOCX Insurance Template draft 📝 DOCX Insurance 13 May 2026 Open → Delete" [ref=e441] [cursor=pointer]:
+              - cell "📝 Automation E2E DOCX Insurance Template" [ref=e442]:
+                - generic [ref=e443]:
+                  - generic [ref=e444]: 📝
+                  - generic [ref=e446]: Automation E2E DOCX Insurance Template
+              - cell "draft" [ref=e447]:
+                - generic [ref=e448]: draft
+              - cell "📝 DOCX" [ref=e449]:
+                - generic [ref=e450]: 📝 DOCX
+              - cell "Insurance" [ref=e451]
+              - cell "13 May 2026" [ref=e452]
+              - cell "Open → Delete" [ref=e453]:
+                - generic [ref=e454]:
+                  - button "Open →" [ref=e455]
+                  - button "Delete" [ref=e456]
+            - row "📄 Automation E2E PDF Banking Template draft 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e457] [cursor=pointer]:
+              - cell "📄 Automation E2E PDF Banking Template" [ref=e458]:
+                - generic [ref=e459]:
+                  - generic [ref=e460]: 📄
+                  - generic [ref=e462]: Automation E2E PDF Banking Template
+              - cell "draft" [ref=e463]:
+                - generic [ref=e464]: draft
+              - cell "📄 PDF" [ref=e465]:
+                - generic [ref=e466]: 📄 PDF
+              - cell "Banking" [ref=e467]
+              - cell "13 May 2026" [ref=e468]
+              - cell "Open → Delete" [ref=e469]:
+                - generic [ref=e470]:
+                  - button "Open →" [ref=e471]
+                  - button "Delete" [ref=e472]
+            - row "📄 Automation E2E Loan Template published 📄 PDF Banking 13 May 2026 Open → Delete" [ref=e473] [cursor=pointer]:
+              - cell "📄 Automation E2E Loan Template" [ref=e474]:
+                - generic [ref=e475]:
+                  - generic [ref=e476]: 📄
+                  - generic [ref=e478]: Automation E2E Loan Template
+              - cell "published" [ref=e479]:
+                - generic [ref=e480]: published
+              - cell "📄 PDF" [ref=e481]:
+                - generic [ref=e482]: 📄 PDF
+              - cell "Banking" [ref=e483]
+              - cell "13 May 2026" [ref=e484]
+              - cell "Open → Delete" [ref=e485]:
+                - generic [ref=e486]:
+                  - button "Open →" [ref=e487]
+                  - button "Delete" [ref=e488]
